@@ -6,6 +6,7 @@ import { Carousel } from '@/components/carousel'
 import { ImageEditor } from '@/components/editor/image-editor'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { previewUrl, useCompressedImage, useCompressionStore } from '@/hooks/use-compressed-image'
 import type { ImageSettings } from '@/lib/compress/settings'
 import type { UploadedImage } from './image-uploader'
 import { PatternBackground } from './pattern-background'
@@ -27,6 +28,10 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
   const index = selection.count === images.length ? Math.min(selection.index, images.length - 1) : 0
   const current = images[index]
 
+  // 압축은 선택된 이미지만 돌리고, 결과는 이미지별로 남겨 캐러셀에 보여 준다
+  const { store, entries } = useCompressionStore()
+  const compression = useCompressedImage(store, entries, current)
+
   return (
     <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-neutral-950'>
       <PatternBackground />
@@ -36,7 +41,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
       <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 lg:inset-y-0 lg:right-[27rem] min-[1320px]:right-0'>
         <Carousel
           key={images.length}
-          images={images.map((image) => image.url)}
+          images={images.map((image, i) => previewUrl(entries, image, i === index))}
           position='left'
           onIndexChange={(next) => setSelection({ count: images.length, index: next })}
           // 썸네일 열(5rem) + 간격(0.75rem) + 3:4 본문이 화면 높이(여백 8rem 제외)에 들어가도록 너비를 제한
@@ -78,10 +83,14 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
       {current && (
         <ImageEditor
           image={current}
+          compression={compression}
           imageCount={images.length}
           onSettingsChange={(settings) => onSettingsChange(current.id, settings)}
           onApplyToAll={() => onApplyToAll(current.id)}
-          onRemove={() => onRemove(current.id)}
+          onRemove={() => {
+            store.delete(current.id)
+            onRemove(current.id)
+          }}
           className='absolute inset-x-0 bottom-0 max-h-[50dvh] lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7.5rem)] lg:w-100 lg:gap-3'
         />
       )}

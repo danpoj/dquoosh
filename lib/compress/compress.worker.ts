@@ -31,8 +31,16 @@ async function compress(file: File, settings: ImageSettings) {
   const source = await getImageData(file)
   const image = await resize(source, settings)
   const buffer = await encode(image, settings)
+  const preview = await createPreview(buffer, image, settings)
   const codec = CODECS.find((c) => c.value === settings.codec)!
-  return { buffer, mimeType: codec.mimeType, extension: codec.extension, width: image.width, height: image.height }
+  return {
+    buffer,
+    mimeType: codec.mimeType,
+    extension: codec.extension,
+    width: image.width,
+    height: image.height,
+    preview,
+  }
 }
 
 async function getImageData(file: File) {
@@ -120,6 +128,20 @@ async function encode(data: ImageData, { codec, options }: ImageSettings): Promi
     default:
       throw new Error(`알 수 없는 코덱: ${codec satisfies 'original'}`)
   }
+}
+
+/* ───────────────────────── Preview ───────────────────────── */
+
+/**
+ * JPEG XL · QOI 는 대부분의 브라우저가 <img> 로 못 보여 주므로 PNG 로 바꾼 미리보기를 따로 만든다.
+ * JPEG XL 은 손실 압축이라 인코딩 결과를 다시 디코딩해야 실제 화질이 보인다. QOI 는 무손실이라 입력 그대로 쓴다.
+ */
+async function createPreview(buffer: ArrayBuffer, image: ImageData, { codec }: ImageSettings) {
+  if (codec !== 'jxl' && codec !== 'qoi') return undefined
+  const data = codec === 'jxl' ? await (await import('@jsquash/jxl/decode')).default(buffer) : image
+  const canvas = new OffscreenCanvas(data.width, data.height)
+  canvas.getContext('2d')!.putImageData(data, 0, 0)
+  return canvas.convertToBlob({ type: 'image/png' })
 }
 
 async function encodeAvif(data: ImageData, options: AvifOptions) {

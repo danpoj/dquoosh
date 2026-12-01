@@ -1,7 +1,7 @@
 'use client'
 
 import type { UploadedImage } from '@/components/upload/image-uploader'
-import { useCompressedImage } from '@/hooks/use-compressed-image'
+import type { Compression } from '@/hooks/use-compressed-image'
 import type { ImageSettings } from '@/lib/compress/settings'
 import { cn } from '@/lib/utils'
 import { EditPanel } from './edit-panel'
@@ -9,6 +9,7 @@ import { ResultPanel } from './result-panel'
 
 type Props = {
   image: UploadedImage
+  compression: Compression
   imageCount: number
   onSettingsChange: (settings: ImageSettings) => void
   onApplyToAll: () => void
@@ -16,9 +17,8 @@ type Props = {
   className?: string
 }
 
-/** 설정 패널과 결과 패널을 세로로 쌓는다. 압축 상태는 두 패널이 함께 쓰므로 여기서 들고 있다 */
-export function ImageEditor({ image, className, ...panelProps }: Props) {
-  const compression = useCompressedImage(image.file, image.settings)
+/** 설정 패널과 결과 패널을 세로로 쌓는다. 압축 결과는 캐러셀도 쓰므로 갤러리에서 받아 온다 */
+export function ImageEditor({ image, compression, className, ...panelProps }: Props) {
 
   return (
     <div className={cn('flex flex-col', className)}>
