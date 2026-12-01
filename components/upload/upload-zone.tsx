@@ -1,3 +1,4 @@
+import { FallingBlobs } from './falling-blobs'
 import { PatternBackground } from './pattern-background'
 
 const FEATURES = [
@@ -35,6 +36,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
         />
 
         <PatternBackground />
+        <FallingBlobs />
 
         <div className='flex flex-col items-center gap-12 px-4 md:flex-row-reverse md:gap-16'>
           <div className='flex flex-col items-center gap-2'>
