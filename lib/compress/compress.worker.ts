@@ -1,5 +1,6 @@
 import type { CompressRequest, CompressResponse } from './protocol'
 import { CODECS, type AvifOptions, type ImageSettings } from './settings'
+import { encodeAvif as encodeAvifSingleThread, encodeJxl, optimiseOxipng } from './single-thread-codecs'
 
 /** 같은 파일에 설정만 바꿔 다시 압축할 때 디코딩을 건너뛰기 위한 캐시 */
 let decoded: { file: File; data: ImageData } | null = null
@@ -68,9 +69,10 @@ async function decodeWithJsquash(buffer: ArrayBuffer): Promise<ImageData | null>
 
   if (ascii(0, 4) === 'qoif') return (await import('@jsquash/qoi')).decode(buffer)
   if ((bytes[0] === 0xff && bytes[1] === 0x0a) || ascii(4, 8) === 'JXL ')
-    return (await import('@jsquash/jxl')).decode(buffer)
+    return (await import('@jsquash/jxl/decode')).default(buffer)
   if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return (await import('@jsquash/webp')).decode(buffer)
-  if (ascii(4, 8) === 'ftyp' && /avi[fs]/.test(ascii(8, 12))) return (await import('@jsquash/avif')).decode(buffer)
+  if (ascii(4, 8) === 'ftyp' && /avi[fs]/.test(ascii(8, 12)))
+    return (await import('@jsquash/avif/decode')).default(buffer)
   if (bytes[0] === 0x89 && ascii(1, 4) === 'PNG') return (await import('@jsquash/png')).decode(buffer)
   if (bytes[0] === 0xff && bytes[1] === 0xd8) return (await import('@jsquash/jpeg')).decode(buffer)
   return null
@@ -108,9 +110,9 @@ async function encode(data: ImageData, { codec, options }: ImageSettings): Promi
     case 'avif':
       return encodeAvif(data, options.avif)
     case 'jxl':
-      return (await import('@jsquash/jxl')).encode(data, options.jxl)
+      return encodeJxl(data, options.jxl)
     case 'oxipng':
-      return (await import('@jsquash/oxipng')).optimise(data, options.oxipng)
+      return optimiseOxipng(data, options.oxipng)
     case 'png':
       return (await import('@jsquash/png')).encode(data)
     case 'qoi':
@@ -121,12 +123,11 @@ async function encode(data: ImageData, { codec, options }: ImageSettings): Promi
 }
 
 async function encodeAvif(data: ImageData, options: AvifOptions) {
-  const { encode } = await import('@jsquash/avif')
-  if (options.bitDepth === 8) return encode(data, { ...options, bitDepth: 8 })
+  if (options.bitDepth === 8) return encodeAvifSingleThread(data, options)
 
   // 10/12bit 인코딩은 Uint16Array 픽셀이 필요하므로 8bit 값을 해당 비트 범위로 늘린다
   const max = 2 ** options.bitDepth - 1
   const wide = new Uint16Array(data.data.length)
   for (let i = 0; i < wide.length; i++) wide[i] = Math.round((data.data[i] * max) / 255)
-  return encode({ data: wide, width: data.width, height: data.height }, { ...options, bitDepth: options.bitDepth })
+  return encodeAvifSingleThread({ data: wide, width: data.width, height: data.height }, options)
 }
