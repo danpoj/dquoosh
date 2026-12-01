@@ -15,6 +15,15 @@ type Props = {
   className?: string
 }
 
+type Tone = 'shrank' | 'same' | 'grew'
+
+/** 용량 변화에 따른 배지 배경색과 단위 글자색 */
+const TONE: Record<Tone, { badge: string; unit: string }> = {
+  shrank: { badge: 'bg-sky-500', unit: 'text-sky-400' },
+  same: { badge: 'bg-neutral-500', unit: 'text-neutral-400' },
+  grew: { badge: 'bg-red-500', unit: 'text-red-400' },
+}
+
 const DOWNLOAD_LABEL = '변환된 이미지 다운로드'
 
 /** 물결 모양 배경 위에 아이콘만 올린 다운로드 버튼. 링크와 비활성 버튼이 같은 모양을 쓴다 */
@@ -29,6 +38,8 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
   const size = result?.blob.size
   const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
   const ready = result && !pending
+  // 줄었으면 파란색, 그대로(0%)면 회색, 오히려 커졌으면 빨간색
+  const tone: Tone = ratio === null || ratio > 0 ? 'shrank' : ratio === 0 ? 'same' : 'grew'
 
   return (
     <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-md:justify-end', className)}>
@@ -38,7 +49,12 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
         className={cn('flex h-12 min-w-0 flex-1 transition-opacity max-md:flex-none', pending && result && 'opacity-60')}
       >
         {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
-        <div className='relative z-10 flex pl-2 pr-6 shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] bg-sky-500 text-white [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]'>
+        <div
+          className={cn(
+            'relative z-10 flex shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] pr-6 pl-2 text-white transition-colors [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]',
+            TONE[tone].badge,
+          )}
+        >
           {ratio === null ? (
             <span className='text-3xl font-bold'>—</span>
           ) : (
@@ -63,7 +79,7 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
           ) : (
             <p className='flex items-center gap-1.5 font-bold text-white tabular-nums'>
               {pending && <Spinner className='size-4' />}
-              {size !== undefined ? <SizeText bytes={size} /> : pending ? '압축 중…' : '—'}
+              {size !== undefined ? <SizeText bytes={size} tone={tone} /> : pending ? '압축 중…' : '—'}
             </p>
           )}
         </div>
@@ -87,12 +103,12 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
   )
 }
 
-/** "110 KB"의 숫자는 흰색, 단위는 파란색으로 나눠 그린다 */
-function SizeText({ bytes }: { bytes: number }) {
+/** "110 KB"의 숫자는 흰색, 단위는 배지와 같은 색으로 나눠 그린다 */
+function SizeText({ bytes, tone }: { bytes: number; tone: Tone }) {
   const [value, unit] = formatBytes(bytes).split(' ')
   return (
     <span>
-      {value} <span className='text-sky-400'>{unit}</span>
+      {value} <span className={TONE[tone].unit}>{unit}</span>
     </span>
   )
 }
