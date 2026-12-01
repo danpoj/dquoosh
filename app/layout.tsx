@@ -1,10 +1,17 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+const nexonGothic = localFont({
+  variable: '--font-nexon-gothic',
+  src: [
+    { path: './fonts/NEXONLv2Gothic-Light.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/NEXONLv2Gothic-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/NEXONLv2Gothic-Medium.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/NEXONLv2Gothic-Bold.woff2', weight: '700', style: 'normal' },
+  ],
 })
 
 const geistMono = Geist_Mono({
@@ -19,8 +26,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='ko' className={`${geistSans.variable} ${geistMono.variable} h-full antialiased font-semibold`}>
-      <body className='min-h-full flex flex-col'>{children}</body>
+    <html lang='ko' className={`${nexonGothic.variable} ${geistMono.variable} h-full antialiased font-semibold`}>
+      <body className='min-h-full flex flex-col'>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   )
 }

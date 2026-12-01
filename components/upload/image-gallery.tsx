@@ -1,9 +1,13 @@
 'use client'
 
-import { IconPlus, IconTrash, IconX } from '@tabler/icons-react'
-import { useRef } from 'react'
+import { IconPhotoPlus, IconTrash } from '@tabler/icons-react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Carousel } from '@/components/carousel'
+import { EditPanel } from '@/components/editor/edit-panel'
 import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import type { ImageSettings } from '@/lib/compress/settings'
+import { formatBytes } from '@/lib/format'
 import type { UploadedImage } from './image-uploader'
 
 type Props = {
@@ -11,106 +15,107 @@ type Props = {
   onAdd: (files: File[]) => void
   onRemove: (id: string) => void
   onClear: () => void
+  onSettingsChange: (id: string, settings: ImageSettings) => void
+  onApplyToAll: (sourceId: string) => void
 }
 
-export function ImageGallery({ images, onAdd, onRemove, onClear }: Props) {
+export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChange, onApplyToAll }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const totalBytes = images.reduce((sum, { file }) => sum + file.size, 0)
 
+  // 캐러셀은 이미지 수가 바뀌면 key 로 다시 마운트되어 0번으로 돌아간다. 같은 기준으로 선택 인덱스도 초기화한다.
+  const [selection, setSelection] = useState({ count: images.length, index: 0 })
+  const index = selection.count === images.length ? Math.min(selection.index, images.length - 1) : 0
+  const current = images[index]
+
   return (
-    <main id='main' className='mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14'>
-      <div className='flex flex-wrap items-end justify-between gap-6 border-b pb-6'>
-        <div>
-          <p className='font-mono text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'>Selected</p>
-          <h1 className='mt-2 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl'>
-            이미지 {images.length}장
-          </h1>
-          <p aria-live='polite' className='mt-1.5 text-sm font-normal text-muted-foreground tabular-nums'>
-            총 {formatBytes(totalBytes)}
-          </p>
-        </div>
+    <main id='main' className='relative h-dvh w-full overflow-hidden bg-muted/40'>
+      <h1 className='sr-only'>이미지 {images.length}장 편집</h1>
 
-        <div className='flex gap-2'>
-          <Button variant='outline' size='lg' onClick={onClear}>
-            <IconTrash data-icon='inline-start' aria-hidden='true' />
-            전부 지우기
-          </Button>
-          <Button size='lg' onClick={() => inputRef.current?.click()}>
-            <IconPlus data-icon='inline-start' aria-hidden='true' />
-            이미지 추가
-          </Button>
-          <input
-            ref={inputRef}
-            type='file'
-            name='images'
-            accept='image/*'
-            multiple
-            hidden
-            onChange={(e) => {
-              onAdd(Array.from(e.currentTarget.files ?? []))
-              e.currentTarget.value = ''
-            }}
-          />
-        </div>
+      {/* 가운데: 캐러셀. 패널과 겹칠 만큼 화면이 좁으면 패널 왼쪽 영역의 가운데로 옮긴다 */}
+      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 lg:inset-y-0 lg:right-[27rem] min-[1320px]:right-0'>
+        <Carousel
+          key={images.length}
+          images={images.map((image) => image.url)}
+          position='left'
+          onIndexChange={(next) => setSelection({ count: images.length, index: next })}
+          // 썸네일 열(5rem) + 간격(0.75rem) + 3:4 본문이 화면 높이(여백 8rem 제외)에 들어가도록 너비를 제한
+          className='max-h-full max-w-[min(30rem,calc((100dvh-8rem)*0.75+5.75rem))] max-lg:max-w-[min(30rem,calc((50dvh-6rem)*0.75+5.75rem))]'
+        />
       </div>
 
-      <div className='mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)]'>
-        <Carousel key={images.length} images={images.map((image) => image.url)} position='bottom' />
-
-        <section aria-labelledby='files-heading'>
-          <div className='flex items-center justify-between pb-3'>
-            <h2
-              id='files-heading'
-              className='font-mono text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'
-            >
-              Files
-            </h2>
-            <span className='font-mono text-[11px] font-normal text-muted-foreground tabular-nums'>
-              {String(images.length).padStart(2, '0')}
-            </span>
-          </div>
-
-          <ul className='grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] border-t border-l'>
-            {images.map(({ id, file, url }) => (
-              <li key={id} className='group relative border-r border-b'>
-                <img
-                  src={url}
-                  alt={file.name}
-                  width={320}
-                  height={320}
-                  loading='lazy'
-                  decoding='async'
-                  className='aspect-square w-full bg-muted object-cover'
-                />
-                <div className='flex min-w-0 items-baseline justify-between gap-2 px-3 py-2.5'>
-                  <span className='min-w-0 truncate text-xs font-medium' title={file.name}>
-                    {file.name}
-                  </span>
-                  <span className='shrink-0 font-mono text-[11px] font-normal text-muted-foreground tabular-nums'>
-                    {formatBytes(file.size)}
-                  </span>
-                </div>
-                <button
-                  type='button'
-                  aria-label={`${file.name} 삭제`}
-                  onClick={() => onRemove(id)}
-                  className='absolute top-2 right-2 flex size-7 items-center justify-center bg-background/90 text-foreground outline-none backdrop-blur-sm transition-[opacity,background-color,color] hover:bg-foreground hover:text-background focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 group-hover:opacity-100 pointer-fine:opacity-0'
-                >
-                  <IconX aria-hidden='true' className='size-4' />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {/* 왼쪽 위: 요약 */}
+      <div className='absolute top-4 left-4 flex h-12 flex-col justify-center sm:top-6 sm:left-6'>
+        <p className='font-mono text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'>Selected</p>
+        <p aria-live='polite' className='mt-1 text-sm font-semibold tabular-nums'>
+          {images.length}장 · {formatBytes(totalBytes)}
+        </p>
       </div>
+
+      {/* 오른쪽 위: 동작 버튼 */}
+      <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
+        <RoundAction label='전부 지우기' variant='outline' onClick={onClear}>
+          <IconTrash className='size-5' />
+        </RoundAction>
+        <RoundAction label='이미지 추가' onClick={() => inputRef.current?.click()}>
+          <IconPhotoPlus className='size-5' />
+        </RoundAction>
+        <input
+          ref={inputRef}
+          type='file'
+          name='images'
+          accept='image/*'
+          multiple
+          hidden
+          onChange={(e) => {
+            onAdd(Array.from(e.currentTarget.files ?? []))
+            e.currentTarget.value = ''
+          }}
+        />
+      </div>
+
+      {/* 오른쪽 아래: 설정 패널 */}
+      {current && (
+        <EditPanel
+          image={current}
+          imageCount={images.length}
+          onSettingsChange={(settings) => onSettingsChange(current.id, settings)}
+          onApplyToAll={() => onApplyToAll(current.id)}
+          onRemove={() => onRemove(current.id)}
+          className='absolute inset-x-0 bottom-0 max-h-[50dvh] border-x-0 border-b-0 shadow-2xl lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7.5rem)] lg:w-100 lg:border'
+        />
+      )}
     </main>
   )
 }
 
-const numberFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
-
-function formatBytes(bytes: number) {
-  if (bytes < 1024) return `${numberFormat.format(bytes)} B`
-  if (bytes < 1024 ** 2) return `${numberFormat.format(bytes / 1024)} KB`
-  return `${numberFormat.format(bytes / 1024 ** 2)} MB`
+function RoundAction({
+  label,
+  variant = 'default',
+  onClick,
+  children,
+}: {
+  label: string
+  variant?: 'default' | 'outline'
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant={variant}
+            size='icon-lg'
+            aria-label={label}
+            onClick={onClick}
+            className='size-12 rounded-full shadow-sm'
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent side='bottom'>{label}</TooltipContent>
+    </Tooltip>
+  )
 }

@@ -31,16 +31,23 @@ export const Carousel = ({
   className,
   position = null,
   speed = 25,
+  onIndexChange,
 }: {
   images: string[]
   className?: string
   position?: Position | null
   speed?: number
+  /** 현재 보이는 이미지가 바뀔 때 호출된다 */
+  onIndexChange?: (index: number) => void
 }) => {
   const isVertical = position === 'left' || position === 'right'
   const total = images.length
 
-  const [index, setIndex] = useState(0)
+  const [index, setIndexState] = useState(0)
+  const setIndex = (next: number) => {
+    setIndexState(next)
+    if (next !== index) onIndexChange?.(next)
+  }
   const [fullscreen, setFullscreen] = useState(false)
   // false during SSR/hydration, true once on the client — no setState in an effect
   const ready = useSyncExternalStore(
