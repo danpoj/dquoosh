@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import { ImagePlus, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { UploadedImage } from './image-uploader'
 
@@ -16,17 +15,13 @@ export function ImageGallery({ images, onAdd, onRemove, onClear }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   return (
-    <main className='min-h-dvh bg-[#FFF6E5] p-4 text-[#111] md:p-8'>
-      <header className='mb-6 flex flex-wrap items-center justify-between gap-3'>
-        <h1 className='font-fun text-3xl'>이미지 {images.length}장</h1>
-        <div className='flex gap-2'>
-          <Button onClick={() => inputRef.current?.click()}>
-            <ImagePlus /> 더 추가
-          </Button>
-          <Button variant='outline' onClick={onClear}>
-            <Trash2 /> 전부 지우기
-          </Button>
-        </div>
+    <main>
+      <header>
+        <h1>이미지 {images.length}장</h1>
+        <Button onClick={() => inputRef.current?.click()}>더 추가</Button>
+        <Button variant='outline' onClick={onClear}>
+          전부 지우기
+        </Button>
         <input
           ref={inputRef}
           type='file'
@@ -40,25 +35,14 @@ export function ImageGallery({ images, onAdd, onRemove, onClear }: Props) {
         />
       </header>
 
-      <ul className='grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4'>
+      <ul className='grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))]'>
         {images.map(({ id, file }) => (
-          <li
-            key={id}
-            className='group animate-in fade-in zoom-in-95 relative overflow-hidden border-2 border-[#111] bg-white shadow-[4px_4px_0_#111]'
-          >
+          <li key={id}>
             <Thumbnail file={file} />
-            <div className='flex items-center justify-between gap-2 p-2 text-xs'>
-              <span className='truncate'>{file.name}</span>
-              <span className='shrink-0 text-[#111]/60'>{formatBytes(file.size)}</span>
-            </div>
-            <Button
-              size='icon-xs'
-              variant='secondary'
-              aria-label={`${file.name} 삭제`}
-              className='absolute top-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
-              onClick={() => onRemove(id)}
-            >
-              <X />
+            <span>{file.name}</span>
+            <span>{formatBytes(file.size)}</span>
+            <Button size='icon-xs' variant='secondary' aria-label={`${file.name} 삭제`} onClick={() => onRemove(id)}>
+              ×
             </Button>
           </li>
         ))}
@@ -74,7 +58,7 @@ function Thumbnail({ file }: { file: File }) {
     <img
       alt={file.name}
       decoding='async'
-      className='aspect-square w-full bg-[#111]/5 object-cover'
+      className='aspect-square w-full object-cover'
       ref={(img) => {
         if (!img) return
         const url = URL.createObjectURL(file)
