@@ -42,7 +42,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
         <Carousel
           key={images.length}
           images={images.map((image, i) => previewUrl(entries, image, i === index))}
-          position='left'
+          position='top'
           onIndexChange={(next) => setSelection({ count: images.length, index: next })}
           // 썸네일 열(5rem) + 간격(0.75rem) + 3:4 본문이 화면 높이(여백 8rem 제외)에 들어가도록 너비를 제한
           className='max-h-full max-w-[min(30rem,calc((100dvh-8rem)*0.75+5.75rem))] max-md:max-w-[min(30rem,calc((50dvh-6rem)*0.75+5.75rem))]'

@@ -221,7 +221,7 @@ export const Carousel = ({
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => goToIndex(i)}
                 className={cn(
-                  'inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden border-2 bg-transparent p-0 aspect-3/4 outline-none transition-[opacity,border-color] select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px',
+                  'inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden border-2 bg-transparent p-0 aspect-square outline-none transition-[opacity,border-color] select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px',
                   isVertical ? 'h-auto w-full' : 'h-full w-auto',
                   i === index ? 'border-foreground' : 'border-transparent opacity-80 hover:opacity-100',
                 )}
@@ -235,7 +235,7 @@ export const Carousel = ({
 
       <div
         className={cn(
-          'group/carousel relative aspect-3/4 overflow-hidden border bg-black/50 backdrop-blur-[1px]',
+          'group/carousel relative aspect-square overflow-hidden border bg-black/50 backdrop-blur-[1px]',
           isVertical ? 'flex-1' : 'w-full',
         )}
       >
