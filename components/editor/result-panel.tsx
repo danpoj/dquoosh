@@ -35,39 +35,36 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
       <div
         aria-live='polite'
         aria-busy={pending}
-        className={cn('flex min-w-0 flex-1 items-stretch transition-opacity', pending && result && 'opacity-60')}
+        className={cn('flex h-14 min-w-0 flex-1 items-stretch transition-opacity', pending && result && 'opacity-60')}
       >
-        <div className='flex w-24 shrink-0 items-center justify-center gap-0.5 bg-foreground py-3 text-background'>
+        {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
+        <div className='relative z-10 flex w-28 shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] bg-sky-500 pr-3 text-white [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]'>
           {ratio === null ? (
-            <span className='text-2xl font-semibold'>—</span>
+            <span className='text-3xl font-bold'>—</span>
           ) : (
             <>
               {ratio >= 0 ? (
-                <IconArrowDown aria-label='감소' className='size-4' stroke={2.5} />
+                <IconArrowDown aria-label='감소' className='size-5 text-white/80' stroke={2} />
               ) : (
-                <IconArrowUp aria-label='증가' className='size-4' stroke={2.5} />
+                <IconArrowUp aria-label='증가' className='size-5 text-white/80' stroke={2} />
               )}
-              <span className='text-2xl font-semibold tabular-nums'>{Math.abs(ratio)}</span>
-              <span className='self-start pt-1 text-[11px]'>%</span>
+              <span className='text-4xl leading-none font-extrabold tabular-nums [text-shadow:0_2px_4px_rgb(0_0_0/0.25)]'>
+                {Math.abs(ratio)}
+              </span>
+              <span className='self-start pt-1.5 text-sm font-normal'>%</span>
             </>
           )}
         </div>
-        <div className='flex min-w-0 flex-col justify-center gap-1 px-3'>
+        <div className='-ml-4 flex min-w-0 flex-1 items-center rounded-r-[5px] border border-white/10 bg-black/40 pr-3 pl-7 backdrop-blur-sm'>
           {error ? (
             <p role='alert' className='text-xs font-normal text-destructive'>
               {error}
             </p>
           ) : (
-            <>
-              <p className='flex items-center gap-1.5 text-sm font-semibold tabular-nums'>
-                {pending && <Spinner className='size-3.5' />}
-                {size !== undefined ? formatBytes(size) : pending ? '압축 중…' : '—'}
-              </p>
-              <p className='truncate font-mono text-[11px] font-normal text-muted-foreground tabular-nums'>
-                원본 {formatBytes(originalSize)}
-                {result && result.width > 0 && ` · ${result.width}×${result.height}`}
-              </p>
-            </>
+            <p className='flex items-center gap-1.5 text-lg font-normal text-white tabular-nums'>
+              {pending && <Spinner className='size-4' />}
+              {size !== undefined ? <SizeText bytes={size} /> : pending ? '압축 중…' : '—'}
+            </p>
           )}
         </div>
       </div>
@@ -87,5 +84,15 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
         </button>
       )}
     </section>
+  )
+}
+
+/** "110 KB"의 숫자는 흰색, 단위는 파란색으로 나눠 그린다 */
+function SizeText({ bytes }: { bytes: number }) {
+  const [value, unit] = formatBytes(bytes).split(' ')
+  return (
+    <span>
+      {value} <span className='text-sky-400'>{unit}</span>
+    </span>
   )
 }

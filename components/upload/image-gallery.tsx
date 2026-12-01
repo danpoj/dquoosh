@@ -38,14 +38,14 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
       <h1 className='sr-only'>이미지 {images.length}장 편집</h1>
 
       {/* 가운데: 캐러셀. 패널과 겹칠 만큼 화면이 좁으면 패널 왼쪽 영역의 가운데로 옮긴다 */}
-      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 lg:inset-y-0 lg:right-[27rem] min-[1320px]:right-0'>
+      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 md:inset-y-0 md:right-[24rem] min-[1224px]:right-0'>
         <Carousel
           key={images.length}
           images={images.map((image, i) => previewUrl(entries, image, i === index))}
           position='left'
           onIndexChange={(next) => setSelection({ count: images.length, index: next })}
           // 썸네일 열(5rem) + 간격(0.75rem) + 3:4 본문이 화면 높이(여백 8rem 제외)에 들어가도록 너비를 제한
-          className='max-h-full max-w-[min(30rem,calc((100dvh-8rem)*0.75+5.75rem))] max-lg:max-w-[min(30rem,calc((50dvh-6rem)*0.75+5.75rem))]'
+          className='max-h-full max-w-[min(30rem,calc((100dvh-8rem)*0.75+5.75rem))] max-md:max-w-[min(30rem,calc((50dvh-6rem)*0.75+5.75rem))]'
         />
       </div>
 
@@ -91,7 +91,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
             store.delete(current.id)
             onRemove(current.id)
           }}
-          className='absolute inset-x-0 bottom-0 max-h-[50dvh] lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7.5rem)] lg:w-100 lg:gap-3'
+          className='absolute inset-x-0 bottom-0 max-h-[50dvh] md:inset-x-auto md:right-6 md:bottom-6 md:max-h-[calc(100dvh-7.5rem)] md:w-88 md:gap-3'
         />
       )}
     </main>

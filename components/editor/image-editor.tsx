@@ -23,14 +23,14 @@ export function ImageEditor({ image, compression, className, ...panelProps }: Pr
   return (
     <div className={cn('flex flex-col', className)}>
       {/* 높이가 모자라면 설정 패널만 줄어들고(내부 스크롤), 결과 패널은 항상 다 보인다. 좁은 화면에서는 위 테두리만 남긴다 */}
-      <EditPanel image={image} {...panelProps} className='min-h-0 shadow-2xl max-lg:border-x-0 max-lg:border-b-0' />
+      <EditPanel image={image} {...panelProps} className='min-h-0 shadow-2xl max-md:border-x-0 max-md:border-b-0' />
       <ResultPanel
         originalSize={image.file.size}
         baseName={image.file.name.replace(/\.[^.]+$/, '')}
         result={compression.result}
         pending={compression.pending}
         error={compression.error}
-        className='shrink-0 shadow-2xl max-lg:border-x-0 max-lg:border-b-0'
+        className='shrink-0 shadow-2xl max-md:border-x-0 max-md:border-b-0'
       />
     </div>
   )
