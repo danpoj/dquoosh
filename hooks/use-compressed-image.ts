@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { compressImage } from '@/lib/compress/client'
+import type { CompressOutput } from '@/lib/compress/protocol'
 import type { ImageSettings } from '@/lib/compress/settings'
 
 /** 슬라이더를 끄는 동안 매 프레임 인코딩하지 않도록 잠깐 기다렸다가 압축한다. */
@@ -28,7 +29,7 @@ type Entry = {
  * 이미지별 마지막 압축 결과. 결과가 바뀌거나 지워질 때 이전 Blob URL 을 직접 해제한다.
  * 갤러리가 이미지를 넘겨도 결과가 남아 있어, 캐러셀이 다른 이미지의 결과도 계속 보여 줄 수 있다.
  */
-class CompressionStore {
+export class CompressionStore {
   private entries = new Map<string, Entry>()
   private listeners = new Set<() => void>()
 
@@ -47,6 +48,16 @@ class CompressionStore {
     revoke(this.entries.get(id))
     this.entries = new Map(this.entries).set(id, entry)
     this.emit()
+  }
+
+  /**
+   * 아직 결과가 없을 때만 넣는다. 일괄 다운로드가 만든 결과가 편집 중에 새로 나온 결과를 덮어쓰지 않게 한다.
+   * 넣지 않았으면 false 를 돌려주며, 이때 호출한 쪽이 만든 Blob URL 을 해제해야 한다.
+   */
+  setIfAbsent(id: string, entry: Entry) {
+    if (this.entries.has(id)) return false
+    this.set(id, entry)
+    return true
   }
 
   delete(id: string) {
@@ -68,7 +79,15 @@ class CompressionStore {
   }
 }
 
-function revoke(entry: Entry | undefined) {
+/** 워커 출력에서 Blob 과 Blob URL 을 만든다. 만든 URL 은 저장소가 해제한다 */
+export function toResult({ buffer, mimeType, preview, ...output }: CompressOutput): CompressResult {
+  const blob = new Blob([buffer], { type: mimeType })
+  const url = URL.createObjectURL(blob)
+  const previewUrl = preview ? URL.createObjectURL(preview) : url
+  return { ...output, blob, url, previewUrl }
+}
+
+export function revoke(entry: Entry | undefined) {
   const result = entry?.result
   if (!result) return
   URL.revokeObjectURL(result.url)
@@ -83,7 +102,7 @@ export function useCompressionStore() {
   return { store, entries }
 }
 
-type Target = { id: string; file: File; settings: ImageSettings }
+export type Target = { id: string; file: File; settings: ImageSettings }
 
 /** 선택된 이미지를 압축해 저장소에 넣는다. 같은 설정의 결과가 이미 있으면 다시 압축하지 않는다 */
 export function useCompressedImage(store: CompressionStore, entries: Map<string, Entry>, target: Target | undefined) {
@@ -97,12 +116,7 @@ export function useCompressedImage(store: CompressionStore, entries: Map<string,
     const controller = new AbortController()
     const timer = setTimeout(() => {
       compressImage(file, settings, controller.signal).then(
-        ({ buffer, mimeType, preview, ...output }) => {
-          const blob = new Blob([buffer], { type: mimeType })
-          const url = URL.createObjectURL(blob)
-          const previewUrl = preview ? URL.createObjectURL(preview) : url
-          store.set(id, { settings, result: { ...output, blob, url, previewUrl } })
-        },
+        (output) => store.set(id, { settings, result: toResult(output) }),
         (error: unknown) => {
           if (error instanceof DOMException && error.name === 'AbortError') return
           store.set(id, { settings, error: error instanceof Error ? error.message : String(error) })

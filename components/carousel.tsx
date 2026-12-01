@@ -200,7 +200,7 @@ export const Carousel = ({
   }
 
   return (
-    <div className={cn('not-prose flex w-full gap-3 max-w-120', position && ROOT_DIRECTION[position], className)}>
+    <div className={cn('not-prose flex w-full gap-3', position && ROOT_DIRECTION[position], className)}>
       {position && (
         <div className={cn('relative shrink-0', isVertical ? 'w-20 self-stretch' : 'h-20 w-full')}>
           <div

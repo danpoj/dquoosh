@@ -7,6 +7,7 @@ import { ImageEditor } from '@/components/editor/image-editor'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { previewUrl, useCompressedImage, useCompressionStore } from '@/hooks/use-compressed-image'
+import { useDownloadAll } from '@/hooks/use-download-all'
 import type { ImageSettings } from '@/lib/compress/settings'
 import type { UploadedImage } from './image-uploader'
 import { PatternBackground } from './pattern-background'
@@ -31,21 +32,26 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
   // 압축은 선택된 이미지만 돌리고, 결과는 이미지별로 남겨 캐러셀에 보여 준다
   const { store, entries } = useCompressionStore()
   const compression = useCompressedImage(store, entries, current)
+  const { downloadAll, progress: downloadAllProgress } = useDownloadAll(store, images)
 
   return (
     <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-neutral-950'>
       <PatternBackground />
       <h1 className='sr-only'>이미지 {images.length}장 편집</h1>
 
-      {/* 가운데: 캐러셀. 패널과 겹칠 만큼 화면이 좁으면 패널 왼쪽 영역의 가운데로 옮긴다 */}
-      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 md:inset-y-0 md:right-[24rem] min-[1224px]:right-0'>
+      {/*
+        가운데: 캐러셀. 오른쪽 패널 자리(25rem)는 비워 두고, 왼쪽 여백은 캐러셀이 들어갈 만큼만 줄인다.
+        화면이 넉넉하면 왼쪽 여백도 25rem 이 되어 화면 정가운데에, 좁으면 패널 왼쪽 영역에 놓인다.
+        (100vw - 25rem - 캐러셀 최대 너비(100dvh - 13.75rem) = 100vw - 100dvh - 11.25rem)
+      */}
+      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 sm:inset-y-0 sm:pr-[25rem] sm:pl-[clamp(1rem,100vw_-_100dvh_-_11.25rem,25rem)]'>
         <Carousel
           key={images.length}
           images={images.map((image, i) => previewUrl(entries, image, i === index))}
           position='top'
           onIndexChange={(next) => setSelection({ count: images.length, index: next })}
-          // 썸네일 열(5rem) + 간격(0.75rem) + 3:4 본문이 화면 높이(여백 8rem 제외)에 들어가도록 너비를 제한
-          className='max-h-full max-w-[min(30rem,calc((100dvh-8rem)*0.75+5.75rem))] max-md:max-w-[min(30rem,calc((50dvh-6rem)*0.75+5.75rem))]'
+          // 썸네일 줄(5rem) + 간격(0.75rem) + 정사각형 본문이 화면 높이(위아래 여백 8rem 제외)에 들어가도록 너비를 제한
+          className='max-h-full max-w-[calc(100dvh-13.75rem)] max-sm:max-w-[calc(50dvh-11.75rem)]'
         />
       </div>
 
@@ -59,11 +65,11 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
 
       {/* 오른쪽 위: 동작 버튼 */}
       <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
-        <RoundAction label='전부 지우기' blob='red' onClick={onClear}>
-          <IconX className='size-5 stroke-3' />
-        </RoundAction>
         <RoundAction label='이미지 추가' blob='purple' onClick={() => inputRef.current?.click()}>
           <IconPhotoFilled className='size-5' />
+        </RoundAction>
+        <RoundAction label='전부 지우기' blob='red' onClick={onClear}>
+          <IconX className='size-5 stroke-3' />
         </RoundAction>
         <input
           ref={inputRef}
@@ -87,11 +93,13 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
           imageCount={images.length}
           onSettingsChange={(settings) => onSettingsChange(current.id, settings)}
           onApplyToAll={() => onApplyToAll(current.id)}
+          downloadAllProgress={downloadAllProgress}
+          onDownloadAll={downloadAll}
           onRemove={() => {
             store.delete(current.id)
             onRemove(current.id)
           }}
-          className='absolute inset-x-0 bottom-0 max-h-[50dvh] md:inset-x-auto md:right-6 md:bottom-6 md:max-h-[calc(100dvh-7.5rem)] md:w-88 md:gap-3'
+          className='absolute inset-x-0 bottom-0 max-h-[50dvh] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-7.5rem)] sm:w-88 sm:gap-3'
         />
       )}
     </main>

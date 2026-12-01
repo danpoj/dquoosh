@@ -1,8 +1,10 @@
 'use client'
 
-import { IconArrowDown, IconArrowUp, IconDownload } from '@tabler/icons-react'
+import { IconArrowDown, IconArrowUp, IconDownload, IconFileZip, IconPhoto } from '@tabler/icons-react'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Spinner } from '@/components/ui/spinner'
 import type { CompressResult } from '@/hooks/use-compressed-image'
+import { saveUrl, type DownloadAllProgress } from '@/hooks/use-download-all'
 import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -12,6 +14,10 @@ type Props = {
   result: CompressResult | undefined
   pending: boolean
   error: string | undefined
+  imageCount: number
+  /** 모든 이미지를 ZIP 으로 묶는 중이면 진행 상황, 아니면 null */
+  downloadAllProgress: DownloadAllProgress | null
+  onDownloadAll: () => void
   className?: string
 }
 
@@ -24,17 +30,24 @@ const TONE: Record<Tone, { badge: string; unit: string }> = {
   grew: { badge: 'bg-red-500', unit: 'text-red-400' },
 }
 
-const DOWNLOAD_LABEL = '변환된 이미지 다운로드'
-
-/** 물결 모양 배경 위에 아이콘만 올린 다운로드 버튼. 링크와 비활성 버튼이 같은 모양을 쓴다 */
+/** 물결 모양 배경 위에 아이콘만 올린 다운로드 버튼. 누르면 위로 메뉴가 열린다 */
 const downloadClassName = cn(
-  'flex size-16 shrink-0 items-center justify-center bg-[url(/blobs/blob-blue.svg)] bg-contain bg-center bg-no-repeat text-white outline-none',
-  'transition-[transform,opacity,filter] motion-safe:hover:scale-105 motion-safe:hover:-rotate-6 active:scale-95',
+  'flex size-16 shrink-0 cursor-pointer items-center justify-center bg-[url(/blobs/blob-blue.svg)] bg-contain bg-center bg-no-repeat text-white outline-none',
+  'transition-transform hover:scale-110 active:scale-95 data-popup-open:scale-110',
   'focus-visible:ring-[3px] focus-visible:ring-ring/50',
-  'aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-disabled:grayscale',
 )
 
-export function ResultPanel({ originalSize, baseName, result, pending, error, className }: Props) {
+export function ResultPanel({
+  originalSize,
+  baseName,
+  result,
+  pending,
+  error,
+  imageCount,
+  downloadAllProgress,
+  onDownloadAll,
+  className,
+}: Props) {
   const size = result?.blob.size
   const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
   const ready = result && !pending
@@ -42,11 +55,11 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
   const tone: Tone = ratio === null || ratio > 0 ? 'shrank' : ratio === 0 ? 'same' : 'grew'
 
   return (
-    <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-md:justify-end', className)}>
+    <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-sm:justify-end', className)}>
       <div
         aria-live='polite'
         aria-busy={pending}
-        className={cn('flex h-12 min-w-0 flex-1 transition-opacity max-md:flex-none', pending && result && 'opacity-60')}
+        className={cn('flex h-12 min-w-0 flex-1 transition-opacity max-sm:flex-none', pending && result && 'opacity-60')}
       >
         {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
         <div
@@ -85,20 +98,39 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
         </div>
       </div>
 
-      {ready ? (
-        <a
-          href={result.url}
-          download={`${baseName}.${result.extension}`}
-          aria-label={DOWNLOAD_LABEL}
-          className={downloadClassName}
-        >
-          <IconDownload className='size-6' stroke={2.25} />
-        </a>
-      ) : (
-        <button type='button' aria-label={DOWNLOAD_LABEL} aria-disabled='true' className={downloadClassName}>
-          <IconDownload className='size-6' stroke={2.25} />
-        </button>
-      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger aria-label='다운로드' className={downloadClassName}>
+          {downloadAllProgress ? (
+            <Spinner className='size-6' />
+          ) : (
+            <IconDownload className='size-6' stroke={2.25} />
+          )}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side='top' align='end' sideOffset={8} className='w-auto'>
+          <DropdownMenuItem
+            disabled={!ready}
+            onClick={() => result && saveUrl(result.url, `${baseName}.${result.extension}`)}
+          >
+            <IconPhoto />
+            현재 이미지 다운로드
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={downloadAllProgress !== null} onClick={onDownloadAll}>
+            <IconFileZip />
+            {downloadAllProgress ? (
+              <span className='tabular-nums'>
+                압축 중… {downloadAllProgress.done}/{downloadAllProgress.total}
+              </span>
+            ) : (
+              <>
+                모든 이미지 다운로드
+                <span className='ml-auto pl-3 font-mono text-xs text-muted-foreground tabular-nums'>
+                  ZIP · {imageCount}장
+                </span>
+              </>
+            )}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </section>
   )
 }

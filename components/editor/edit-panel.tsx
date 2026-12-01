@@ -58,11 +58,11 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
             {dimensions ? `${dimensions.width}×${dimensions.height}` : '—'} · {formatBytes(file.size)}
           </p>
         </div>
-        <div className='flex shrink-0 gap-1'>
-          <IconAction label='설정 초기화' onClick={() => onSettingsChange({ ...DEFAULT_SETTINGS })}>
+        <div className='flex shrink-0 gap-1.5'>
+          <IconAction label='설정 초기화' blob='blue' onClick={() => onSettingsChange({ ...DEFAULT_SETTINGS })}>
             <IconRestore />
           </IconAction>
-          <IconAction label='이 이미지 삭제' onClick={onRemove}>
+          <IconAction label='이 이미지 삭제' blob='red' onClick={onRemove}>
             <IconTrash />
           </IconAction>
         </div>
@@ -70,7 +70,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
 
       {/* 패널이 화면 높이를 넘지 않도록 옵션 영역만 스크롤한다. 헤더와 하단 버튼은 항상 보인다 */}
       <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
-        <PanelSection title='Edit'>
+        <PanelSection title='편집'>
           <SwitchOption
             label='리사이즈'
             description={
@@ -89,7 +89,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
           )}
         </PanelSection>
 
-        <PanelSection title='Compress'>
+        <PanelSection title='압축'>
           <SelectOption
             label='형식'
             value={settings.codec}
@@ -126,8 +126,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
 function PanelSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className='border-b last:border-b-0'>
-      <h3 className='flex h-10 items-center gap-2 border-b bg-muted/50 px-4 font-mono text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'>
-        <span aria-hidden='true' className='size-1.5 bg-foreground' />
+      <h3 className='flex h-10 items-center gap-2 border-b bg-linear-to-tr from-neutral-100 to-white dark:from-neutral-800 dark:to-neutral-900 px-4 font-mono text-sm font-black tracking-[0.15em] text-foreground uppercase'>
         {title}
       </h3>
       <FieldGroup className='gap-5 p-4'>{children}</FieldGroup>
@@ -135,10 +134,31 @@ function PanelSection({ title, children }: { title: string; children: ReactNode 
   )
 }
 
-function IconAction({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+function IconAction({
+  label,
+  blob,
+  onClick,
+  children,
+}: {
+  label: string
+  blob: 'blue' | 'green' | 'orange' | 'purple' | 'red'
+  onClick: () => void
+  children: ReactNode
+}) {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant='ghost' size='icon-sm' aria-label={label} onClick={onClick} />}>
+      <TooltipTrigger
+        render={
+          <Button
+            variant='ghost'
+            size='icon'
+            aria-label={label}
+            onClick={onClick}
+            style={{ backgroundImage: `url(/blobs/blob-${blob}.svg)` }}
+            className='rounded-full bg-transparent bg-contain bg-center bg-no-repeat text-white transition-transform hover:scale-110 hover:bg-transparent hover:text-white active:scale-95 dark:hover:bg-transparent'
+          />
+        }
+      >
         {children}
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
