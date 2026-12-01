@@ -235,7 +235,7 @@ export const Carousel = ({
 
       <div
         className={cn(
-          'group/carousel relative aspect-3/4 overflow-hidden border bg-muted',
+          'group/carousel relative aspect-3/4 overflow-hidden border bg-black/50 backdrop-blur-[1px]',
           isVertical ? 'flex-1' : 'w-full',
         )}
       >
@@ -263,7 +263,7 @@ export const Carousel = ({
         >
           {slides.map((image, s) => (
             <div key={s} aria-hidden={s === 0 || s === total + 1} className='size-full shrink-0 snap-start'>
-              <img src={image} alt='image' draggable={false} className='pointer-events-none size-full object-cover' />
+              <img src={image} alt='image' draggable={false} className='pointer-events-none size-full object-contain' />
             </div>
           ))}
         </div>
