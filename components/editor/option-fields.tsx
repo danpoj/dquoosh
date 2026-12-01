@@ -61,7 +61,7 @@ export function NumberInput({
       onKeyDown={(e) => {
         if (e.key === 'Enter') e.currentTarget.blur()
       }}
-      className={cn('h-7 w-20 px-2 text-right font-mono text-xs tabular-nums md:text-xs', className)}
+      className={cn('h-7 w-20 px-2 text-right text-xs tabular-nums md:text-xs', className)}
     />
   )
 }

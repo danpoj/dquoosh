@@ -122,9 +122,7 @@ export function ResultPanel({
             ) : (
               <>
                 모든 이미지 다운로드
-                <span className='ml-auto pl-3 font-mono text-xs text-muted-foreground tabular-nums'>
-                  ZIP · {imageCount}장
-                </span>
+                <span className='ml-auto pl-3 text-xs text-muted-foreground tabular-nums'>ZIP · {imageCount}장</span>
               </>
             )}
           </DropdownMenuItem>

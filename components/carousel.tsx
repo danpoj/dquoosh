@@ -291,7 +291,7 @@ export const Carousel = ({
         </Button>
 
         <div className='absolute right-3 bottom-3 flex items-center bg-black/60 backdrop-blur-sm overflow-hidden'>
-          <div className='pointer-events-none pl-3 pr-2 font-mono text-[11px] text-white tabular-nums'>
+          <div className='pointer-events-none pl-3 pr-2 text-[11px] text-white tabular-nums'>
             {index + 1} / {total}
           </div>
           <Button

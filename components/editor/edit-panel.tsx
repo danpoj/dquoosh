@@ -54,7 +54,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
           <p className='truncate text-sm font-semibold' title={file.name}>
             {file.name}
           </p>
-          <p className='mt-1 font-mono text-[11px] font-normal text-muted-foreground tabular-nums'>
+          <p className='mt-1 text-[11px] font-normal text-muted-foreground tabular-nums'>
             {dimensions ? `${dimensions.width}×${dimensions.height}` : '—'} · {formatBytes(file.size)}
           </p>
         </div>
@@ -126,7 +126,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
 function PanelSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className='border-b last:border-b-0'>
-      <h3 className='flex h-10 items-center gap-2 border-b bg-linear-to-tr from-neutral-100 to-white dark:from-neutral-800 dark:to-neutral-900 px-4 font-mono text-sm font-black tracking-[0.15em] text-foreground uppercase'>
+      <h3 className='flex h-10 items-center gap-2 border-b bg-linear-to-tr from-neutral-100 to-white dark:from-neutral-800 dark:to-neutral-900 px-4 text-sm font-black tracking-[0.15em] text-foreground uppercase'>
         {title}
       </h3>
       <FieldGroup className='gap-5 p-4'>{children}</FieldGroup>

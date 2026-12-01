@@ -15,9 +15,7 @@ export function DragOverlay({ visible }: { visible: boolean }) {
           <IconArrowDown className='size-6' stroke={1.75} />
         </span>
         <p className='text-2xl font-semibold tracking-tight sm:text-3xl'>여기에 놓아 추가하기</p>
-        <p className='font-mono text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'>
-          Release to Upload
-        </p>
+        <p className='text-[11px] font-normal tracking-[0.2em] text-muted-foreground uppercase'>Release to Upload</p>
       </div>
     </div>
   )

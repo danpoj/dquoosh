@@ -25,7 +25,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
               dquoosh
             </p>
           </div>
-          <span className='border border-white/15 bg-white/5 px-7 py-3.5 font-mono text-xs font-normal tracking-[0.35em] text-white/80 uppercase transition-colors group-hover:border-white/40 group-hover:bg-white/10 group-hover:text-white'>
+          <span className='border border-white/15 bg-white/5 px-7 py-3.5 text-xs font-normal tracking-[0.35em] text-white/80 uppercase transition-colors group-hover:border-white/40 group-hover:bg-white/10 group-hover:text-white'>
             click or drag images
           </span>
         </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
@@ -14,11 +13,6 @@ const nexonGothic = localFont({
   ],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-
 export const metadata: Metadata = {
   title: 'dquoosh',
   description: 'image compression web app',
@@ -26,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='ko' className={`dark ${nexonGothic.variable} ${geistMono.variable} h-full antialiased font-semibold`}>
+    <html lang='ko' className={`dark ${nexonGothic.variable} h-full antialiased font-semibold`}>
       <body className='min-h-full flex flex-col'>
         <TooltipProvider>{children}</TooltipProvider>
       </body>
