@@ -36,7 +36,9 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon render={<IconCaretDownFilled className='pointer-events-none size-4 text-muted-foreground' />} />
+      <SelectPrimitive.Icon
+        render={<IconCaretDownFilled className='pointer-events-none size-4 text-muted-foreground' />}
+      />
     </SelectPrimitive.Trigger>
   )
 }

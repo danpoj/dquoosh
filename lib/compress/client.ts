@@ -8,8 +8,7 @@ import type { ImageSettings } from './settings'
 function createCompressor() {
   let worker: Worker | null = null
   let nextId = 0
-  let pending: { id: number; resolve: (output: CompressOutput) => void; reject: (error: unknown) => void } | null =
-    null
+  let pending: { id: number; resolve: (output: CompressOutput) => void; reject: (error: unknown) => void } | null = null
 
   function getWorker() {
     if (worker) return worker

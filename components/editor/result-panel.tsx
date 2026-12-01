@@ -59,7 +59,10 @@ export function ResultPanel({
       <div
         aria-live='polite'
         aria-busy={pending}
-        className={cn('flex h-12 min-w-0 flex-1 transition-opacity max-sm:flex-none', pending && result && 'opacity-60')}
+        className={cn(
+          'flex h-12 min-w-0 flex-1 transition-opacity max-sm:flex-none',
+          pending && result && 'opacity-60',
+        )}
       >
         {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
         <div
@@ -100,11 +103,7 @@ export function ResultPanel({
 
       <DropdownMenu>
         <DropdownMenuTrigger aria-label='다운로드' className={downloadClassName}>
-          {downloadAllProgress ? (
-            <Spinner className='size-6' />
-          ) : (
-            <IconDownload className='size-6' stroke={2.25} />
-          )}
+          {downloadAllProgress ? <Spinner className='size-6' /> : <IconDownload className='size-6' stroke={2.25} />}
         </DropdownMenuTrigger>
         <DropdownMenuContent side='top' align='end' sideOffset={8} className='w-auto'>
           <DropdownMenuItem
