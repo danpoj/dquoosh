@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='ko' className={`${nexonGothic.variable} ${geistMono.variable} h-full antialiased font-semibold`}>
+    <html lang='ko' className={`dark ${nexonGothic.variable} ${geistMono.variable} h-full antialiased font-semibold`}>
       <body className='min-h-full flex flex-col'>
         <TooltipProvider>{children}</TooltipProvider>
       </body>

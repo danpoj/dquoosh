@@ -223,7 +223,7 @@ export const Carousel = ({
                 className={cn(
                   'inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden border-2 bg-transparent p-0 aspect-3/4 outline-none transition-[opacity,border-color] select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px',
                   isVertical ? 'h-auto w-full' : 'h-full w-auto',
-                  i === index ? 'border-foreground' : 'border-transparent opacity-60 hover:opacity-100',
+                  i === index ? 'border-foreground' : 'border-transparent opacity-80 hover:opacity-100',
                 )}
               >
                 <img src={image} alt='image' draggable={false} className='size-full object-cover' />

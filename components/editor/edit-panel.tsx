@@ -1,21 +1,11 @@
 'use client'
 
-import {
-  IconArrowDown,
-  IconArrowUp,
-  IconCheck,
-  IconCopy,
-  IconDownload,
-  IconRestore,
-  IconTrash,
-} from '@tabler/icons-react'
+import { IconCheck, IconCopy, IconRestore, IconTrash } from '@tabler/icons-react'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
-import { Spinner } from '@/components/ui/spinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { UploadedImage } from '@/components/upload/image-uploader'
-import { useCompressedImage, type CompressResult } from '@/hooks/use-compressed-image'
 import {
   CODECS,
   DEFAULT_SETTINGS,
@@ -42,7 +32,6 @@ type Props = {
 
 export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, onRemove, className }: Props) {
   const { file, dimensions, settings } = image
-  const compression = useCompressedImage(file, settings)
   // 적용 직후의 설정 객체를 기억해 두면, 설정을 다시 바꾸는 순간 "적용됨" 표시가 자연스럽게 사라진다
   const [appliedSettings, setAppliedSettings] = useState<ImageSettings | null>(null)
   const applied = appliedSettings === settings
@@ -79,7 +68,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
         </div>
       </div>
 
-      {/* 패널이 화면 높이를 넘지 않도록 옵션 영역만 스크롤한다. 헤더와 결과 영역은 항상 보인다 */}
+      {/* 패널이 화면 높이를 넘지 않도록 옵션 영역만 스크롤한다. 헤더와 하단 버튼은 항상 보인다 */}
       <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
         <PanelSection title='Edit'>
           <SwitchOption
@@ -111,17 +100,11 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
         </PanelSection>
       </div>
 
-      <div className='flex flex-col gap-3 border-t p-4'>
-        <ResultSummary
-          originalSize={file.size}
-          baseName={file.name.replace(/\.[^.]+$/, '')}
-          result={compression.result}
-          pending={compression.pending}
-          error={compression.error}
-        />
+      <div className='border-t p-4'>
         <Button
           variant='outline'
           size='lg'
+          className='w-full'
           disabled={imageCount < 2}
           onClick={() => {
             onApplyToAll()
@@ -160,83 +143,5 @@ function IconAction({ label, onClick, children }: { label: string; onClick: () =
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
-  )
-}
-
-function ResultSummary({
-  originalSize,
-  baseName,
-  result,
-  pending,
-  error,
-}: {
-  originalSize: number
-  baseName: string
-  result: CompressResult | undefined
-  pending: boolean
-  error: string | undefined
-}) {
-  const size = result?.blob.size
-  const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
-  const ready = result && !pending
-
-  return (
-    <div className='flex items-stretch gap-2'>
-      <div
-        aria-live='polite'
-        aria-busy={pending}
-        className={cn('flex min-w-0 flex-1 items-stretch border transition-opacity', pending && result && 'opacity-60')}
-      >
-        <div className='flex w-24 shrink-0 items-center justify-center gap-0.5 bg-foreground text-background'>
-          {ratio === null ? (
-            <span className='text-2xl font-semibold'>—</span>
-          ) : (
-            <>
-              {ratio >= 0 ? (
-                <IconArrowDown aria-label='감소' className='size-4' stroke={2.5} />
-              ) : (
-                <IconArrowUp aria-label='증가' className='size-4' stroke={2.5} />
-              )}
-              <span className='text-2xl font-semibold tabular-nums'>{Math.abs(ratio)}</span>
-              <span className='self-start pt-3 text-[11px]'>%</span>
-            </>
-          )}
-        </div>
-        <div className='flex min-w-0 flex-col justify-center gap-1 px-3 py-2.5'>
-          {error ? (
-            <p role='alert' className='text-xs font-normal text-destructive'>
-              {error}
-            </p>
-          ) : (
-            <>
-              <p className='flex items-center gap-1.5 text-sm font-semibold tabular-nums'>
-                {pending && <Spinner className='size-3.5' />}
-                {size !== undefined ? formatBytes(size) : pending ? '압축 중…' : '—'}
-              </p>
-              <p className='truncate font-mono text-[11px] font-normal text-muted-foreground tabular-nums'>
-                원본 {formatBytes(originalSize)}
-                {result && result.width > 0 && ` · ${result.width}×${result.height}`}
-              </p>
-            </>
-          )}
-        </div>
-      </div>
-
-      {ready ? (
-        <Button
-          size='icon-lg'
-          aria-label='변환된 이미지 다운로드'
-          className='h-auto w-14'
-          nativeButton={false}
-          render={<a href={result.url} download={`${baseName}.${result.extension}`} />}
-        >
-          <IconDownload />
-        </Button>
-      ) : (
-        <Button size='icon-lg' aria-label='변환된 이미지 다운로드' className='h-auto w-14' disabled>
-          <IconDownload />
-        </Button>
-      )}
-    </div>
   )
 }
