@@ -30,7 +30,7 @@ export function ImageEditor({ image, compression, className, ...panelProps }: Pr
         result={compression.result}
         pending={compression.pending}
         error={compression.error}
-        className='shrink-0 shadow-2xl max-md:border-x-0 max-md:border-b-0'
+        className='shrink-0 max-md:p-3'
       />
     </div>
   )

@@ -31,27 +31,27 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
   const ready = result && !pending
 
   return (
-    <section aria-label='변환 결과' className={cn('flex items-center gap-3 border bg-background p-3', className)}>
+    <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-md:justify-end', className)}>
       <div
         aria-live='polite'
         aria-busy={pending}
-        className={cn('flex h-14 min-w-0 flex-1 items-stretch transition-opacity', pending && result && 'opacity-60')}
+        className={cn('flex h-12 min-w-0 flex-1 transition-opacity max-md:flex-none', pending && result && 'opacity-60')}
       >
         {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
-        <div className='relative z-10 flex w-28 shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] bg-sky-500 pr-3 text-white [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]'>
+        <div className='relative z-10 flex pl-2 pr-6 shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] bg-sky-500 text-white [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]'>
           {ratio === null ? (
             <span className='text-3xl font-bold'>—</span>
           ) : (
             <>
               {ratio >= 0 ? (
-                <IconArrowDown aria-label='감소' className='size-5 text-white/80' stroke={2} />
+                <IconArrowDown aria-label='감소' className='size-5 stroke-3' stroke={2} />
               ) : (
-                <IconArrowUp aria-label='증가' className='size-5 text-white/80' stroke={2} />
+                <IconArrowUp aria-label='증가' className='size-5 stroke-3' stroke={2} />
               )}
-              <span className='text-4xl leading-none font-extrabold tabular-nums [text-shadow:0_2px_4px_rgb(0_0_0/0.25)]'>
+              <span className='text-3xl leading-none font-extrabold tabular-nums [text-shadow:0_2px_4px_rgb(0_0_0/0.25)]'>
                 {Math.abs(ratio)}
               </span>
-              <span className='self-start pt-1.5 text-sm font-normal'>%</span>
+              <span className='self-start pt-1.5 text-sm font-black'>%</span>
             </>
           )}
         </div>
@@ -61,7 +61,7 @@ export function ResultPanel({ originalSize, baseName, result, pending, error, cl
               {error}
             </p>
           ) : (
-            <p className='flex items-center gap-1.5 text-lg font-normal text-white tabular-nums'>
+            <p className='flex items-center gap-1.5 font-bold text-white tabular-nums'>
               {pending && <Spinner className='size-4' />}
               {size !== undefined ? <SizeText bytes={size} /> : pending ? '압축 중…' : '—'}
             </p>
