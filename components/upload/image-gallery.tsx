@@ -2,6 +2,7 @@
 
 import { IconPhotoFilled, IconPhotoPlus, IconX } from '@tabler/icons-react'
 import { useRef, useState } from 'react'
+import { BrandLogo } from '@/components/brand-logo'
 import { Carousel } from '@/components/carousel'
 import { ImageEditor } from '@/components/editor/image-editor'
 import { useI18n } from '@/components/i18n-provider'
@@ -60,7 +61,7 @@ export function ImageGallery({
       </div>
 
       <div className='absolute top-4 left-4 flex h-12 items-center gap-1.5 sm:top-6 sm:left-6'>
-        <img src='/brand.svg' alt='' className='size-9' />
+        <BrandLogo className='size-9' />
         <p translate='no' className='mt-1.5 text-xl font-semibold tracking-tight text-foreground'>
           dquoosh
         </p>

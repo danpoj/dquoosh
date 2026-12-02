@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/brand-logo'
 import { useI18n } from '@/components/i18n-provider'
 import { LanguageToggle } from '@/components/language-toggle'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -28,7 +29,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
         <div className='flex flex-col items-center gap-12 px-4 md:flex-row-reverse md:gap-16'>
           <div className='flex flex-col items-center gap-4'>
             <div className='flex items-center gap-2'>
-              <img src='/brand.svg' alt='' fetchPriority='high' className='size-16 lg:size-20' />
+              <BrandLogo priority className='size-16 lg:size-20' />
               <p translate='no' className='mt-3 text-3xl font-bold tracking-tight text-foreground lg:text-4xl'>
                 dquoosh
               </p>
