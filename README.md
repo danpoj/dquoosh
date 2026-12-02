@@ -4,7 +4,7 @@
 
 ## Squoosh, plus multiple images
 
-dquoosh is built on the same codecs as [Squoosh](https://squoosh.app/), so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
+dquoosh is built on the same codecs as <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>, so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
 
 ### Everything from Squoosh
 
@@ -23,4 +23,4 @@ dquoosh is built on the same codecs as [Squoosh](https://squoosh.app/), so you g
 
 ## Credits
 
-Image codecs are provided by [jSquash](https://github.com/jamsinclair/jSquash), which packages the WebAssembly codecs from [Squoosh](https://github.com/GoogleChromeLabs/squoosh).
+Image codecs are provided by <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, which packages the WebAssembly codecs from <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
