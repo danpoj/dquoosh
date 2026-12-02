@@ -38,8 +38,9 @@ export function FallingBlobs() {
     let frame = 0
     const elements: HTMLImageElement[] = []
 
-    // 물리 엔진은 이 연출에만 쓰이므로 첫 화면 번들에서 빼고 필요할 때 불러온다
-    import('matter-js').then(({ default: Matter }) => {
+    const start = async () => {
+      // 물리 엔진은 이 연출에만 쓰이므로 첫 화면 번들에서 빼고 필요할 때 불러온다
+      const { default: Matter } = await import('matter-js')
       if (cancelled) return
       const { Engine, Bodies, Body, Composite } = Matter
 
@@ -47,6 +48,23 @@ export function FallingBlobs() {
       const height = container.clientHeight
       const size = BLOB_SIZE
       const count = Math.min(Math.max(Math.round((0.2 * width * height) / (size * size)), 12), 90)
+
+      // 애니메이션 도중에 DOM 삽입·레이어 생성·이미지 디코드가 끼어들지 않도록 블롭 요소를 미리 다 만들어 둔다.
+      // 떨어지기 전까지는 화면 위쪽 바깥에 숨겨 둔다.
+      const hidden = `translate3d(0, ${-height - size * 2}px, 0)`
+      for (let i = 0; i < count; i++) {
+        const element = document.createElement('img')
+        element.src = BLOBS[i % BLOBS.length]
+        element.alt = ''
+        element.draggable = false
+        element.className = 'absolute bottom-0 left-0 select-none will-change-transform'
+        element.style.width = element.style.height = `${size}px`
+        element.style.transform = hidden
+        elements.push(element)
+      }
+      container.append(...elements)
+      await Promise.allSettled(elements.map((element) => element.decode()))
+      if (cancelled) return
 
       const engine = Engine.create({ enableSleeping: true, gravity: { x: 0, y: GRAVITY } })
       const wall = { isStatic: true, friction: 0.4 }
@@ -57,7 +75,16 @@ export function FallingBlobs() {
         Bodies.rectangle(width + thickness / 2, height / 2, thickness, height * 4, wall),
       ])
 
-      const pairs: { body: Matter.Body; element: HTMLImageElement }[] = []
+      // prev* 는 직전 물리 스텝의 상태. 화면에는 이전 스텝과 현재 스텝 사이를 보간해 그린다.
+      const pairs: {
+        body: Matter.Body
+        element: HTMLImageElement
+        prevX: number
+        prevY: number
+        prevAngle: number
+        /** 잠든 상태로 최종 위치에 그려졌는지 */
+        rested: boolean
+      }[] = []
 
       const spawn = (index: number) => {
         const radius = size * HIT_RADIUS_RATIO
@@ -71,25 +98,29 @@ export function FallingBlobs() {
         Body.setAngle(body, Math.random() * Math.PI * 2)
         Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.15)
         Composite.add(engine.world, body)
-
-        const element = document.createElement('img')
-        element.src = BLOBS[index % BLOBS.length]
-        element.alt = ''
-        element.draggable = false
-        element.decoding = 'async'
-        element.className = 'absolute bottom-0 left-0 select-none will-change-transform'
-        element.style.width = element.style.height = `${size}px`
-        container.appendChild(element)
-        elements.push(element)
-        pairs.push({ body, element })
+        pairs.push({
+          body,
+          element: elements[index],
+          prevX: body.position.x,
+          prevY: body.position.y,
+          prevAngle: body.angle,
+          rested: false,
+        })
       }
 
-      // 바닥 기준으로 배치해 연출이 끝난 뒤 창 높이가 바뀌어도 블롭이 바닥에 붙어 있게 한다
-      const draw = () => {
-        for (const { body, element } of pairs) {
-          const tx = body.position.x - size / 2
-          const ty = body.position.y - height + size / 2
-          element.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${body.angle}rad)`
+      // 바닥 기준으로 배치해 연출이 끝난 뒤 창 높이가 바뀌어도 블롭이 바닥에 붙어 있게 한다.
+      // alpha 는 직전 스텝에서 현재 스텝까지 진행한 비율(0~1). 화면 주사율과 물리 스텝이 어긋나도 매끄럽게 보이게 한다.
+      const draw = (alpha: number) => {
+        for (const pair of pairs) {
+          const { body, element } = pair
+          // 잠든 블롭은 최종 위치에 한 번 그린 뒤로는 건드리지 않는다
+          const resting = body.isSleeping && pair.prevX === body.position.x && pair.prevY === body.position.y
+          if (resting && pair.rested) continue
+          pair.rested = resting
+          const x = pair.prevX + (body.position.x - pair.prevX) * alpha
+          const y = pair.prevY + (body.position.y - pair.prevY) * alpha
+          const angle = pair.prevAngle + (body.angle - pair.prevAngle) * alpha
+          element.style.transform = `translate3d(${x - size / 2}px, ${y - height + size / 2}px, 0) rotate(${angle}rad)`
         }
       }
 
@@ -106,22 +137,30 @@ export function FallingBlobs() {
         last = now
         while (accumulator >= STEP_MS) {
           while (spawned < count && spawned * SPAWN_INTERVAL_MS <= simTime) spawn(spawned++)
+          for (const pair of pairs) {
+            pair.prevX = pair.body.position.x
+            pair.prevY = pair.body.position.y
+            pair.prevAngle = pair.body.angle
+          }
           Engine.update(engine, STEP_MS)
           accumulator -= STEP_MS
           simTime += STEP_MS
         }
-        draw()
 
         const settled = spawned === count && pairs.every(({ body }) => body.isSleeping)
         if (settled || simTime > MAX_DURATION_MS) {
+          // 마지막은 보간 없이 실제 최종 위치에 그린다
+          draw(1)
           for (const element of elements) element.classList.remove('will-change-transform')
           Engine.clear(engine)
           return
         }
+        draw(accumulator / STEP_MS)
         frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
-    })
+    }
+    start()
 
     return () => {
       cancelled = true
