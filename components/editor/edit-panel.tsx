@@ -1,6 +1,6 @@
 'use client'
 
-import { IconCheck, IconCopy, IconRestore, IconTrash } from '@tabler/icons-react'
+import { IconRestore, IconTrash } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
@@ -15,6 +15,7 @@ import {
 } from '@/lib/compress/settings'
 import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { ApplyAllButton } from './apply-all-button'
 import { CodecOptionsForm } from './codec-options'
 import { Reveal, SelectOption, SwitchOption } from './option-fields'
 import { ResizeOptions } from './resize-options'
@@ -36,7 +37,7 @@ export function EditPanel({
   imageCount,
   onSettingsChange,
   onApplyToAll,
-  allApplied: applied,
+  allApplied,
   onRemove,
   className,
 }: Props) {
@@ -106,20 +107,7 @@ export function EditPanel({
       </div>
 
       <div className='border-t p-4'>
-        <Button
-          variant='outline'
-          size='lg'
-          className='w-full'
-          disabled={imageCount < 2}
-          onClick={onApplyToAll}
-        >
-          {applied ? (
-            <IconCheck data-icon='inline-start' aria-hidden='true' />
-          ) : (
-            <IconCopy data-icon='inline-start' aria-hidden='true' />
-          )}
-          {applied ? `${imageCount}장 모두에 적용됨` : '현재 설정을 모든 이미지에 적용'}
-        </Button>
+        <ApplyAllButton imageCount={imageCount} allApplied={allApplied} onApply={onApplyToAll} />
       </div>
     </aside>
   )
