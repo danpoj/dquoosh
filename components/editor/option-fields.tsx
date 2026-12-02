@@ -230,6 +230,16 @@ export function SelectOption<T extends string | number>({
   )
 }
 
+export function Reveal({ show, children }: { show: boolean; children: ReactNode }) {
+  return (
+    <Collapsible open={show} className='contents'>
+      <CollapsibleContent className='-mx-4 -mt-5 -mb-4 h-(--collapsible-panel-height) overflow-hidden transition-[height,margin-bottom] duration-200 ease-out data-ending-style:mb-0 data-ending-style:h-0 data-starting-style:mb-0 data-starting-style:h-0 motion-reduce:transition-none'>
+        <div className='flex flex-col gap-5 px-4 pt-5 pb-4'>{children}</div>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
 export function AdvancedOptions({ children }: { children: ReactNode }) {
   return (
     <Collapsible className='-mx-4 -mb-4 border-t'>

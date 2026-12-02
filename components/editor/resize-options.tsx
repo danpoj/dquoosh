@@ -3,7 +3,7 @@
 import { useId } from 'react'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { BASIC_RESIZE_METHODS, RESIZE_METHODS, type Dimensions, type ResizeSettings } from '@/lib/compress/settings'
-import { AdvancedOptions, NumberInput, SelectOption, SwitchOption } from './option-fields'
+import { AdvancedOptions, NumberInput, Reveal, SelectOption, SwitchOption } from './option-fields'
 
 const MAX_SIZE = 16384
 const PRESETS = [25, 33.33, 50, 100, 200, 300, 400]
@@ -103,16 +103,16 @@ export function ResizeOptions({
           )
         }
       />
-      {!resize.maintainAspect && (
+      <Reveal show={!resize.maintainAspect}>
         <SelectOption
           label='맞춤 방식'
           value={resize.fitMethod}
           items={FIT_METHODS}
           onValueChange={(fitMethod) => onChange({ fitMethod })}
         />
-      )}
+      </Reveal>
 
-      {BASIC_RESIZE_METHODS.includes(resize.method) && (
+      <Reveal show={BASIC_RESIZE_METHODS.includes(resize.method)}>
         <AdvancedOptions>
           <SwitchOption
             label='알파 사전 곱셈 (premultiply)'
@@ -125,7 +125,7 @@ export function ResizeOptions({
             onCheckedChange={(linearRGB) => onChange({ linearRGB })}
           />
         </AdvancedOptions>
-      )}
+      </Reveal>
     </div>
   )
 }

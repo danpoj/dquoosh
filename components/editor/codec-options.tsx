@@ -9,7 +9,7 @@ import type {
   OxipngOptions,
   WebpOptions,
 } from '@/lib/compress/settings'
-import { AdvancedOptions, NumberOption, SelectOption, SliderOption, SwitchOption } from './option-fields'
+import { AdvancedOptions, NumberOption, Reveal, SelectOption, SliderOption, SwitchOption } from './option-fields'
 
 type FormProps<T> = { options: T; onChange: (patch: Partial<T>) => void }
 
@@ -82,38 +82,36 @@ function JpegForm({ options: o, onChange }: FormProps<JpegOptions>) {
           items={JPEG_COLOR_SPACES}
           onValueChange={(color_space) => onChange({ color_space })}
         />
-        {isYCbCr && (
+        <Reveal show={isYCbCr}>
           <SwitchOption
             label='크로마 자동 서브샘플링'
             checked={o.auto_subsample}
             onCheckedChange={(auto_subsample) => onChange({ auto_subsample })}
           />
-        )}
-        {isYCbCr && !o.auto_subsample && (
-          <SliderOption
-            label='크로마 서브샘플링'
-            value={o.chroma_subsample}
-            min={1}
-            max={4}
-            onValueChange={(chroma_subsample) => onChange({ chroma_subsample })}
-          />
-        )}
-        {isYCbCr && (
+          <Reveal show={!o.auto_subsample}>
+            <SliderOption
+              label='크로마 서브샘플링'
+              value={o.chroma_subsample}
+              min={1}
+              max={4}
+              onValueChange={(chroma_subsample) => onChange({ chroma_subsample })}
+            />
+          </Reveal>
           <SwitchOption
             label='크로마 품질 따로 지정'
             checked={o.separate_chroma_quality}
             onCheckedChange={(separate_chroma_quality) => onChange({ separate_chroma_quality })}
           />
-        )}
-        {isYCbCr && o.separate_chroma_quality && (
-          <SliderOption
-            label='크로마 품질'
-            value={o.chroma_quality}
-            min={0}
-            max={100}
-            onValueChange={(chroma_quality) => onChange({ chroma_quality })}
-          />
-        )}
+          <Reveal show={o.separate_chroma_quality}>
+            <SliderOption
+              label='크로마 품질'
+              value={o.chroma_quality}
+              min={0}
+              max={100}
+              onValueChange={(chroma_quality) => onChange({ chroma_quality })}
+            />
+          </Reveal>
+        </Reveal>
         <SwitchOption
           label='베이스라인 (구형 디코더 호환)'
           checked={o.baseline}
@@ -288,7 +286,7 @@ function WebpForm({ options: o, onChange }: FormProps<WebpOptions>) {
               checked={o.autofilter === 1}
               onCheckedChange={(v) => onChange({ autofilter: flag(v) })}
             />
-            {o.autofilter !== 1 && (
+            <Reveal show={o.autofilter !== 1}>
               <SliderOption
                 label='필터 강도'
                 value={o.filter_strength}
@@ -296,7 +294,7 @@ function WebpForm({ options: o, onChange }: FormProps<WebpOptions>) {
                 max={100}
                 onValueChange={(filter_strength) => onChange({ filter_strength })}
               />
-            )}
+            </Reveal>
             <SwitchOption
               label='강한 필터'
               checked={o.filter_type === 1}
@@ -418,7 +416,7 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
   return (
     <>
       <SwitchOption label='무손실' checked={o.lossless} onCheckedChange={(lossless) => onChange({ lossless })} />
-      {!o.lossless && (
+      <Reveal show={!o.lossless}>
         <SliderOption
           label='품질'
           value={o.quality}
@@ -426,7 +424,7 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
           max={100}
           onValueChange={(quality) => onChange({ quality })}
         />
-      )}
+      </Reveal>
       <SliderOption
         label='압축 노력'
         description='높을수록 느리지만 더 작아져요.'
@@ -436,30 +434,28 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
         onValueChange={(effort) => onChange({ speed: 10 - effort })}
       />
       <AdvancedOptions>
-        {!o.lossless && (
+        <Reveal show={!o.lossless}>
           <SwitchOption
             label='알파 품질 따로 지정'
             checked={separateAlpha}
             onCheckedChange={(v) => onChange({ qualityAlpha: v ? o.quality : -1 })}
           />
-        )}
-        {!o.lossless && separateAlpha && (
-          <SliderOption
-            label='알파 품질'
-            value={o.qualityAlpha}
-            min={0}
-            max={100}
-            onValueChange={(qualityAlpha) => onChange({ qualityAlpha })}
-          />
-        )}
-        {!o.lossless && (
+          <Reveal show={separateAlpha}>
+            <SliderOption
+              label='알파 품질'
+              value={o.qualityAlpha}
+              min={0}
+              max={100}
+              onValueChange={(qualityAlpha) => onChange({ qualityAlpha })}
+            />
+          </Reveal>
           <SelectOption
             label='크로마 서브샘플링'
             value={o.subsample}
             items={AVIF_SUBSAMPLE}
             onValueChange={(subsample) => onChange({ subsample })}
           />
-        )}
+        </Reveal>
         <SelectOption
           label='비트 깊이'
           value={o.bitDepth}
@@ -523,7 +519,7 @@ function JxlForm({ options: o, onChange }: FormProps<JxlOptions>) {
   return (
     <>
       <SwitchOption label='무손실' checked={o.lossless} onCheckedChange={(lossless) => onChange({ lossless })} />
-      {!o.lossless && (
+      <Reveal show={!o.lossless}>
         <SliderOption
           label='품질'
           value={o.quality}
@@ -531,7 +527,7 @@ function JxlForm({ options: o, onChange }: FormProps<JxlOptions>) {
           max={100}
           onValueChange={(quality) => onChange({ quality })}
         />
-      )}
+      </Reveal>
       <SliderOption
         label='압축 노력'
         description='높을수록 느리지만 더 작아져요.'

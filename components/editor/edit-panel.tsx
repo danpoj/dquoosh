@@ -16,7 +16,7 @@ import {
 import { formatBytes } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { CodecOptionsForm } from './codec-options'
-import { SelectOption, SwitchOption } from './option-fields'
+import { Reveal, SelectOption, SwitchOption } from './option-fields'
 import { ResizeOptions } from './resize-options'
 
 const CODEC_ITEMS = CODECS.map(({ label, value }) => ({ label, value }))
@@ -82,9 +82,9 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
             disabled={isOriginal || !dimensions}
             onCheckedChange={(enabled) => changeResize({ enabled })}
           />
-          {settings.resize.enabled && !isOriginal && dimensions && (
-            <ResizeOptions resize={settings.resize} source={dimensions} onChange={changeResize} />
-          )}
+          <Reveal show={settings.resize.enabled && !isOriginal && !!dimensions}>
+            {dimensions && <ResizeOptions resize={settings.resize} source={dimensions} onChange={changeResize} />}
+          </Reveal>
         </PanelSection>
 
         <PanelSection title='압축'>
