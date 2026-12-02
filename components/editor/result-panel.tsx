@@ -49,16 +49,14 @@ export function ResultPanel({
   const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
   const ready = result && !pending
   const tone: Tone = ratio === null || ratio > 0 ? 'shrank' : ratio === 0 ? 'same' : 'grew'
+  const shimmer = pending && 'shimmer text-white/40'
 
   return (
     <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-sm:justify-end', className)}>
       <div
         aria-live='polite'
         aria-busy={pending}
-        className={cn(
-          'flex h-12 min-w-0 flex-1 transition-opacity max-sm:flex-none',
-          pending && result && 'opacity-60',
-        )}
+        className='flex h-12 min-w-0 flex-1 max-sm:flex-none'
       >
         <div
           className={cn(
@@ -67,18 +65,23 @@ export function ResultPanel({
           )}
         >
           {ratio === null ? (
-            <span className='text-3xl font-bold'>—</span>
+            <span className={cn('text-3xl font-bold', shimmer)}>—</span>
           ) : (
             <>
               {ratio >= 0 ? (
-                <IconArrowDown aria-label='감소' className='size-5 stroke-3' stroke={2} />
+                <IconArrowDown aria-label='감소' className={cn('size-5 stroke-3', pending && 'text-white/40')} stroke={2} />
               ) : (
-                <IconArrowUp aria-label='증가' className='size-5 stroke-3' stroke={2} />
+                <IconArrowUp aria-label='증가' className={cn('size-5 stroke-3', pending && 'text-white/40')} stroke={2} />
               )}
-              <span className='text-3xl leading-none font-extrabold tabular-nums [text-shadow:0_2px_4px_rgb(0_0_0/0.25)]'>
+              <span
+                className={cn(
+                  'text-3xl leading-none font-extrabold tabular-nums',
+                  shimmer || '[text-shadow:0_2px_4px_rgb(0_0_0/0.25)]',
+                )}
+              >
                 {Math.abs(ratio)}
               </span>
-              <span className='self-start pt-1.5 text-sm font-black'>%</span>
+              <span className={cn('self-start pt-1.5 text-sm font-black', shimmer)}>%</span>
             </>
           )}
         </div>
@@ -88,8 +91,7 @@ export function ResultPanel({
               {error}
             </p>
           ) : (
-            <p className='flex items-center gap-1.5 font-bold text-white tabular-nums'>
-              {pending && <Spinner className='size-4' />}
+            <p className={cn('font-bold text-white tabular-nums', shimmer)}>
               {size !== undefined ? <SizeText bytes={size} tone={tone} /> : pending ? '압축 중…' : '—'}
             </p>
           )}
