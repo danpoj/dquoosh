@@ -10,6 +10,7 @@ import type { UploadedImage } from '@/components/upload/image-uploader'
 import {
   CODECS,
   DEFAULT_SETTINGS,
+  OPAQUE_CODECS,
   type CodecOptions,
   type ImageSettings,
   type ResizeSettings,
@@ -89,7 +90,14 @@ export function EditPanel({
             onCheckedChange={(enabled) => changeResize({ enabled })}
           />
           <Reveal show={settings.resize.enabled && !isOriginal && !!dimensions}>
-            {dimensions && <ResizeOptions resize={settings.resize} source={dimensions} onChange={changeResize} />}
+            {dimensions && (
+              <ResizeOptions
+                resize={settings.resize}
+                source={dimensions}
+                supportsTransparency={!OPAQUE_CODECS.includes(settings.codec)}
+                onChange={changeResize}
+              />
+            )}
           </Reveal>
         </PanelSection>
 

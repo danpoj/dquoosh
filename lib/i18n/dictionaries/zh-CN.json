@@ -80,7 +80,11 @@
     "maintainAspect": "保持宽高比",
     "fitMethod": "适应方式",
     "stretch": "拉伸 (stretch)",
-    "contain": "裁剪适应 (contain)",
+    "cover": "裁剪填充 (cover)",
+    "contain": "留白适应 (contain)",
+    "transparentBackground": "透明留白",
+    "transparentUnsupported": "JPEG 不支持透明度，留白将使用下方颜色填充。",
+    "background": "留白颜色",
     "premultiply": "预乘 Alpha (premultiply)",
     "linearRGB": "在线性 RGB 中缩放"
   },

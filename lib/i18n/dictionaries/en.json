@@ -80,7 +80,11 @@
     "maintainAspect": "Keep aspect ratio",
     "fitMethod": "Fit method",
     "stretch": "Stretch",
-    "contain": "Crop to fit (contain)",
+    "cover": "Crop to fill (cover)",
+    "contain": "Fit with padding (contain)",
+    "transparentBackground": "Transparent padding",
+    "transparentUnsupported": "JPEG doesn't support transparency, so the padding uses the color below.",
+    "background": "Padding color",
     "premultiply": "Premultiply alpha",
     "linearRGB": "Resize in linear RGB"
   },

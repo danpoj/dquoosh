@@ -25,7 +25,9 @@ export type ResizeSettings = {
   height: number | null
   method: ResizeMethod
   maintainAspect: boolean
-  fitMethod: 'stretch' | 'contain'
+  fitMethod: 'stretch' | 'cover' | 'contain'
+  transparentBackground: boolean
+  background: string
   premultiply: boolean
   linearRGB: boolean
 }
@@ -134,6 +136,8 @@ export const CODECS = [
 
 export type Codec = (typeof CODECS)[number]['value']
 
+export const OPAQUE_CODECS: readonly Codec[] = ['mozjpeg']
+
 export type ImageSettings = {
   resize: ResizeSettings
   codec: Codec
@@ -148,6 +152,8 @@ export const DEFAULT_SETTINGS: ImageSettings = {
     method: 'lanczos3',
     maintainAspect: true,
     fitMethod: 'stretch',
+    transparentBackground: true,
+    background: '#ffffff',
     premultiply: true,
     linearRGB: true,
   },

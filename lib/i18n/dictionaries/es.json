@@ -80,7 +80,11 @@
     "maintainAspect": "Mantener proporción",
     "fitMethod": "Ajuste",
     "stretch": "Estirar (stretch)",
-    "contain": "Recortar para ajustar (contain)",
+    "cover": "Recortar para llenar (cover)",
+    "contain": "Ajustar con márgenes (contain)",
+    "transparentBackground": "Márgenes transparentes",
+    "transparentUnsupported": "JPEG no admite transparencia, así que los márgenes usan el color de abajo.",
+    "background": "Color de los márgenes",
     "premultiply": "Premultiplicar alfa",
     "linearRGB": "Redimensionar en RGB lineal"
   },

@@ -80,7 +80,11 @@
     "maintainAspect": "維持長寬比",
     "fitMethod": "符合方式",
     "stretch": "延展 (stretch)",
-    "contain": "裁切符合 (contain)",
+    "cover": "裁切填滿 (cover)",
+    "contain": "留白符合 (contain)",
+    "transparentBackground": "透明留白",
+    "transparentUnsupported": "JPEG 不支援透明度，留白會以下方顏色填滿。",
+    "background": "留白顏色",
     "premultiply": "預乘 Alpha (premultiply)",
     "linearRGB": "在線性 RGB 中縮放"
   },

@@ -80,7 +80,11 @@
     "maintainAspect": "Seitenverhältnis beibehalten",
     "fitMethod": "Anpassung",
     "stretch": "Strecken (stretch)",
-    "contain": "Zuschneiden (contain)",
+    "cover": "Zuschneiden und füllen (cover)",
+    "contain": "Einpassen mit Rand (contain)",
+    "transparentBackground": "Transparenter Rand",
+    "transparentUnsupported": "JPEG unterstützt keine Transparenz, daher wird der Rand mit der Farbe unten gefüllt.",
+    "background": "Randfarbe",
     "premultiply": "Alpha vormultiplizieren",
     "linearRGB": "In linearem RGB skalieren"
   },

@@ -80,7 +80,11 @@
     "maintainAspect": "Conserver les proportions",
     "fitMethod": "Ajustement",
     "stretch": "Étirer (stretch)",
-    "contain": "Recadrer pour ajuster (contain)",
+    "cover": "Recadrer pour remplir (cover)",
+    "contain": "Ajuster avec marges (contain)",
+    "transparentBackground": "Marges transparentes",
+    "transparentUnsupported": "Le JPEG ne gère pas la transparence : les marges utilisent la couleur ci-dessous.",
+    "background": "Couleur des marges",
     "premultiply": "Prémultiplier l'alpha",
     "linearRGB": "Redimensionner en RVB linéaire"
   },

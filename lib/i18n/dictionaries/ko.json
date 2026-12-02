@@ -80,7 +80,11 @@
     "maintainAspect": "비율 유지",
     "fitMethod": "맞춤 방식",
     "stretch": "늘이기 (stretch)",
-    "contain": "잘라서 맞추기 (contain)",
+    "cover": "잘라서 채우기 (cover)",
+    "contain": "여백 두고 맞추기 (contain)",
+    "transparentBackground": "투명 여백",
+    "transparentUnsupported": "JPEG는 투명도를 지원하지 않아 아래 색으로 여백을 채워요.",
+    "background": "여백 색상",
     "premultiply": "알파 사전 곱셈 (premultiply)",
     "linearRGB": "선형 RGB에서 리사이즈"
   },

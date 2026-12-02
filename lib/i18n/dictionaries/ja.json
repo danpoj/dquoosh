@@ -80,7 +80,11 @@
     "maintainAspect": "縦横比を維持",
     "fitMethod": "フィット方法",
     "stretch": "引き伸ばす (stretch)",
-    "contain": "切り取って合わせる (contain)",
+    "cover": "切り取って埋める (cover)",
+    "contain": "余白を付けて収める (contain)",
+    "transparentBackground": "透明な余白",
+    "transparentUnsupported": "JPEGは透明度に対応していないため、余白は下の色で塗りつぶされます。",
+    "background": "余白の色",
     "premultiply": "アルファ乗算済み (premultiply)",
     "linearRGB": "リニアRGBでリサイズ"
   },

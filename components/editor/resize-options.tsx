@@ -1,8 +1,9 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useI18n } from '@/components/i18n-provider'
-import { Field, FieldLabel } from '@/components/ui/field'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { BASIC_RESIZE_METHODS, RESIZE_METHODS, type Dimensions, type ResizeSettings } from '@/lib/compress/settings'
 import { AdvancedOptions, NumberInput, Reveal, SelectOption, SwitchOption } from './option-fields'
 
@@ -11,10 +12,12 @@ const PRESETS = [25, 33.33, 50, 100, 200, 300, 400]
 export function ResizeOptions({
   resize,
   source,
+  supportsTransparency,
   onChange,
 }: {
   resize: ResizeSettings
   source: Dimensions
+  supportsTransparency: boolean
   onChange: (patch: Partial<ResizeSettings>) => void
 }) {
   const { t } = useI18n()
@@ -55,8 +58,11 @@ export function ResizeOptions({
   ]
   const fitItems = [
     { label: t.resize.stretch, value: 'stretch' as const },
+    { label: t.resize.cover, value: 'cover' as const },
     { label: t.resize.contain, value: 'contain' as const },
   ]
+  const showBackground = !resize.maintainAspect && resize.fitMethod === 'contain'
+  const transparent = resize.transparentBackground && supportsTransparency
 
   return (
     <div className='flex flex-col gap-5'>
@@ -116,6 +122,24 @@ export function ResizeOptions({
           onValueChange={(fitMethod) => onChange({ fitMethod })}
         />
       </Reveal>
+      <Reveal show={showBackground}>
+        <div className='flex flex-col gap-5'>
+          <SwitchOption
+            label={t.resize.transparentBackground}
+            description={supportsTransparency ? undefined : t.resize.transparentUnsupported}
+            checked={transparent}
+            disabled={!supportsTransparency}
+            onCheckedChange={(transparentBackground) => onChange({ transparentBackground })}
+          />
+          <Reveal show={!transparent}>
+            <ColorOption
+              label={t.resize.background}
+              value={resize.background}
+              onValueChange={(background) => onChange({ background })}
+            />
+          </Reveal>
+        </div>
+      </Reveal>
 
       <Reveal show={BASIC_RESIZE_METHODS.includes(resize.method)}>
         <AdvancedOptions>
@@ -132,5 +156,62 @@ export function ResizeOptions({
         </AdvancedOptions>
       </Reveal>
     </div>
+  )
+}
+
+const HEX_COLOR = /^#[0-9a-f]{6}$/i
+
+function ColorOption({
+  label,
+  description,
+  value,
+  onValueChange,
+}: {
+  label: string
+  description?: string
+  value: string
+  onValueChange: (value: string) => void
+}) {
+  const id = useId()
+  const [draft, setDraft] = useState<string | null>(null)
+
+  const commit = () => {
+    if (draft === null) return
+    const next = (draft.startsWith('#') ? draft : `#${draft}`).toLowerCase()
+    setDraft(null)
+    if (HEX_COLOR.test(next) && next !== value) onValueChange(next)
+  }
+
+  return (
+    <Field orientation='horizontal'>
+      <div className='flex flex-1 flex-col gap-1'>
+        <FieldLabel htmlFor={id} className='font-normal'>
+          {label}
+        </FieldLabel>
+        {description && <FieldDescription className='text-xs'>{description}</FieldDescription>}
+      </div>
+      <div className='flex items-center gap-2'>
+        <input
+          type='color'
+          aria-label={label}
+          value={value}
+          onChange={(e) => onValueChange(e.currentTarget.value)}
+          className='size-7 shrink-0 cursor-pointer appearance-none rounded-full border bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-none [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0'
+        />
+        <Input
+          id={id}
+          value={draft ?? value}
+          maxLength={7}
+          spellCheck={false}
+          autoComplete='off'
+          onChange={(e) => setDraft(e.currentTarget.value)}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur()
+          }}
+          className='h-7 w-20 px-2 font-mono text-xs uppercase md:text-xs'
+        />
+      </div>
+    </Field>
   )
 }
