@@ -1,22 +1,13 @@
 'use client'
 
 import { useId } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { BASIC_RESIZE_METHODS, RESIZE_METHODS, type Dimensions, type ResizeSettings } from '@/lib/compress/settings'
 import { AdvancedOptions, NumberInput, Reveal, SelectOption, SwitchOption } from './option-fields'
 
 const MAX_SIZE = 16384
 const PRESETS = [25, 33.33, 50, 100, 200, 300, 400]
-const PRESET_ITEMS = [
-  ...PRESETS.map((percent) => ({ label: `${percent}%`, value: percent })),
-  { label: '직접 입력', value: 'custom' as const },
-]
-
-const FIT_METHODS = [
-  { label: '늘이기 (stretch)', value: 'stretch' as const },
-  { label: '잘라서 맞추기 (contain)', value: 'contain' as const },
-]
-
 export function ResizeOptions({
   resize,
   source,
@@ -26,6 +17,7 @@ export function ResizeOptions({
   source: Dimensions
   onChange: (patch: Partial<ResizeSettings>) => void
 }) {
+  const { t } = useI18n()
   const widthId = useId()
   const heightId = useId()
   const width = resize.width ?? source.width
@@ -53,18 +45,31 @@ export function ResizeOptions({
         : { height: next },
     )
 
+  const methodItems = RESIZE_METHODS.map(({ label, value }) => ({
+    label: value === 'hqx' ? `${label} (${t.resize.pixelArt})` : label,
+    value,
+  }))
+  const presetItems = [
+    ...PRESETS.map((percent) => ({ label: `${percent}%`, value: percent })),
+    { label: t.resize.custom, value: 'custom' as const },
+  ]
+  const fitItems = [
+    { label: t.resize.stretch, value: 'stretch' as const },
+    { label: t.resize.contain, value: 'contain' as const },
+  ]
+
   return (
     <div className='flex flex-col gap-5'>
       <SelectOption
-        label='리사이즈 방식'
+        label={t.resize.method}
         value={resize.method}
-        items={RESIZE_METHODS}
+        items={methodItems}
         onValueChange={(method) => onChange({ method })}
       />
       <SelectOption<number | 'custom'>
-        label='배율'
+        label={t.resize.scale}
         value={preset ?? 'custom'}
-        items={PRESET_ITEMS}
+        items={presetItems}
         onValueChange={(value) => {
           if (value !== 'custom') onChange(scaled(value))
         }}
@@ -73,13 +78,13 @@ export function ResizeOptions({
       <div className='grid grid-cols-2 gap-3'>
         <Field className='gap-2'>
           <FieldLabel htmlFor={widthId} className='font-normal'>
-            너비
+            {t.resize.width}
           </FieldLabel>
           <NumberInput id={widthId} value={width} min={1} max={MAX_SIZE} onValueChange={setWidth} className='w-full' />
         </Field>
         <Field className='gap-2'>
           <FieldLabel htmlFor={heightId} className='font-normal'>
-            높이
+            {t.resize.height}
           </FieldLabel>
           <NumberInput
             id={heightId}
@@ -93,7 +98,7 @@ export function ResizeOptions({
       </div>
 
       <SwitchOption
-        label='비율 유지'
+        label={t.resize.maintainAspect}
         checked={resize.maintainAspect}
         onCheckedChange={(maintainAspect) =>
           onChange(
@@ -105,9 +110,9 @@ export function ResizeOptions({
       />
       <Reveal show={!resize.maintainAspect}>
         <SelectOption
-          label='맞춤 방식'
+          label={t.resize.fitMethod}
           value={resize.fitMethod}
-          items={FIT_METHODS}
+          items={fitItems}
           onValueChange={(fitMethod) => onChange({ fitMethod })}
         />
       </Reveal>
@@ -115,12 +120,12 @@ export function ResizeOptions({
       <Reveal show={BASIC_RESIZE_METHODS.includes(resize.method)}>
         <AdvancedOptions>
           <SwitchOption
-            label='알파 사전 곱셈 (premultiply)'
+            label={t.resize.premultiply}
             checked={resize.premultiply}
             onCheckedChange={(premultiply) => onChange({ premultiply })}
           />
           <SwitchOption
-            label='선형 RGB에서 리사이즈'
+            label={t.resize.linearRGB}
             checked={resize.linearRGB}
             onCheckedChange={(linearRGB) => onChange({ linearRGB })}
           />

@@ -1,33 +1,27 @@
+import { useI18n } from '@/components/i18n-provider'
+import { LanguageToggle } from '@/components/language-toggle'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { cn } from '@/lib/utils'
 import { FallingBlobs } from './falling-blobs'
 import { PatternBackground } from './pattern-background'
 import { UploadButton } from './upload-button'
 
 const FEATURES = [
-  {
-    title: '가볍게',
-    blob: '/blobs/blob-blue.svg',
-    description: '이미지가 작을수록 로딩이 빨라져요. 높은 화질은 그대로 지키면서 파일 크기를 줄여 드려요.',
-  },
-  {
-    title: '간단하게',
-    blob: '/blobs/blob-green.svg',
-    description: '이미지를 열고, 차이를 비교한 뒤, 바로 저장하세요. 설정을 직접 조절하면 더 작게 만들 수도 있어요.',
-  },
-  {
-    title: '안전하게',
-    blob: '/blobs/blob-orange.svg',
-    description: '모든 작업이 내 기기 안에서 이루어져요. 이미지는 어디에도 업로드되지 않아요.',
-  },
-]
+  { key: 'light', blob: '/blobs/blob-blue.svg' },
+  { key: 'simple', blob: '/blobs/blob-green.svg' },
+  { key: 'safe', blob: '/blobs/blob-orange.svg' },
+] as const
 
 export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
+  const { t, locale } = useI18n()
+
   return (
     <main id='main' className='h-dvh w-full overflow-hidden bg-background text-foreground'>
       <div className='relative isolate flex size-full items-center justify-center'>
         <PatternBackground />
         <FallingBlobs />
-        <div className='absolute top-4 right-4 sm:top-6 sm:right-6'>
+        <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
+          <LanguageToggle />
           <ThemeToggle />
         </div>
 
@@ -43,16 +37,22 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
           </div>
 
           <ul className='flex max-w-xs flex-col gap-5 md:pr-4 lg:max-w-sm lg:gap-6'>
-            {FEATURES.map(({ title, blob, description }) => (
-              <li key={title}>
+            {FEATURES.map(({ key, blob }) => (
+              <li key={key}>
                 <div className='flex items-center gap-2'>
                   <img src={blob} alt='' className='size-5 lg:size-6 xl:size-7 2xl:size-8' />
                   <p className='text-base font-bold tracking-tight text-foreground lg:text-lg xl:text-xl 2xl:text-2xl'>
-                    {title}
+                    {t.upload.features[key].title}
                   </p>
                 </div>
-                <p className='mt-1.5 text-sm leading-relaxed font-medium break-keep text-foreground/70 lg:text-base'>
-                  {description}
+                {/* keep-all은 띄어쓰기로 어절을 나누는 한국어에서만 쓴다. 일본어·중국어에선 줄바꿈이 사라진다. */}
+                <p
+                  className={cn(
+                    'mt-1.5 text-sm leading-relaxed font-medium text-foreground/70 lg:text-base',
+                    locale === 'ko' && 'break-keep',
+                  )}
+                >
+                  {t.upload.features[key].description}
                 </p>
               </li>
             ))}

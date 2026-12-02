@@ -1,4 +1,5 @@
 import { IconArrowDown } from '@tabler/icons-react'
+import { useI18n } from '@/components/i18n-provider'
 import { CornerMarks } from './corner-marks'
 
 const BLOBS = [
@@ -17,6 +18,7 @@ const CORNER_BLOBS = [
 ]
 
 export function DragOverlay({ visible }: { visible: boolean }) {
+  const { t } = useI18n()
   if (!visible) return null
 
   return (
@@ -57,7 +59,7 @@ export function DragOverlay({ visible }: { visible: boolean }) {
         </div>
 
         <div className='flex flex-col items-center gap-2'>
-          <p className='text-lg font-semibold tracking-tight sm:text-xl'>여기에 놓아 추가하기</p>
+          <p className='text-lg font-semibold tracking-tight sm:text-xl'>{t.upload.drop}</p>
         </div>
       </div>
     </div>

@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "直接在浏览器中压缩和转换图片，不会上传到任何地方。"
+  },
+  "common": {
+    "theme": "切换主题",
+    "language": "语言"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "更轻",
+        "description": "图片越小，加载越快。在保持高画质的同时减小文件体积。"
+      },
+      "simple": {
+        "title": "更简单",
+        "description": "打开图片，比较差异，然后立即保存。手动调整设置还能压得更小。"
+      },
+      "safe": {
+        "title": "更安全",
+        "description": "所有处理都在你的设备上完成，图片不会上传到任何地方。"
+      }
+    },
+    "button": "点击或拖入图片",
+    "drop": "拖放到此处添加"
+  },
+  "gallery": {
+    "heading": { "one": "编辑 {count} 张图片", "other": "编辑 {count} 张图片" },
+    "add": "添加图片",
+    "clear": "全部清除"
+  },
+  "carousel": {
+    "goTo": "转到第 {n} 张图片",
+    "image": "第 {n} 张图片",
+    "previous": "上一张",
+    "next": "下一张",
+    "fullscreen": "全屏查看"
+  },
+  "editor": {
+    "label": "图片转换设置",
+    "reset": "重置设置",
+    "remove": "删除此图片",
+    "editSection": "编辑",
+    "compressSection": "压缩",
+    "resize": "调整尺寸",
+    "resizeOriginal": "保留原图时无法调整尺寸。",
+    "resizeNoSize": "无法读取图片尺寸，因此无法调整尺寸。",
+    "format": "格式",
+    "original": "保留原图",
+    "advanced": "高级设置",
+    "applyAll": "将当前设置应用到所有图片",
+    "applied": { "one": "已应用到全部 {count} 张", "other": "已应用到全部 {count} 张" }
+  },
+  "resize": {
+    "method": "缩放算法",
+    "pixelArt": "像素画",
+    "scale": "缩放比例",
+    "custom": "自定义",
+    "width": "宽度",
+    "height": "高度",
+    "maintainAspect": "保持宽高比",
+    "fitMethod": "适应方式",
+    "stretch": "拉伸 (stretch)",
+    "contain": "裁剪适应 (contain)",
+    "premultiply": "预乘 Alpha (premultiply)",
+    "linearRGB": "在线性 RGB 中缩放"
+  },
+  "codec": {
+    "notes": {
+      "png": "无需任何选项，快速编码为无损 PNG。想要更小的文件，请使用 OxiPNG。",
+      "qoi": "QOI 是一种没有选项的快速无损格式，浏览器可能无法直接打开。",
+      "original": "直接下载原始文件，不会进行调整尺寸和压缩。"
+    },
+    "quality": "质量",
+    "effort": "压缩力度",
+    "effortHint": "越高越慢，但文件越小。",
+    "lossless": "无损",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "速度较慢，但 RGB→YUV 转换更清晰。",
+    "exact": "保留透明区域的 RGB",
+    "lowMemory": "低内存模式",
+    "alphaQuality": "Alpha 质量",
+    "progressive": "渐进式渲染",
+    "chromaSubsample": "色度子采样",
+    "none": "无",
+    "auto": "自动",
+    "jpeg": {
+      "colorSpace": "颜色通道",
+      "grayscale": "灰度",
+      "autoSubsample": "自动色度子采样",
+      "separateChromaQuality": "单独设置色度质量",
+      "chromaQuality": "色度质量",
+      "baseline": "基线 (兼容旧解码器)",
+      "optimizeCoding": "优化霍夫曼表",
+      "arithmetic": "算术编码",
+      "arithmeticHint": "文件更小，但支持的查看器很少。",
+      "smoothing": "平滑",
+      "quantTable": "量化表",
+      "quantMssim": "MSSIM 调优 (Kodak)",
+      "quantPsnrHvsM": "PSNR-HVS-M 调优",
+      "trellisMultipass": "网格多遍量化",
+      "trellisOptZero": "优化零块游程",
+      "trellisOptTable": "网格量化后优化量化表",
+      "trellisLoops": "网格量化遍数"
+    },
+    "webp": {
+      "losslessQuality": "压缩强度",
+      "nearLossless": "允许轻微损失",
+      "nearLosslessHint": "为 0 时完全无损。",
+      "discreteTone": "离散色调图像",
+      "discreteToneHint": "适合插画、图形等颜色简单的图片。",
+      "deltaPalette": "增量调色板 (实验性)",
+      "alphaCompression": "压缩 Alpha 通道",
+      "alphaFiltering": "Alpha 滤波",
+      "alphaFilterFast": "快速",
+      "alphaFilterBest": "最佳",
+      "autoFilter": "自动调整滤波强度",
+      "filterStrength": "滤波强度",
+      "strongFilter": "强滤波",
+      "filterSharpness": "滤波锐度",
+      "sns": "空间噪声整形",
+      "preprocessing": "预处理",
+      "segmentSmooth": "分段平滑",
+      "pseudoRandomDither": "伪随机抖动",
+      "segments": "分段数",
+      "partitions": "分区 (2ⁿ)",
+      "partitionLimit": "分区质量损失上限",
+      "pass": "分析遍数",
+      "targetSize": "目标大小 (bytes)",
+      "targetSizeHint": "为 0 时不使用。按文件大小而非质量进行压缩。",
+      "targetPsnr": "目标 PSNR (dB)",
+      "targetPsnrHint": "为 0 时不使用。",
+      "emulateJpegSize": "模拟 JPEG 大小"
+    },
+    "avif": {
+      "separateAlpha": "单独设置 Alpha 质量",
+      "subsample400": "4:0:0 (灰度)",
+      "subsample420": "4:2:0 (一半)",
+      "subsample422": "4:2:2 (水平一半)",
+      "subsample444": "4:4:4 (完整)",
+      "bitDepth": "位深度",
+      "tune": "调优",
+      "chromaDeltaQ": "色度 Delta Q",
+      "denoise": "降噪",
+      "sharpness": "锐度",
+      "tileRows": "图块行 (log₂)",
+      "tileCols": "图块列 (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "允许轻微损失 (有损调色板)",
+      "lossyModular": "替代有损模式 (Modular)",
+      "epf": "边缘保留滤波",
+      "epfOff": "关闭",
+      "epfLevel": "{n} 级",
+      "photonNoise": "噪点合成 (ISO)",
+      "decodingSpeed": "解码速度优化"
+    },
+    "oxipng": {
+      "interlace": "隔行扫描",
+      "optimiseAlpha": "优化透明像素",
+      "optimiseAlphaHint": "丢弃完全透明像素的颜色信息以减小体积。"
+    }
+  },
+  "result": {
+    "label": "转换结果",
+    "decreased": "减少",
+    "increased": "增加",
+    "compressing": "压缩中…",
+    "download": "下载",
+    "downloadCurrent": "下载当前图片",
+    "downloadAll": "下载所有图片",
+    "zipCount": { "one": "ZIP · {count} 张", "other": "ZIP · {count} 张" },
+    "zipping": "压缩中… {done}/{total}",
+    "zipFailed": "以下图片转换失败，未包含在 ZIP 中。"
+  },
+  "errors": {
+    "unsupported-format": "不支持该图片格式。",
+    "avif-encode-failed": "AVIF 编码失败。",
+    "jxl-encode-failed": "JPEG XL 编码失败。",
+    "worker-crashed": "压缩时发生错误。"
+  }
+}

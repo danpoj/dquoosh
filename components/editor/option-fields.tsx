@@ -2,6 +2,7 @@
 
 import { IconChevronRight } from '@tabler/icons-react'
 import { useId, useState, type ReactNode } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -241,6 +242,7 @@ export function Reveal({ show, children }: { show: boolean; children: ReactNode 
 }
 
 export function AdvancedOptions({ children }: { children: ReactNode }) {
+  const { t } = useI18n()
   return (
     <Collapsible className='-mx-4 -mb-4 border-t'>
       <CollapsibleTrigger className='group/advanced flex h-11 w-full cursor-pointer items-center gap-2 px-4 text-sm outline-none transition-colors hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset'>
@@ -248,7 +250,7 @@ export function AdvancedOptions({ children }: { children: ReactNode }) {
           aria-hidden='true'
           className='size-4 text-muted-foreground transition-transform group-data-panel-open/advanced:rotate-90'
         />
-        고급 설정
+        {t.editor.advanced}
       </CollapsibleTrigger>
       <CollapsibleContent className='h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none'>
         <div className='flex flex-col gap-5 px-4 pt-1 pb-5'>{children}</div>

@@ -4,6 +4,8 @@ import { IconPhotoFilled, IconPhotoPlus, IconX } from '@tabler/icons-react'
 import { useRef, useState } from 'react'
 import { Carousel } from '@/components/carousel'
 import { ImageEditor } from '@/components/editor/image-editor'
+import { useI18n } from '@/components/i18n-provider'
+import { LanguageToggle } from '@/components/language-toggle'
 import { RoundAction } from '@/components/round-action'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { previewUrl, useCompressedImage, useCompressionStore } from '@/hooks/use-compressed-image'
@@ -31,6 +33,7 @@ export function ImageGallery({
   onApplyToAll,
   allApplied,
 }: Props) {
+  const { t, plural } = useI18n()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [selection, setSelection] = useState({ count: images.length, index: 0 })
@@ -44,7 +47,7 @@ export function ImageGallery({
   return (
     <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-background'>
       <PatternBackground />
-      <h1 className='sr-only'>이미지 {images.length}장 편집</h1>
+      <h1 className='sr-only'>{plural(t.gallery.heading, images.length)}</h1>
 
       <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 sm:inset-y-0 sm:pr-[25rem] sm:pl-[clamp(1rem,100vw_-_100dvh_-_11.25rem,25rem)]'>
         <Carousel
@@ -64,11 +67,12 @@ export function ImageGallery({
       </div>
 
       <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
+        <LanguageToggle />
         <ThemeToggle />
-        <RoundAction label='이미지 추가' blob='purple' onClick={() => inputRef.current?.click()}>
+        <RoundAction label={t.gallery.add} blob='purple' onClick={() => inputRef.current?.click()}>
           <IconPhotoFilled className='size-5' />
         </RoundAction>
-        <RoundAction label='전부 지우기' blob='red' onClick={onClear}>
+        <RoundAction label={t.gallery.clear} blob='red' onClick={onClear}>
           <IconX className='size-5 stroke-3' />
         </RoundAction>
         <input

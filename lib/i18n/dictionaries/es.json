@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "Comprime y convierte imágenes directamente en tu navegador. No se sube nada."
+  },
+  "common": {
+    "theme": "Cambiar tema",
+    "language": "Idioma"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "Ligero",
+        "description": "Cuanto más pequeña la imagen, más rápido carga. Reducimos el archivo manteniendo una alta calidad."
+      },
+      "simple": {
+        "title": "Sencillo",
+        "description": "Abre una imagen, compara la diferencia y guárdala. Ajusta la configuración para hacerla aún más pequeña."
+      },
+      "safe": {
+        "title": "Seguro",
+        "description": "Todo ocurre en tu dispositivo. Tus imágenes nunca se suben a ningún sitio."
+      }
+    },
+    "button": "Haz clic o arrastra imágenes",
+    "drop": "Suelta aquí para añadir"
+  },
+  "gallery": {
+    "heading": { "one": "Editando {count} imagen", "other": "Editando {count} imágenes" },
+    "add": "Añadir imágenes",
+    "clear": "Borrar todo"
+  },
+  "carousel": {
+    "goTo": "Ir a la imagen {n}",
+    "image": "Imagen {n}",
+    "previous": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "fullscreen": "Ver en pantalla completa"
+  },
+  "editor": {
+    "label": "Ajustes de conversión de imagen",
+    "reset": "Restablecer ajustes",
+    "remove": "Eliminar esta imagen",
+    "editSection": "Editar",
+    "compressSection": "Comprimir",
+    "resize": "Redimensionar",
+    "resizeOriginal": "No se puede redimensionar al conservar el original.",
+    "resizeNoSize": "No se puede redimensionar porque no se pudo leer el tamaño de la imagen.",
+    "format": "Formato",
+    "original": "Conservar original",
+    "advanced": "Ajustes avanzados",
+    "applyAll": "Aplicar a todas las imágenes",
+    "applied": { "one": "Aplicado a {count} imagen", "other": "Aplicado a las {count} imágenes" }
+  },
+  "resize": {
+    "method": "Método de redimensionado",
+    "pixelArt": "pixel art",
+    "scale": "Escala",
+    "custom": "Personalizado",
+    "width": "Ancho",
+    "height": "Alto",
+    "maintainAspect": "Mantener proporción",
+    "fitMethod": "Ajuste",
+    "stretch": "Estirar (stretch)",
+    "contain": "Recortar para ajustar (contain)",
+    "premultiply": "Premultiplicar alfa",
+    "linearRGB": "Redimensionar en RGB lineal"
+  },
+  "codec": {
+    "notes": {
+      "png": "Codifica rápidamente a PNG sin pérdida, sin opciones. Usa OxiPNG para reducirlo más.",
+      "qoi": "QOI es un formato rápido sin pérdida y sin opciones. Puede que el navegador no lo abra directamente.",
+      "original": "Descarga el archivo original tal cual. No se aplica redimensionado ni compresión."
+    },
+    "quality": "Calidad",
+    "effort": "Esfuerzo",
+    "effortHint": "Más alto es más lento, pero más pequeño.",
+    "lossless": "Sin pérdida",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "Más lento, pero la conversión RGB→YUV es más nítida.",
+    "exact": "Conservar RGB en zonas transparentes",
+    "lowMemory": "Modo de poca memoria",
+    "alphaQuality": "Calidad alfa",
+    "progressive": "Renderizado progresivo",
+    "chromaSubsample": "Submuestreo de croma",
+    "none": "Ninguno",
+    "auto": "Automático",
+    "jpeg": {
+      "colorSpace": "Canales de color",
+      "grayscale": "Escala de grises",
+      "autoSubsample": "Submuestreo de croma automático",
+      "separateChromaQuality": "Calidad de croma independiente",
+      "chromaQuality": "Calidad de croma",
+      "baseline": "Baseline (decodificadores antiguos)",
+      "optimizeCoding": "Optimizar tablas Huffman",
+      "arithmetic": "Codificación aritmética",
+      "arithmeticHint": "Más pequeño, pero pocos visores lo admiten.",
+      "smoothing": "Suavizado",
+      "quantTable": "Tabla de cuantización",
+      "quantMssim": "Ajustada a MSSIM (Kodak)",
+      "quantPsnrHvsM": "Ajustada a PSNR-HVS-M",
+      "trellisMultipass": "Trellis multipaso",
+      "trellisOptZero": "Optimizar series de bloques cero",
+      "trellisOptTable": "Optimizar tablas tras trellis",
+      "trellisLoops": "Pasadas de cuantización trellis"
+    },
+    "webp": {
+      "losslessQuality": "Intensidad de compresión",
+      "nearLossless": "Permitir ligera pérdida",
+      "nearLosslessHint": "0 significa totalmente sin pérdida.",
+      "discreteTone": "Imagen de tonos discretos",
+      "discreteToneHint": "Ideal para ilustraciones y gráficos con colores simples.",
+      "deltaPalette": "Paleta delta (experimental)",
+      "alphaCompression": "Comprimir canal alfa",
+      "alphaFiltering": "Filtrado alfa",
+      "alphaFilterFast": "Rápido",
+      "alphaFilterBest": "Mejor",
+      "autoFilter": "Intensidad de filtro automática",
+      "filterStrength": "Intensidad del filtro",
+      "strongFilter": "Filtro fuerte",
+      "filterSharpness": "Nitidez del filtro",
+      "sns": "Modelado espacial de ruido",
+      "preprocessing": "Preprocesado",
+      "segmentSmooth": "Suavizado de segmentos",
+      "pseudoRandomDither": "Tramado pseudoaleatorio",
+      "segments": "Segmentos",
+      "partitions": "Particiones (2ⁿ)",
+      "partitionLimit": "Límite de pérdida por partición",
+      "pass": "Pasadas de análisis",
+      "targetSize": "Tamaño objetivo (bytes)",
+      "targetSizeHint": "0 para desactivar. Ajusta el tamaño en lugar de la calidad.",
+      "targetPsnr": "PSNR objetivo (dB)",
+      "targetPsnrHint": "0 para desactivar.",
+      "emulateJpegSize": "Emular tamaño JPEG"
+    },
+    "avif": {
+      "separateAlpha": "Calidad alfa independiente",
+      "subsample400": "4:0:0 (escala de grises)",
+      "subsample420": "4:2:0 (mitad)",
+      "subsample422": "4:2:2 (mitad horizontal)",
+      "subsample444": "4:4:4 (completo)",
+      "bitDepth": "Profundidad de bits",
+      "tune": "Ajuste",
+      "chromaDeltaQ": "Delta Q de croma",
+      "denoise": "Reducción de ruido",
+      "sharpness": "Nitidez",
+      "tileRows": "Filas de teselas (log₂)",
+      "tileCols": "Columnas de teselas (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "Permitir ligera pérdida (paleta con pérdida)",
+      "lossyModular": "Modo con pérdida alternativo (Modular)",
+      "epf": "Filtro de preservación de bordes",
+      "epfOff": "Desactivado",
+      "epfLevel": "Nivel {n}",
+      "photonNoise": "Síntesis de ruido (ISO)",
+      "decodingSpeed": "Optimizar velocidad de decodificación"
+    },
+    "oxipng": {
+      "interlace": "Entrelazado",
+      "optimiseAlpha": "Optimizar píxeles transparentes",
+      "optimiseAlphaHint": "Descarta el color de los píxeles totalmente transparentes para ahorrar espacio."
+    }
+  },
+  "result": {
+    "label": "Resultado de la conversión",
+    "decreased": "Reducción",
+    "increased": "Aumento",
+    "compressing": "Comprimiendo…",
+    "download": "Descargar",
+    "downloadCurrent": "Descargar esta imagen",
+    "downloadAll": "Descargar todas las imágenes",
+    "zipCount": { "one": "ZIP · {count} imagen", "other": "ZIP · {count} imágenes" },
+    "zipping": "Comprimiendo… {done}/{total}",
+    "zipFailed": "Estas imágenes no se pudieron convertir y no se incluyeron en el ZIP."
+  },
+  "errors": {
+    "unsupported-format": "Este formato de imagen no es compatible.",
+    "avif-encode-failed": "Error al codificar AVIF.",
+    "jxl-encode-failed": "Error al codificar JPEG XL.",
+    "worker-crashed": "Se produjo un error al comprimir."
+  }
+}

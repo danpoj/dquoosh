@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "直接在瀏覽器中壓縮與轉換圖片，不會上傳到任何地方。"
+  },
+  "common": {
+    "theme": "切換主題",
+    "language": "語言"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "更輕巧",
+        "description": "圖片越小，載入越快。在維持高畫質的同時縮小檔案大小。"
+      },
+      "simple": {
+        "title": "更簡單",
+        "description": "開啟圖片、比較差異，然後立即儲存。手動調整設定還能壓得更小。"
+      },
+      "safe": {
+        "title": "更安全",
+        "description": "所有處理都在你的裝置上完成，圖片不會上傳到任何地方。"
+      }
+    },
+    "button": "點擊或拖曳圖片",
+    "drop": "拖放到這裡新增"
+  },
+  "gallery": {
+    "heading": { "one": "編輯 {count} 張圖片", "other": "編輯 {count} 張圖片" },
+    "add": "新增圖片",
+    "clear": "全部清除"
+  },
+  "carousel": {
+    "goTo": "前往第 {n} 張圖片",
+    "image": "第 {n} 張圖片",
+    "previous": "上一張",
+    "next": "下一張",
+    "fullscreen": "全螢幕檢視"
+  },
+  "editor": {
+    "label": "圖片轉換設定",
+    "reset": "重設設定",
+    "remove": "刪除這張圖片",
+    "editSection": "編輯",
+    "compressSection": "壓縮",
+    "resize": "調整尺寸",
+    "resizeOriginal": "保留原檔時無法調整尺寸。",
+    "resizeNoSize": "無法讀取圖片尺寸，因此無法調整尺寸。",
+    "format": "格式",
+    "original": "保留原檔",
+    "advanced": "進階設定",
+    "applyAll": "將目前設定套用到所有圖片",
+    "applied": { "one": "已套用到全部 {count} 張", "other": "已套用到全部 {count} 張" }
+  },
+  "resize": {
+    "method": "縮放演算法",
+    "pixelArt": "像素藝術",
+    "scale": "縮放比例",
+    "custom": "自訂",
+    "width": "寬度",
+    "height": "高度",
+    "maintainAspect": "維持長寬比",
+    "fitMethod": "符合方式",
+    "stretch": "延展 (stretch)",
+    "contain": "裁切符合 (contain)",
+    "premultiply": "預乘 Alpha (premultiply)",
+    "linearRGB": "在線性 RGB 中縮放"
+  },
+  "codec": {
+    "notes": {
+      "png": "不需任何選項，快速編碼為無失真 PNG。想要更小的檔案，請使用 OxiPNG。",
+      "qoi": "QOI 是沒有選項的快速無失真格式，瀏覽器可能無法直接開啟。",
+      "original": "直接下載原始檔案，不會調整尺寸或壓縮。"
+    },
+    "quality": "品質",
+    "effort": "壓縮力度",
+    "effortHint": "越高越慢，但檔案越小。",
+    "lossless": "無失真",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "速度較慢，但 RGB→YUV 轉換更清晰。",
+    "exact": "保留透明區域的 RGB",
+    "lowMemory": "低記憶體模式",
+    "alphaQuality": "Alpha 品質",
+    "progressive": "漸進式顯示",
+    "chromaSubsample": "色度抽樣",
+    "none": "無",
+    "auto": "自動",
+    "jpeg": {
+      "colorSpace": "色彩通道",
+      "grayscale": "灰階",
+      "autoSubsample": "自動色度抽樣",
+      "separateChromaQuality": "單獨設定色度品質",
+      "chromaQuality": "色度品質",
+      "baseline": "基線 (相容舊解碼器)",
+      "optimizeCoding": "最佳化霍夫曼表",
+      "arithmetic": "算術編碼",
+      "arithmeticHint": "檔案更小，但支援的檢視器很少。",
+      "smoothing": "平滑化",
+      "quantTable": "量化表",
+      "quantMssim": "MSSIM 調校 (Kodak)",
+      "quantPsnrHvsM": "PSNR-HVS-M 調校",
+      "trellisMultipass": "網格多次量化",
+      "trellisOptZero": "最佳化零區塊游程",
+      "trellisOptTable": "網格量化後最佳化量化表",
+      "trellisLoops": "網格量化次數"
+    },
+    "webp": {
+      "losslessQuality": "壓縮強度",
+      "nearLossless": "允許些微失真",
+      "nearLosslessHint": "設為 0 時完全無失真。",
+      "discreteTone": "離散色調圖片",
+      "discreteToneHint": "適合插畫、圖形等顏色單純的圖片。",
+      "deltaPalette": "差值調色盤 (實驗性)",
+      "alphaCompression": "壓縮 Alpha 通道",
+      "alphaFiltering": "Alpha 濾波",
+      "alphaFilterFast": "快速",
+      "alphaFilterBest": "最佳",
+      "autoFilter": "自動調整濾波強度",
+      "filterStrength": "濾波強度",
+      "strongFilter": "強濾波",
+      "filterSharpness": "濾波銳利度",
+      "sns": "空間雜訊塑形",
+      "preprocessing": "前處理",
+      "segmentSmooth": "區段平滑化",
+      "pseudoRandomDither": "偽隨機抖色",
+      "segments": "區段數",
+      "partitions": "分割區 (2ⁿ)",
+      "partitionLimit": "分割區品質損失上限",
+      "pass": "分析次數",
+      "targetSize": "目標大小 (bytes)",
+      "targetSizeHint": "設為 0 時不使用。以檔案大小而非品質為目標。",
+      "targetPsnr": "目標 PSNR (dB)",
+      "targetPsnrHint": "設為 0 時不使用。",
+      "emulateJpegSize": "模擬 JPEG 大小"
+    },
+    "avif": {
+      "separateAlpha": "單獨設定 Alpha 品質",
+      "subsample400": "4:0:0 (灰階)",
+      "subsample420": "4:2:0 (一半)",
+      "subsample422": "4:2:2 (水平一半)",
+      "subsample444": "4:4:4 (完整)",
+      "bitDepth": "位元深度",
+      "tune": "調校",
+      "chromaDeltaQ": "色度 Delta Q",
+      "denoise": "降噪",
+      "sharpness": "銳利度",
+      "tileRows": "圖塊列 (log₂)",
+      "tileCols": "圖塊欄 (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "允許些微失真 (失真調色盤)",
+      "lossyModular": "替代失真模式 (Modular)",
+      "epf": "邊緣保留濾波",
+      "epfOff": "關閉",
+      "epfLevel": "{n} 級",
+      "photonNoise": "雜訊合成 (ISO)",
+      "decodingSpeed": "解碼速度最佳化"
+    },
+    "oxipng": {
+      "interlace": "交錯",
+      "optimiseAlpha": "最佳化透明像素",
+      "optimiseAlphaHint": "捨棄完全透明像素的色彩資訊以縮小檔案。"
+    }
+  },
+  "result": {
+    "label": "轉換結果",
+    "decreased": "減少",
+    "increased": "增加",
+    "compressing": "壓縮中…",
+    "download": "下載",
+    "downloadCurrent": "下載目前圖片",
+    "downloadAll": "下載所有圖片",
+    "zipCount": { "one": "ZIP · {count} 張", "other": "ZIP · {count} 張" },
+    "zipping": "壓縮中… {done}/{total}",
+    "zipFailed": "以下圖片轉換失敗，未包含在 ZIP 中。"
+  },
+  "errors": {
+    "unsupported-format": "不支援此圖片格式。",
+    "avif-encode-failed": "AVIF 編碼失敗。",
+    "jxl-encode-failed": "JPEG XL 編碼失敗。",
+    "worker-crashed": "壓縮時發生錯誤。"
+  }
+}

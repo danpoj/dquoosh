@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "ブラウザ上で画像をそのまま圧縮・変換。どこにもアップロードされません。"
+  },
+  "common": {
+    "theme": "テーマを切り替え",
+    "language": "言語"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "軽く",
+        "description": "画像が小さいほど読み込みは速くなります。高画質はそのままに、ファイルサイズを小さくします。"
+      },
+      "simple": {
+        "title": "かんたんに",
+        "description": "画像を開いて、違いを比べて、すぐに保存。設定を調整すれば、さらに小さくできます。"
+      },
+      "safe": {
+        "title": "安全に",
+        "description": "すべての処理はお使いのデバイス内で行われます。画像がどこかにアップロードされることはありません。"
+      }
+    },
+    "button": "クリックまたは画像をドラッグ",
+    "drop": "ここにドロップして追加"
+  },
+  "gallery": {
+    "heading": { "one": "画像{count}枚を編集", "other": "画像{count}枚を編集" },
+    "add": "画像を追加",
+    "clear": "すべて削除"
+  },
+  "carousel": {
+    "goTo": "{n}枚目の画像へ移動",
+    "image": "{n}枚目の画像",
+    "previous": "前の画像",
+    "next": "次の画像",
+    "fullscreen": "全画面で表示"
+  },
+  "editor": {
+    "label": "画像変換の設定",
+    "reset": "設定をリセット",
+    "remove": "この画像を削除",
+    "editSection": "編集",
+    "compressSection": "圧縮",
+    "resize": "リサイズ",
+    "resizeOriginal": "「元のまま」ではリサイズを使用できません。",
+    "resizeNoSize": "画像サイズを読み取れないため、リサイズを使用できません。",
+    "format": "形式",
+    "original": "元のまま",
+    "advanced": "詳細設定",
+    "applyAll": "現在の設定をすべての画像に適用",
+    "applied": { "one": "{count}枚すべてに適用しました", "other": "{count}枚すべてに適用しました" }
+  },
+  "resize": {
+    "method": "リサイズ方式",
+    "pixelArt": "ピクセルアート",
+    "scale": "倍率",
+    "custom": "カスタム",
+    "width": "幅",
+    "height": "高さ",
+    "maintainAspect": "縦横比を維持",
+    "fitMethod": "フィット方法",
+    "stretch": "引き伸ばす (stretch)",
+    "contain": "切り取って合わせる (contain)",
+    "premultiply": "アルファ乗算済み (premultiply)",
+    "linearRGB": "リニアRGBでリサイズ"
+  },
+  "codec": {
+    "notes": {
+      "png": "オプションなしでロスレスPNGに素早くエンコードします。さらに小さくするにはOxiPNGを使ってください。",
+      "qoi": "QOIはオプションのない高速なロスレス形式です。ブラウザで直接開けない場合があります。",
+      "original": "元のファイルをそのままダウンロードします。リサイズと圧縮は適用されません。"
+    },
+    "quality": "品質",
+    "effort": "圧縮レベル",
+    "effortHint": "高いほど遅くなりますが、より小さくなります。",
+    "lossless": "ロスレス",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "遅くなりますが、RGB→YUV変換がより鮮明になります。",
+    "exact": "透明部分のRGBを保持",
+    "lowMemory": "省メモリモード",
+    "alphaQuality": "アルファ品質",
+    "progressive": "プログレッシブ表示",
+    "chromaSubsample": "クロマサブサンプリング",
+    "none": "なし",
+    "auto": "自動",
+    "jpeg": {
+      "colorSpace": "カラーチャンネル",
+      "grayscale": "グレースケール",
+      "autoSubsample": "クロマサブサンプリングを自動設定",
+      "separateChromaQuality": "クロマ品質を個別に指定",
+      "chromaQuality": "クロマ品質",
+      "baseline": "ベースライン (旧デコーダー互換)",
+      "optimizeCoding": "ハフマンテーブルを最適化",
+      "arithmetic": "算術符号化",
+      "arithmeticHint": "より小さくなりますが、対応するビューアは多くありません。",
+      "smoothing": "スムージング",
+      "quantTable": "量子化テーブル",
+      "quantMssim": "MSSIM調整 (Kodak)",
+      "quantPsnrHvsM": "PSNR-HVS-M調整",
+      "trellisMultipass": "トレリスマルチパス",
+      "trellisOptZero": "ゼロブロックランを最適化",
+      "trellisOptTable": "トレリス後にテーブルを最適化",
+      "trellisLoops": "トレリス量子化パス"
+    },
+    "webp": {
+      "losslessQuality": "圧縮強度",
+      "nearLossless": "わずかな劣化を許容",
+      "nearLosslessHint": "0で完全なロスレスになります。",
+      "discreteTone": "離散トーン画像",
+      "discreteToneHint": "イラストやグラフィックなど、色数の少ない画像に向いています。",
+      "deltaPalette": "デルタパレット (実験的)",
+      "alphaCompression": "アルファチャンネルを圧縮",
+      "alphaFiltering": "アルファフィルタリング",
+      "alphaFilterFast": "高速",
+      "alphaFilterBest": "最良",
+      "autoFilter": "フィルター強度を自動調整",
+      "filterStrength": "フィルター強度",
+      "strongFilter": "強いフィルター",
+      "filterSharpness": "フィルターのシャープネス",
+      "sns": "空間ノイズシェーピング",
+      "preprocessing": "前処理",
+      "segmentSmooth": "セグメントスムージング",
+      "pseudoRandomDither": "擬似ランダムディザリング",
+      "segments": "セグメント数",
+      "partitions": "パーティション (2ⁿ)",
+      "partitionLimit": "パーティション品質低下の上限",
+      "pass": "解析パス",
+      "targetSize": "目標サイズ (bytes)",
+      "targetSizeHint": "0で無効。品質の代わりにファイルサイズに合わせます。",
+      "targetPsnr": "目標PSNR (dB)",
+      "targetPsnrHint": "0で無効。",
+      "emulateJpegSize": "JPEGのサイズを模倣"
+    },
+    "avif": {
+      "separateAlpha": "アルファ品質を個別に指定",
+      "subsample400": "4:0:0 (モノクロ)",
+      "subsample420": "4:2:0 (半分)",
+      "subsample422": "4:2:2 (横半分)",
+      "subsample444": "4:4:4 (フル)",
+      "bitDepth": "ビット深度",
+      "tune": "チューニング",
+      "chromaDeltaQ": "クロマデルタQ",
+      "denoise": "ノイズ除去",
+      "sharpness": "シャープネス",
+      "tileRows": "タイル行 (log₂)",
+      "tileCols": "タイル列 (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "わずかな劣化を許容 (非可逆パレット)",
+      "lossyModular": "代替の非可逆モード (Modular)",
+      "epf": "エッジ保持フィルター",
+      "epfOff": "オフ",
+      "epfLevel": "レベル{n}",
+      "photonNoise": "ノイズ合成 (ISO)",
+      "decodingSpeed": "デコード速度の最適化"
+    },
+    "oxipng": {
+      "interlace": "インターレース",
+      "optimiseAlpha": "透明ピクセルを最適化",
+      "optimiseAlphaHint": "完全に透明なピクセルの色情報を破棄してサイズを減らします。"
+    }
+  },
+  "result": {
+    "label": "変換結果",
+    "decreased": "減少",
+    "increased": "増加",
+    "compressing": "圧縮中…",
+    "download": "ダウンロード",
+    "downloadCurrent": "この画像をダウンロード",
+    "downloadAll": "すべての画像をダウンロード",
+    "zipCount": { "one": "ZIP · {count}枚", "other": "ZIP · {count}枚" },
+    "zipping": "圧縮中… {done}/{total}",
+    "zipFailed": "次の画像は変換できなかったため、ZIPに含まれていません。"
+  },
+  "errors": {
+    "unsupported-format": "対応していない画像形式です。",
+    "avif-encode-failed": "AVIFのエンコードに失敗しました。",
+    "jxl-encode-failed": "JPEG XLのエンコードに失敗しました。",
+    "worker-crashed": "圧縮中にエラーが発生しました。"
+  }
+}

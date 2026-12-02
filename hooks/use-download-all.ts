@@ -2,6 +2,7 @@
 
 import { zipSync } from 'fflate'
 import { useState } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 import { compressImageForBatch } from '@/lib/compress/client'
 import { revoke, toResult, type CompressionStore, type Target } from './use-compressed-image'
 
@@ -34,6 +35,7 @@ function uniqueName(used: Set<string>, base: string, extension: string) {
 }
 
 export function useDownloadAll(store: CompressionStore, images: Target[]) {
+  const { t } = useI18n()
   const [progress, setProgress] = useState<DownloadAllProgress | null>(null)
 
   const downloadAll = async () => {
@@ -66,7 +68,7 @@ export function useDownloadAll(store: CompressionStore, images: Target[]) {
         saveBlob(new Blob([zipSync(files, { level: 0 })], { type: 'application/zip' }), ZIP_NAME)
       }
       if (failed.length > 0) {
-        window.alert(`다음 이미지는 변환하지 못해 ZIP 에서 빠졌어요.\n\n${failed.join('\n')}`)
+        window.alert(`${t.result.zipFailed}\n\n${failed.join('\n')}`)
       }
     } finally {
       setProgress(null)

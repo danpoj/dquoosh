@@ -1,4 +1,4 @@
-import type { CompressOutput, CompressRequest, CompressResponse } from './protocol'
+import type { CompressErrorCode, CompressOutput, CompressRequest, CompressResponse } from './protocol'
 import type { ImageSettings } from './settings'
 
 function createCompressor() {
@@ -18,7 +18,7 @@ function createCompressor() {
       else reject(new Error(response.error))
     })
     worker.addEventListener('error', (event) => {
-      pending?.reject(new Error(event.message || '압축 중 오류가 발생했어요.'))
+      pending?.reject(new Error(event.message || ('worker-crashed' satisfies CompressErrorCode)))
       pending = null
       resetWorker()
     })

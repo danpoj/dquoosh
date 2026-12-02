@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "브라우저에서 바로 이미지를 압축하고 변환하세요. 어디에도 업로드되지 않아요."
+  },
+  "common": {
+    "theme": "테마 전환",
+    "language": "언어"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "가볍게",
+        "description": "이미지가 작을수록 로딩이 빨라져요. 높은 화질은 그대로 지키면서 파일 크기를 줄여 드려요."
+      },
+      "simple": {
+        "title": "간단하게",
+        "description": "이미지를 열고, 차이를 비교한 뒤, 바로 저장하세요. 설정을 직접 조절하면 더 작게 만들 수도 있어요."
+      },
+      "safe": {
+        "title": "안전하게",
+        "description": "모든 작업이 내 기기 안에서 이루어져요. 이미지는 어디에도 업로드되지 않아요."
+      }
+    },
+    "button": "클릭하거나 이미지 드래그하기",
+    "drop": "여기에 놓아 추가하기"
+  },
+  "gallery": {
+    "heading": { "one": "이미지 {count}장 편집", "other": "이미지 {count}장 편집" },
+    "add": "이미지 추가",
+    "clear": "전부 지우기"
+  },
+  "carousel": {
+    "goTo": "{n}번째 이미지로 이동",
+    "image": "{n}번째 이미지",
+    "previous": "이전 이미지",
+    "next": "다음 이미지",
+    "fullscreen": "전체화면으로 보기"
+  },
+  "editor": {
+    "label": "이미지 변환 설정",
+    "reset": "설정 초기화",
+    "remove": "이 이미지 삭제",
+    "editSection": "편집",
+    "compressSection": "압축",
+    "resize": "리사이즈",
+    "resizeOriginal": "원본 유지에서는 리사이즈를 쓸 수 없어요.",
+    "resizeNoSize": "이미지 크기를 읽을 수 없어 리사이즈를 쓸 수 없어요.",
+    "format": "형식",
+    "original": "원본 유지",
+    "advanced": "고급 설정",
+    "applyAll": "현재 설정을 모든 이미지에 적용",
+    "applied": { "one": "{count}장 모두에 적용됨", "other": "{count}장 모두에 적용됨" }
+  },
+  "resize": {
+    "method": "리사이즈 방식",
+    "pixelArt": "픽셀 아트",
+    "scale": "배율",
+    "custom": "직접 입력",
+    "width": "너비",
+    "height": "높이",
+    "maintainAspect": "비율 유지",
+    "fitMethod": "맞춤 방식",
+    "stretch": "늘이기 (stretch)",
+    "contain": "잘라서 맞추기 (contain)",
+    "premultiply": "알파 사전 곱셈 (premultiply)",
+    "linearRGB": "선형 RGB에서 리사이즈"
+  },
+  "codec": {
+    "notes": {
+      "png": "옵션 없이 무손실 PNG로 빠르게 인코딩해요. 더 작게 만들려면 OxiPNG를 사용하세요.",
+      "qoi": "QOI는 옵션이 없는 빠른 무손실 형식이에요. 브라우저에서 바로 열리지 않을 수 있어요.",
+      "original": "원본 파일을 그대로 내려받아요. 리사이즈와 압축은 적용되지 않아요."
+    },
+    "quality": "품질",
+    "effort": "압축 노력",
+    "effortHint": "높을수록 느리지만 더 작아져요.",
+    "lossless": "무손실",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "느리지만 RGB→YUV 변환이 더 선명해요.",
+    "exact": "투명 영역 RGB 보존",
+    "lowMemory": "저메모리 모드",
+    "alphaQuality": "알파 품질",
+    "progressive": "프로그레시브 렌더링",
+    "chromaSubsample": "크로마 서브샘플링",
+    "none": "없음",
+    "auto": "자동",
+    "jpeg": {
+      "colorSpace": "색상 채널",
+      "grayscale": "Grayscale",
+      "autoSubsample": "크로마 자동 서브샘플링",
+      "separateChromaQuality": "크로마 품질 따로 지정",
+      "chromaQuality": "크로마 품질",
+      "baseline": "베이스라인 (구형 디코더 호환)",
+      "optimizeCoding": "허프만 테이블 최적화",
+      "arithmetic": "산술 부호화",
+      "arithmeticHint": "더 작아지지만 지원하는 뷰어가 드물어요.",
+      "smoothing": "스무딩",
+      "quantTable": "양자화 테이블",
+      "quantMssim": "MSSIM 튜닝 (Kodak)",
+      "quantPsnrHvsM": "PSNR-HVS-M 튜닝",
+      "trellisMultipass": "트렐리스 멀티패스",
+      "trellisOptZero": "제로 블록 런 최적화",
+      "trellisOptTable": "트렐리스 후 테이블 최적화",
+      "trellisLoops": "트렐리스 양자화 패스"
+    },
+    "webp": {
+      "losslessQuality": "압축 강도",
+      "nearLossless": "약간의 손실 허용",
+      "nearLosslessHint": "0이면 완전 무손실이에요.",
+      "discreteTone": "이산 톤 이미지",
+      "discreteToneHint": "일러스트·그래픽처럼 색이 단순한 이미지에 유리해요.",
+      "deltaPalette": "델타 팔레트 (실험적)",
+      "alphaCompression": "알파 채널 압축",
+      "alphaFiltering": "알파 필터링",
+      "alphaFilterFast": "빠르게",
+      "alphaFilterBest": "최상",
+      "autoFilter": "필터 강도 자동 조정",
+      "filterStrength": "필터 강도",
+      "strongFilter": "강한 필터",
+      "filterSharpness": "필터 샤프니스",
+      "sns": "공간 노이즈 셰이핑",
+      "preprocessing": "전처리",
+      "segmentSmooth": "세그먼트 스무딩",
+      "pseudoRandomDither": "의사 난수 디더링",
+      "segments": "세그먼트 수",
+      "partitions": "파티션 (2ⁿ)",
+      "partitionLimit": "파티션 품질 저하 한도",
+      "pass": "분석 패스",
+      "targetSize": "목표 용량 (bytes)",
+      "targetSizeHint": "0이면 사용하지 않아요. 품질 대신 용량을 맞춰요.",
+      "targetPsnr": "목표 PSNR (dB)",
+      "targetPsnrHint": "0이면 사용하지 않아요.",
+      "emulateJpegSize": "JPEG 용량 흉내내기"
+    },
+    "avif": {
+      "separateAlpha": "알파 품질 따로 지정",
+      "subsample400": "4:0:0 (흑백)",
+      "subsample420": "4:2:0 (절반)",
+      "subsample422": "4:2:2 (가로 절반)",
+      "subsample444": "4:4:4 (전체)",
+      "bitDepth": "비트 깊이",
+      "tune": "튜닝",
+      "chromaDeltaQ": "크로마 델타 Q",
+      "denoise": "노이즈 제거",
+      "sharpness": "샤프니스",
+      "tileRows": "타일 행 (log₂)",
+      "tileCols": "타일 열 (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "약간의 손실 허용 (손실 팔레트)",
+      "lossyModular": "대체 손실 모드 (Modular)",
+      "epf": "경계 보존 필터",
+      "epfOff": "끄기",
+      "epfLevel": "{n}단계",
+      "photonNoise": "노이즈 합성 (ISO)",
+      "decodingSpeed": "디코딩 속도 최적화"
+    },
+    "oxipng": {
+      "interlace": "인터레이스",
+      "optimiseAlpha": "투명 픽셀 최적화",
+      "optimiseAlphaHint": "완전히 투명한 픽셀의 색상 정보를 버려 용량을 줄여요."
+    }
+  },
+  "result": {
+    "label": "변환 결과",
+    "decreased": "감소",
+    "increased": "증가",
+    "compressing": "압축 중…",
+    "download": "다운로드",
+    "downloadCurrent": "현재 이미지 다운로드",
+    "downloadAll": "모든 이미지 다운로드",
+    "zipCount": { "one": "ZIP · {count}장", "other": "ZIP · {count}장" },
+    "zipping": "압축 중… {done}/{total}",
+    "zipFailed": "다음 이미지는 변환하지 못해 ZIP에서 빠졌어요."
+  },
+  "errors": {
+    "unsupported-format": "지원하지 않는 이미지 형식이에요.",
+    "avif-encode-failed": "AVIF 인코딩에 실패했어요.",
+    "jxl-encode-failed": "JPEG XL 인코딩에 실패했어요.",
+    "worker-crashed": "압축 중 오류가 발생했어요."
+  }
+}

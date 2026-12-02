@@ -3,6 +3,7 @@
 import { IconCheck, IconCopy } from '@tabler/icons-react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useEffect, useState, type MouseEvent } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -18,6 +19,7 @@ type Props = {
 }
 
 export function ApplyAllButton({ imageCount, allApplied, onApply }: Props) {
+  const { t, plural } = useI18n()
   // 마지막 클릭의 리플. 클릭마다 id가 바뀌어 새 리플이 처음부터 다시 퍼지고, 2초 피드백 타이머도 다시 시작된다.
   const [ripple, setRipple] = useState<Ripple | null>(null)
 
@@ -29,6 +31,7 @@ export function ApplyAllButton({ imageCount, allApplied, onApply }: Props) {
 
   // 2초가 지나기 전이라도 다른 이미지를 수정하면 바로 원래 문구로 돌아간다.
   const applied = ripple !== null && allApplied
+  const appliedLabel = plural(t.editor.applied, imageCount)
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -91,13 +94,13 @@ export function ApplyAllButton({ imageCount, allApplied, onApply }: Props) {
             ) : (
               <IconCopy aria-hidden='true' />
             )}
-            {applied ? `${imageCount}장 모두에 적용됨` : '현재 설정을 모든 이미지에 적용'}
+            {applied ? appliedLabel : t.editor.applyAll}
           </motion.span>
         </AnimatePresence>
       </motion.button>
 
       <span role='status' className='sr-only'>
-        {applied ? `${imageCount}장 모두에 적용됨` : ''}
+        {applied ? appliedLabel : ''}
       </span>
     </MotionConfig>
   )

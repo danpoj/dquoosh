@@ -1,4 +1,4 @@
-import type { CompressRequest, CompressResponse } from './protocol'
+import type { CompressErrorCode, CompressRequest, CompressResponse } from './protocol'
 import { CODECS, type AvifOptions, type ImageSettings } from './settings'
 import { encodeAvif as encodeAvifSingleThread, encodeJxl, optimiseOxipng } from './single-thread-codecs'
 
@@ -60,7 +60,7 @@ async function decode(file: File): Promise<ImageData> {
 
   const buffer = await file.arrayBuffer()
   const data = await decodeWithJsquash(buffer)
-  if (!data) throw new Error('지원하지 않는 이미지 형식이에요.')
+  if (!data) throw new Error('unsupported-format' satisfies CompressErrorCode)
   return data
 }
 
@@ -114,7 +114,7 @@ async function encode(data: ImageData, { codec, options }: ImageSettings): Promi
     case 'qoi':
       return (await import('@jsquash/qoi')).encode(data)
     default:
-      throw new Error(`알 수 없는 코덱: ${codec satisfies 'original'}`)
+      throw new Error(`Unknown codec: ${codec satisfies 'original'}`)
   }
 }
 

@@ -11,6 +11,7 @@ import {
   type Variants,
 } from 'motion/react'
 import { useState, type PointerEvent } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -41,10 +42,11 @@ const blob: Variants = {
 }
 
 function Content() {
+  const { t } = useI18n()
   return (
     <>
-      <IconSparklesFilled className='size-4.5 fill-yellow-200 stroke-yellow-400' />
-      클릭하거나 이미지 드래그하기
+      <IconSparklesFilled className='size-4.5 shrink-0 fill-yellow-200 stroke-yellow-400' />
+      {t.upload.button}
     </>
   )
 }

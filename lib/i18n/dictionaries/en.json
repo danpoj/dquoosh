@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "description": "Compress and convert images right in your browser. Nothing is uploaded."
+  },
+  "common": {
+    "theme": "Toggle theme",
+    "language": "Language"
+  },
+  "upload": {
+    "features": {
+      "light": {
+        "title": "Light",
+        "description": "Smaller images load faster. We shrink the file while keeping the quality high."
+      },
+      "simple": {
+        "title": "Simple",
+        "description": "Open an image, compare the difference, and save it. Tweak the settings to make it even smaller."
+      },
+      "safe": {
+        "title": "Secure",
+        "description": "Everything happens on your device. Your images are never uploaded anywhere."
+      }
+    },
+    "button": "Click or drag images here",
+    "drop": "Drop to add"
+  },
+  "gallery": {
+    "heading": { "one": "Editing {count} image", "other": "Editing {count} images" },
+    "add": "Add images",
+    "clear": "Clear all"
+  },
+  "carousel": {
+    "goTo": "Go to image {n}",
+    "image": "Image {n}",
+    "previous": "Previous image",
+    "next": "Next image",
+    "fullscreen": "View fullscreen"
+  },
+  "editor": {
+    "label": "Image conversion settings",
+    "reset": "Reset settings",
+    "remove": "Remove this image",
+    "editSection": "Edit",
+    "compressSection": "Compress",
+    "resize": "Resize",
+    "resizeOriginal": "Resize isn't available when keeping the original.",
+    "resizeNoSize": "Resize isn't available because the image size couldn't be read.",
+    "format": "Format",
+    "original": "Keep original",
+    "advanced": "Advanced settings",
+    "applyAll": "Apply current settings to all",
+    "applied": { "one": "Applied to {count} image", "other": "Applied to all {count} images" }
+  },
+  "resize": {
+    "method": "Resize method",
+    "pixelArt": "pixel art",
+    "scale": "Scale",
+    "custom": "Custom",
+    "width": "Width",
+    "height": "Height",
+    "maintainAspect": "Keep aspect ratio",
+    "fitMethod": "Fit method",
+    "stretch": "Stretch",
+    "contain": "Crop to fit (contain)",
+    "premultiply": "Premultiply alpha",
+    "linearRGB": "Resize in linear RGB"
+  },
+  "codec": {
+    "notes": {
+      "png": "Encodes to lossless PNG quickly with no options. Use OxiPNG to make it smaller.",
+      "qoi": "QOI is a fast lossless format with no options. Browsers may not open it directly.",
+      "original": "Downloads the original file as is. Resize and compression are not applied."
+    },
+    "quality": "Quality",
+    "effort": "Effort",
+    "effortHint": "Higher is slower but smaller.",
+    "lossless": "Lossless",
+    "sharpYuv": "Sharp YUV",
+    "sharpYuvHint": "Slower, but sharper RGB→YUV conversion.",
+    "exact": "Keep RGB in transparent areas",
+    "lowMemory": "Low memory mode",
+    "alphaQuality": "Alpha quality",
+    "progressive": "Progressive rendering",
+    "chromaSubsample": "Chroma subsampling",
+    "none": "None",
+    "auto": "Auto",
+    "jpeg": {
+      "colorSpace": "Color channels",
+      "grayscale": "Grayscale",
+      "autoSubsample": "Auto chroma subsampling",
+      "separateChromaQuality": "Separate chroma quality",
+      "chromaQuality": "Chroma quality",
+      "baseline": "Baseline (legacy decoders)",
+      "optimizeCoding": "Optimize Huffman tables",
+      "arithmetic": "Arithmetic coding",
+      "arithmeticHint": "Smaller, but few viewers support it.",
+      "smoothing": "Smoothing",
+      "quantTable": "Quantization table",
+      "quantMssim": "MSSIM-tuned (Kodak)",
+      "quantPsnrHvsM": "PSNR-HVS-M-tuned",
+      "trellisMultipass": "Trellis multipass",
+      "trellisOptZero": "Optimize zero block runs",
+      "trellisOptTable": "Optimize tables after trellis",
+      "trellisLoops": "Trellis quantization passes"
+    },
+    "webp": {
+      "losslessQuality": "Compression strength",
+      "nearLossless": "Allow slight loss",
+      "nearLosslessHint": "0 means fully lossless.",
+      "discreteTone": "Discrete tone image",
+      "discreteToneHint": "Good for illustrations and graphics with simple colors.",
+      "deltaPalette": "Delta palette (experimental)",
+      "alphaCompression": "Compress alpha channel",
+      "alphaFiltering": "Alpha filtering",
+      "alphaFilterFast": "Fast",
+      "alphaFilterBest": "Best",
+      "autoFilter": "Auto filter strength",
+      "filterStrength": "Filter strength",
+      "strongFilter": "Strong filter",
+      "filterSharpness": "Filter sharpness",
+      "sns": "Spatial noise shaping",
+      "preprocessing": "Preprocessing",
+      "segmentSmooth": "Segment smoothing",
+      "pseudoRandomDither": "Pseudo-random dithering",
+      "segments": "Segments",
+      "partitions": "Partitions (2ⁿ)",
+      "partitionLimit": "Partition quality loss limit",
+      "pass": "Analysis passes",
+      "targetSize": "Target size (bytes)",
+      "targetSizeHint": "0 to disable. Targets a file size instead of quality.",
+      "targetPsnr": "Target PSNR (dB)",
+      "targetPsnrHint": "0 to disable.",
+      "emulateJpegSize": "Emulate JPEG size"
+    },
+    "avif": {
+      "separateAlpha": "Separate alpha quality",
+      "subsample400": "4:0:0 (grayscale)",
+      "subsample420": "4:2:0 (half)",
+      "subsample422": "4:2:2 (half width)",
+      "subsample444": "4:4:4 (full)",
+      "bitDepth": "Bit depth",
+      "tune": "Tuning",
+      "chromaDeltaQ": "Chroma delta Q",
+      "denoise": "Denoise",
+      "sharpness": "Sharpness",
+      "tileRows": "Tile rows (log₂)",
+      "tileCols": "Tile columns (log₂)"
+    },
+    "jxl": {
+      "lossyPalette": "Allow slight loss (lossy palette)",
+      "lossyModular": "Alternative lossy mode (Modular)",
+      "epf": "Edge-preserving filter",
+      "epfOff": "Off",
+      "epfLevel": "Level {n}",
+      "photonNoise": "Noise synthesis (ISO)",
+      "decodingSpeed": "Decoding speed tier"
+    },
+    "oxipng": {
+      "interlace": "Interlace",
+      "optimiseAlpha": "Optimize transparent pixels",
+      "optimiseAlphaHint": "Drops color data of fully transparent pixels to save space."
+    }
+  },
+  "result": {
+    "label": "Conversion result",
+    "decreased": "Decreased",
+    "increased": "Increased",
+    "compressing": "Compressing…",
+    "download": "Download",
+    "downloadCurrent": "Download this image",
+    "downloadAll": "Download all images",
+    "zipCount": { "one": "ZIP · {count} image", "other": "ZIP · {count} images" },
+    "zipping": "Compressing… {done}/{total}",
+    "zipFailed": "These images couldn't be converted and were left out of the ZIP."
+  },
+  "errors": {
+    "unsupported-format": "This image format isn't supported.",
+    "avif-encode-failed": "AVIF encoding failed.",
+    "jxl-encode-failed": "JPEG XL encoding failed.",
+    "worker-crashed": "Something went wrong while compressing."
+  }
+}

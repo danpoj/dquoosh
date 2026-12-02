@@ -9,7 +9,7 @@ export const RESIZE_METHODS = [
   { value: 'mitchell', label: 'Mitchell' },
   { value: 'catrom', label: 'Catmull-Rom' },
   { value: 'triangle', label: 'Triangle (bilinear)' },
-  { value: 'hqx', label: 'hqx (픽셀 아트)' },
+  { value: 'hqx', label: 'hqx' },
   { value: 'magicKernel', label: 'Magic Kernel' },
   { value: 'magicKernelSharp2013', label: 'Magic Kernel Sharp 2013' },
   { value: 'magicKernelSharp2021', label: 'Magic Kernel Sharp 2021' },
@@ -129,7 +129,8 @@ export const CODECS = [
   { value: 'oxipng', label: 'OxiPNG', mimeType: 'image/png', extension: 'png' },
   { value: 'png', label: 'PNG', mimeType: 'image/png', extension: 'png' },
   { value: 'qoi', label: 'QOI', mimeType: 'image/qoi', extension: 'qoi' },
-  { value: 'original', label: '원본 유지', mimeType: '', extension: '' },
+  // 표시 이름은 화면에서 번역한다 (dictionary의 editor.original).
+  { value: 'original', label: 'Original', mimeType: '', extension: '' },
 ] as const
 
 export type Codec = (typeof CODECS)[number]['value']

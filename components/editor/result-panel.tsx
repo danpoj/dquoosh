@@ -1,11 +1,13 @@
 'use client'
 
 import { IconArrowDown, IconArrowUp, IconDownload, IconFileZip, IconPhoto } from '@tabler/icons-react'
+import { useI18n } from '@/components/i18n-provider'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Spinner } from '@/components/ui/spinner'
 import type { CompressResult } from '@/hooks/use-compressed-image'
 import { saveUrl, type DownloadAllProgress } from '@/hooks/use-download-all'
-import { formatBytes } from '@/lib/format'
+import { isCompressErrorCode } from '@/lib/compress/protocol'
+import { formatBytesParts } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 type Props = {
@@ -45,6 +47,7 @@ export function ResultPanel({
   onDownloadAll,
   className,
 }: Props) {
+  const { t, format, plural } = useI18n()
   const size = result?.blob.size
   const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
   const ready = result && !pending
@@ -52,7 +55,7 @@ export function ResultPanel({
   const shimmer = pending && 'shimmer text-white/40'
 
   return (
-    <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-sm:justify-end', className)}>
+    <section aria-label={t.result.label} className={cn('flex items-center gap-3 max-sm:justify-end', className)}>
       <div aria-live='polite' aria-busy={pending} className='flex h-12 min-w-0 flex-1 max-sm:flex-none'>
         <div
           className={cn(
@@ -66,13 +69,13 @@ export function ResultPanel({
             <>
               {ratio >= 0 ? (
                 <IconArrowDown
-                  aria-label='감소'
+                  aria-label={t.result.decreased}
                   className={cn('size-5 stroke-3', pending && 'text-white/40')}
                   stroke={2}
                 />
               ) : (
                 <IconArrowUp
-                  aria-label='증가'
+                  aria-label={t.result.increased}
                   className={cn('size-5 stroke-3', pending && 'text-white/40')}
                   stroke={2}
                 />
@@ -92,18 +95,18 @@ export function ResultPanel({
         <div className='-ml-4 flex min-w-0 flex-1 items-center rounded-r-[5px] border bg-background/60 pr-3 pl-7 backdrop-blur-sm'>
           {error ? (
             <p role='alert' className='text-xs font-normal text-destructive'>
-              {error}
+              {isCompressErrorCode(error) ? t.errors[error] : error}
             </p>
           ) : (
             <p className={cn('font-bold text-foreground tabular-nums', pending && 'shimmer text-foreground/40')}>
-              {size !== undefined ? <SizeText bytes={size} tone={tone} /> : pending ? '압축 중…' : '—'}
+              {size !== undefined ? <SizeText bytes={size} tone={tone} /> : pending ? t.result.compressing : '—'}
             </p>
           )}
         </div>
       </div>
 
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label='다운로드' className={downloadClassName}>
+        <DropdownMenuTrigger aria-label={t.result.download} className={downloadClassName}>
           {downloadAllProgress ? <Spinner className='size-6' /> : <IconDownload className='size-6' stroke={2.25} />}
         </DropdownMenuTrigger>
         <DropdownMenuContent side='top' align='end' sideOffset={8} className='w-auto'>
@@ -112,18 +115,18 @@ export function ResultPanel({
             onClick={() => result && saveUrl(result.url, `${baseName}.${result.extension}`)}
           >
             <IconPhoto />
-            현재 이미지 다운로드
+            {t.result.downloadCurrent}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={downloadAllProgress !== null} onClick={onDownloadAll}>
             <IconFileZip />
             {downloadAllProgress ? (
-              <span className='tabular-nums'>
-                압축 중… {downloadAllProgress.done}/{downloadAllProgress.total}
-              </span>
+              <span className='tabular-nums'>{format(t.result.zipping, downloadAllProgress)}</span>
             ) : (
               <>
-                모든 이미지 다운로드
-                <span className='ml-auto pl-3 text-xs text-muted-foreground tabular-nums'>ZIP · {imageCount}장</span>
+                {t.result.downloadAll}
+                <span className='ml-auto pl-3 text-xs text-muted-foreground tabular-nums'>
+                  {plural(t.result.zipCount, imageCount)}
+                </span>
               </>
             )}
           </DropdownMenuItem>
@@ -134,7 +137,8 @@ export function ResultPanel({
 }
 
 function SizeText({ bytes, tone }: { bytes: number; tone: Tone }) {
-  const [value, unit] = formatBytes(bytes).split(' ')
+  const { locale } = useI18n()
+  const [value, unit] = formatBytesParts(bytes, locale)
   return (
     <span>
       {value} <span className={TONE[tone].unit}>{unit}</span>

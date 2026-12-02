@@ -1,5 +1,6 @@
 'use client'
 
+import { useI18n } from '@/components/i18n-provider'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { IconArrowsDiagonal, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
@@ -39,6 +40,7 @@ export const Carousel = ({
   speed?: number
   onIndexChange?: (index: number) => void
 }) => {
+  const { t, format } = useI18n()
   const isVertical = position === 'left' || position === 'right'
   const total = images.length
 
@@ -213,7 +215,7 @@ export const Carousel = ({
                   thumbRefs.current[i] = el
                 }}
                 type='button'
-                aria-label={`${i + 1}번째 이미지로 이동`}
+                aria-label={format(t.carousel.goTo, { n: i + 1 })}
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => goToIndex(i)}
                 className={cn(
@@ -222,7 +224,7 @@ export const Carousel = ({
                   i === index ? 'border-foreground' : 'border-transparent opacity-80 hover:opacity-100',
                 )}
               >
-                <img src={image} alt='image' draggable={false} className='size-full object-cover' />
+                <img src={image} alt='' draggable={false} className='size-full object-cover' />
               </button>
             ))}
           </div>
@@ -259,7 +261,12 @@ export const Carousel = ({
         >
           {slides.map((image, s) => (
             <div key={s} aria-hidden={s === 0 || s === total + 1} className='size-full shrink-0 snap-start'>
-              <img src={image} alt='image' draggable={false} className='pointer-events-none size-full object-contain' />
+              <img
+                src={image}
+                alt={format(t.carousel.image, { n: s === 0 ? total : s === total + 1 ? 1 : s })}
+                draggable={false}
+                className='pointer-events-none size-full object-contain'
+              />
             </div>
           ))}
         </div>
@@ -268,7 +275,7 @@ export const Carousel = ({
           type='button'
           variant='secondary'
           size='icon-lg'
-          aria-label='이전 이미지'
+          aria-label={t.carousel.previous}
           onClick={() => slideBy(-1)}
           className='absolute inset-y-0 left-3 my-auto opacity-0 transition-opacity select-none group-hover/carousel:opacity-100 focus-visible:opacity-100 active:translate-y-0'
         >
@@ -279,7 +286,7 @@ export const Carousel = ({
           type='button'
           variant='secondary'
           size='icon-lg'
-          aria-label='다음 이미지'
+          aria-label={t.carousel.next}
           onClick={() => slideBy(1)}
           className='absolute inset-y-0 right-3 my-auto opacity-0 transition-opacity select-none group-hover/carousel:opacity-100 focus-visible:opacity-100 active:translate-y-0'
         >
@@ -294,7 +301,7 @@ export const Carousel = ({
             type='button'
             variant='secondary'
             size='icon-sm'
-            aria-label='전체화면으로 보기'
+            aria-label={t.carousel.fullscreen}
             onClick={() => setFullscreen(true)}
             className='bg-black/50 text-white hover:bg-black/70 rounded-none'
           >
@@ -322,7 +329,7 @@ export const Carousel = ({
                 <motion.img
                   key={index}
                   src={images[index]}
-                  alt={`${index + 1}번째 이미지`}
+                  alt={format(t.carousel.image, { n: index + 1 })}
                   draggable={false}
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -333,7 +340,7 @@ export const Carousel = ({
 
                 <button
                   type='button'
-                  aria-label='이전 이미지'
+                  aria-label={t.carousel.previous}
                   onClick={(e) => {
                     e.stopPropagation()
                     slideBy(-1)
@@ -345,7 +352,7 @@ export const Carousel = ({
 
                 <button
                   type='button'
-                  aria-label='다음 이미지'
+                  aria-label={t.carousel.next}
                   onClick={(e) => {
                     e.stopPropagation()
                     slideBy(1)

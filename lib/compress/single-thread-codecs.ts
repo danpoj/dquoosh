@@ -1,5 +1,6 @@
 import type { AVIFModule } from '@jsquash/avif/codec/enc/avif_enc'
 import type { JXLModule } from '@jsquash/jxl/codec/enc/jxl_enc'
+import type { CompressErrorCode } from './protocol'
 import type { AvifOptions, JxlOptions, OxipngOptions } from './settings'
 
 let avifModule: Promise<AVIFModule> | undefined
@@ -33,7 +34,7 @@ export async function encodeAvif(image: ImageData | ImageData16, options: AvifOp
   const opts = options.lossless ? { ...options, quality: 100, qualityAlpha: -1, subsample: 3 } : options
   const bytes = new Uint8Array(image.data.buffer as ArrayBuffer, image.data.byteOffset, image.data.byteLength)
   const output = avif.encode(bytes, image.width, image.height, opts)
-  if (!output) throw new Error('AVIF 인코딩에 실패했어요.')
+  if (!output) throw new Error('avif-encode-failed' satisfies CompressErrorCode)
   return output.buffer as ArrayBuffer
 }
 
@@ -41,7 +42,7 @@ export async function encodeJxl(image: ImageData, options: JxlOptions) {
   const jxl = await getJxl()
   const opts = options.lossless ? { ...options, quality: 100, lossyModular: false } : options
   const output = jxl.encode(image.data, image.width, image.height, opts)
-  if (!output) throw new Error('JPEG XL 인코딩에 실패했어요.')
+  if (!output) throw new Error('jxl-encode-failed' satisfies CompressErrorCode)
   return output.buffer as ArrayBuffer
 }
 

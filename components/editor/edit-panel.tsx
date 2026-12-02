@@ -2,6 +2,7 @@
 
 import { IconRestore, IconTrash } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
+import { useI18n } from '@/components/i18n-provider'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -19,8 +20,6 @@ import { ApplyAllButton } from './apply-all-button'
 import { CodecOptionsForm } from './codec-options'
 import { Reveal, SelectOption, SwitchOption } from './option-fields'
 import { ResizeOptions } from './resize-options'
-
-const CODEC_ITEMS = CODECS.map(({ label, value }) => ({ label, value }))
 
 type Props = {
   image: UploadedImage
@@ -41,9 +40,14 @@ export function EditPanel({
   onRemove,
   className,
 }: Props) {
+  const { t, locale } = useI18n()
   const { file, dimensions, settings } = image
 
   const isOriginal = settings.codec === 'original'
+  const codecItems = CODECS.map(({ label, value }) => ({
+    label: value === 'original' ? t.editor.original : label,
+    value,
+  }))
 
   const changeResize = (patch: Partial<ResizeSettings>) =>
     onSettingsChange({ ...settings, resize: { ...settings.resize, ...patch } })
@@ -55,37 +59,31 @@ export function EditPanel({
     })
 
   return (
-    <aside aria-label='이미지 변환 설정' className={cn('flex flex-col border bg-background', className)}>
+    <aside aria-label={t.editor.label} className={cn('flex flex-col border bg-background', className)}>
       <div className='flex items-start justify-between gap-3 border-b px-4 py-3.5'>
         <div className='min-w-0'>
           <p className='truncate text-sm font-semibold' title={file.name}>
             {file.name}
           </p>
           <p className='mt-1 text-[11px] font-normal text-muted-foreground tabular-nums'>
-            {dimensions ? `${dimensions.width}×${dimensions.height}` : '—'} · {formatBytes(file.size)}
+            {dimensions ? `${dimensions.width}×${dimensions.height}` : '—'} · {formatBytes(file.size, locale)}
           </p>
         </div>
         <div className='flex shrink-0 gap-1.5'>
-          <IconAction label='설정 초기화' blob='blue' onClick={() => onSettingsChange({ ...DEFAULT_SETTINGS })}>
+          <IconAction label={t.editor.reset} blob='blue' onClick={() => onSettingsChange({ ...DEFAULT_SETTINGS })}>
             <IconRestore />
           </IconAction>
-          <IconAction label='이 이미지 삭제' blob='red' onClick={onRemove}>
+          <IconAction label={t.editor.remove} blob='red' onClick={onRemove}>
             <IconTrash />
           </IconAction>
         </div>
       </div>
 
       <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
-        <PanelSection title='편집'>
+        <PanelSection title={t.editor.editSection}>
           <SwitchOption
-            label='리사이즈'
-            description={
-              isOriginal
-                ? '원본 유지에서는 리사이즈를 쓸 수 없어요.'
-                : !dimensions
-                  ? '이미지 크기를 읽을 수 없어 리사이즈를 쓸 수 없어요.'
-                  : undefined
-            }
+            label={t.editor.resize}
+            description={isOriginal ? t.editor.resizeOriginal : !dimensions ? t.editor.resizeNoSize : undefined}
             checked={settings.resize.enabled && !isOriginal}
             disabled={isOriginal || !dimensions}
             onCheckedChange={(enabled) => changeResize({ enabled })}
@@ -95,11 +93,11 @@ export function EditPanel({
           </Reveal>
         </PanelSection>
 
-        <PanelSection title='압축'>
+        <PanelSection title={t.editor.compressSection}>
           <SelectOption
-            label='형식'
+            label={t.editor.format}
             value={settings.codec}
-            items={CODEC_ITEMS}
+            items={codecItems}
             onValueChange={(codec) => onSettingsChange({ ...settings, codec })}
           />
           <CodecOptionsForm codec={settings.codec} options={settings.options} onChange={changeCodecOptions} />
