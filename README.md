@@ -1,8 +1,10 @@
-# dquoosh
+<p align="center">
+  <img src="public/opengraph.png" alt="dquoosh — Make images smaller!" width="600" />
+</p>
 
 **dquoosh** is a browser-based image compressor. It shrinks image files while keeping them looking sharp, and everything runs on your own device — your images are never uploaded anywhere.
 
-## Squoosh, plus multiple images
+### Squoosh, plus multiple images
 
 dquoosh is built on the same codecs as <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>, so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
 
