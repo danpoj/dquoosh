@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
   const dictionary = await loadDictionary(locale)
 
   return (
-    <html lang={locale} className={`${geist.variable} h-full antialiased font-semibold`} suppressHydrationWarning>
+    <html lang={locale} className={`${geist.variable} h-full font-semibold`} suppressHydrationWarning>
       <body className='min-h-full flex flex-col'>
         <ThemeProvider attribute='class' defaultTheme='dark' enableSystem disableTransitionOnChange>
           <I18nProvider locale={locale} dictionary={dictionary}>
