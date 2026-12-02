@@ -32,7 +32,7 @@ export function ImageList({ images, entries, selectedIndex, onSelect, className 
     <>
       <ul
         className={cn(
-          'grid grid-cols-3 content-start gap-2 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] sm:gap-3',
+          'grid grid-cols-3 content-start gap-2 sm:grid-cols-[repeat(auto-fill,minmax(max(10rem,calc((100%_-_3rem)/5)),1fr))] sm:gap-3',
           className,
         )}
       >
@@ -50,7 +50,7 @@ export function ImageList({ images, entries, selectedIndex, onSelect, className 
                 aria-current={selected ? 'true' : undefined}
                 onClick={() => onSelect(i)}
                 className={cn(
-                  'relative block aspect-square w-full cursor-pointer overflow-hidden border-2 bg-black/50 p-0 outline-none backdrop-blur-[1px] transition-[opacity,border-color] select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px',
+                  'relative block aspect-square w-full cursor-pointer overflow-hidden border-2 bg-black/10 p-0 outline-none backdrop-blur-[1px] transition-[opacity,border-color] select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px',
                   selected ? 'border-foreground' : 'border-transparent opacity-80 hover:opacity-100',
                 )}
               >

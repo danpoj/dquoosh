@@ -225,7 +225,7 @@ export const Carousel = ({
 
       <div
         className={cn(
-          'group/carousel relative aspect-square overflow-hidden border bg-black/50 backdrop-blur-[1px]',
+          'group/carousel relative aspect-square overflow-hidden border bg-black/10 backdrop-blur-[1px]',
           isVertical ? 'flex-1' : 'w-full',
         )}
       >
