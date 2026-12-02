@@ -1,7 +1,7 @@
 'use client'
 
 import { IconCheck, IconCopy, IconRestore, IconTrash } from '@tabler/icons-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -26,14 +26,21 @@ type Props = {
   imageCount: number
   onSettingsChange: (settings: ImageSettings) => void
   onApplyToAll: () => void
+  allApplied: boolean
   onRemove: () => void
   className?: string
 }
 
-export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, onRemove, className }: Props) {
+export function EditPanel({
+  image,
+  imageCount,
+  onSettingsChange,
+  onApplyToAll,
+  allApplied: applied,
+  onRemove,
+  className,
+}: Props) {
   const { file, dimensions, settings } = image
-  const [appliedSettings, setAppliedSettings] = useState<ImageSettings | null>(null)
-  const applied = appliedSettings === settings
 
   const isOriginal = settings.codec === 'original'
 
@@ -104,10 +111,7 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
           size='lg'
           className='w-full'
           disabled={imageCount < 2}
-          onClick={() => {
-            onApplyToAll()
-            setAppliedSettings(settings)
-          }}
+          onClick={onApplyToAll}
         >
           {applied ? (
             <IconCheck data-icon='inline-start' aria-hidden='true' />

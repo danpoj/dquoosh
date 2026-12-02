@@ -19,9 +19,18 @@ type Props = {
   onClear: () => void
   onSettingsChange: (id: string, settings: ImageSettings) => void
   onApplyToAll: (sourceId: string) => void
+  allApplied: boolean
 }
 
-export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChange, onApplyToAll }: Props) {
+export function ImageGallery({
+  images,
+  onAdd,
+  onRemove,
+  onClear,
+  onSettingsChange,
+  onApplyToAll,
+  allApplied,
+}: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const [selection, setSelection] = useState({ count: images.length, index: 0 })
@@ -83,6 +92,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
           imageCount={images.length}
           onSettingsChange={(settings) => onSettingsChange(current.id, settings)}
           onApplyToAll={() => onApplyToAll(current.id)}
+          allApplied={allApplied}
           downloadAllProgress={downloadAllProgress}
           onDownloadAll={downloadAll}
           onRemove={() => {

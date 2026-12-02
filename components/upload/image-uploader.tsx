@@ -19,6 +19,7 @@ let nextId = 0
 
 export function ImageUploader() {
   const [images, setImages] = useState<UploadedImage[]>([])
+  const [appliedSnapshot, setAppliedSnapshot] = useState<Map<string, ImageSettings> | null>(null)
 
   const updateImage = (id: string, update: (image: UploadedImage) => UploadedImage) => {
     setImages((prev) => prev.map((image) => (image.id === id ? update(image) : image)))
@@ -67,14 +68,21 @@ export function ImageUploader() {
   const applyToAll = (sourceId: string) => {
     const source = images.find((image) => image.id === sourceId)
     if (!source) return
-    setImages((prev) =>
-      prev.map((image) =>
-        image.id === sourceId
-          ? image
-          : { ...image, settings: transferSettings(source.settings, source.dimensions, image.dimensions) },
-      ),
+    const next = images.map((image) =>
+      image.id === sourceId
+        ? image
+        : { ...image, settings: transferSettings(source.settings, source.dimensions, image.dimensions) },
     )
+    setImages(next)
+    setAppliedSnapshot(new Map(next.map((image) => [image.id, image.settings])))
   }
+
+  // 일괄 적용 직후의 settings 참조와 모든 이미지가 그대로일 때만 "적용됨"으로 본다.
+  // 어느 이미지든 수정되거나 새 이미지가 추가되면 참조가 달라져 자동으로 해제된다.
+  const allApplied =
+    images.length >= 2 &&
+    appliedSnapshot !== null &&
+    images.every((image) => appliedSnapshot.get(image.id) === image.settings)
 
   const isDragging = useWindowFileDrop(addFiles)
 
@@ -90,6 +98,7 @@ export function ImageUploader() {
           onClear={clearImages}
           onSettingsChange={changeSettings}
           onApplyToAll={applyToAll}
+          allApplied={allApplied}
         />
       )}
       <DragOverlay visible={isDragging} />

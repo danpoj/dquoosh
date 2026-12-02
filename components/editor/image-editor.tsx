@@ -14,6 +14,7 @@ type Props = {
   imageCount: number
   onSettingsChange: (settings: ImageSettings) => void
   onApplyToAll: () => void
+  allApplied: boolean
   onRemove: () => void
   downloadAllProgress: DownloadAllProgress | null
   onDownloadAll: () => void
