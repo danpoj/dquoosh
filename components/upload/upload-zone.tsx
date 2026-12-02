@@ -22,19 +22,7 @@ const FEATURES = [
 export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
   return (
     <main id='main' className='h-dvh w-full overflow-hidden bg-neutral-950 text-white'>
-      <label className='group relative isolate flex size-full cursor-pointer items-center justify-center has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 has-[input:focus-visible]:ring-inset'>
-        <input
-          type='file'
-          name='images'
-          accept='image/*'
-          multiple
-          className='sr-only'
-          onChange={(e) => {
-            onFiles(Array.from(e.currentTarget.files ?? []))
-            e.currentTarget.value = ''
-          }}
-        />
-
+      <div className='relative isolate flex size-full items-center justify-center'>
         <PatternBackground />
         <FallingBlobs />
 
@@ -46,9 +34,20 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
                 dquoosh
               </p>
             </div>
-            <span className='border border-white/15 bg-white/5 px-7 py-3.5 text-xs font-normal tracking-[0.35em] text-white/80 uppercase transition-colors group-hover:border-white/40 group-hover:bg-white/10 group-hover:text-white'>
-              click or drag images
-            </span>
+            <label className='group cursor-pointer border border-white/15 bg-white/5 px-7 py-3.5 text-xs font-normal tracking-[0.35em] text-white/80 uppercase transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50'>
+              <input
+                type='file'
+                name='images'
+                accept='image/*'
+                multiple
+                className='sr-only'
+                onChange={(e) => {
+                  onFiles(Array.from(e.currentTarget.files ?? []))
+                  e.currentTarget.value = ''
+                }}
+              />
+              클릭하거나 이미지 드래그하기
+            </label>
           </div>
 
           <ul className='flex max-w-xs flex-col gap-5 md:pr-4 lg:max-w-sm lg:gap-6'>
@@ -63,7 +62,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
             ))}
           </ul>
         </div>
-      </label>
+      </div>
     </main>
   )
 }
