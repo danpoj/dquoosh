@@ -23,9 +23,9 @@ type Props = {
 type Tone = 'shrank' | 'same' | 'grew'
 
 const TONE: Record<Tone, { badge: string; unit: string }> = {
-  shrank: { badge: 'bg-sky-500', unit: 'text-sky-400' },
-  same: { badge: 'bg-neutral-500', unit: 'text-neutral-400' },
-  grew: { badge: 'bg-red-500', unit: 'text-red-400' },
+  shrank: { badge: 'bg-sky-500', unit: 'text-sky-600 dark:text-sky-400' },
+  same: { badge: 'bg-neutral-500', unit: 'text-neutral-500 dark:text-neutral-400' },
+  grew: { badge: 'bg-red-500', unit: 'text-red-600 dark:text-red-400' },
 }
 
 const downloadClassName = cn(
@@ -53,11 +53,7 @@ export function ResultPanel({
 
   return (
     <section aria-label='변환 결과' className={cn('flex items-center gap-3 max-sm:justify-end', className)}>
-      <div
-        aria-live='polite'
-        aria-busy={pending}
-        className='flex h-12 min-w-0 flex-1 max-sm:flex-none'
-      >
+      <div aria-live='polite' aria-busy={pending} className='flex h-12 min-w-0 flex-1 max-sm:flex-none'>
         <div
           className={cn(
             'relative z-10 flex shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] pr-6 pl-2 text-white transition-colors [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]',
@@ -69,9 +65,17 @@ export function ResultPanel({
           ) : (
             <>
               {ratio >= 0 ? (
-                <IconArrowDown aria-label='감소' className={cn('size-5 stroke-3', pending && 'text-white/40')} stroke={2} />
+                <IconArrowDown
+                  aria-label='감소'
+                  className={cn('size-5 stroke-3', pending && 'text-white/40')}
+                  stroke={2}
+                />
               ) : (
-                <IconArrowUp aria-label='증가' className={cn('size-5 stroke-3', pending && 'text-white/40')} stroke={2} />
+                <IconArrowUp
+                  aria-label='증가'
+                  className={cn('size-5 stroke-3', pending && 'text-white/40')}
+                  stroke={2}
+                />
               )}
               <span
                 className={cn(
@@ -85,13 +89,13 @@ export function ResultPanel({
             </>
           )}
         </div>
-        <div className='-ml-4 flex min-w-0 flex-1 items-center rounded-r-[5px] border border-white/10 bg-black/40 pr-3 pl-7 backdrop-blur-sm'>
+        <div className='-ml-4 flex min-w-0 flex-1 items-center rounded-r-[5px] border bg-background/60 pr-3 pl-7 backdrop-blur-sm'>
           {error ? (
             <p role='alert' className='text-xs font-normal text-destructive'>
               {error}
             </p>
           ) : (
-            <p className={cn('font-bold text-white tabular-nums', shimmer)}>
+            <p className={cn('font-bold text-foreground tabular-nums', pending && 'shimmer text-foreground/40')}>
               {size !== undefined ? <SizeText bytes={size} tone={tone} /> : pending ? '압축 중…' : '—'}
             </p>
           )}

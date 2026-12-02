@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { ThemeProvider } from '@/components/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
@@ -20,9 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='ko' className={`dark ${nexonGothic.variable} h-full antialiased font-semibold`}>
+    <html lang='ko' className={`${nexonGothic.variable} h-full antialiased font-semibold`} suppressHydrationWarning>
       <body className='min-h-full flex flex-col'>
-        <TooltipProvider>{children}</TooltipProvider>
+        <ThemeProvider attribute='class' defaultTheme='dark' enableSystem disableTransitionOnChange>
+          <TooltipProvider>{children}</TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -1,11 +1,11 @@
 'use client'
 
 import { IconPhotoFilled, IconPhotoPlus, IconX } from '@tabler/icons-react'
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState } from 'react'
 import { Carousel } from '@/components/carousel'
 import { ImageEditor } from '@/components/editor/image-editor'
-import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { RoundAction } from '@/components/round-action'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { previewUrl, useCompressedImage, useCompressionStore } from '@/hooks/use-compressed-image'
 import { useDownloadAll } from '@/hooks/use-download-all'
 import type { ImageSettings } from '@/lib/compress/settings'
@@ -33,7 +33,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
   const { downloadAll, progress: downloadAllProgress } = useDownloadAll(store, images)
 
   return (
-    <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-neutral-950'>
+    <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-background'>
       <PatternBackground />
       <h1 className='sr-only'>이미지 {images.length}장 편집</h1>
 
@@ -49,12 +49,13 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
 
       <div className='absolute top-4 left-4 flex h-12 items-center gap-1.5 sm:top-6 sm:left-6'>
         <img src='/brand.svg' alt='' className='size-9' />
-        <p translate='no' className='mt-1.5 text-xl font-semibold tracking-tight text-white'>
+        <p translate='no' className='mt-1.5 text-xl font-semibold tracking-tight text-foreground'>
           dquoosh
         </p>
       </div>
 
       <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
+        <ThemeToggle />
         <RoundAction label='이미지 추가' blob='purple' onClick={() => inputRef.current?.click()}>
           <IconPhotoFilled className='size-5' />
         </RoundAction>
@@ -92,37 +93,5 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
         />
       )}
     </main>
-  )
-}
-
-function RoundAction({
-  label,
-  blob,
-  onClick,
-  children,
-}: {
-  label: string
-  blob: 'blue' | 'green' | 'orange' | 'purple' | 'red'
-  onClick: () => void
-  children: ReactNode
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            variant='ghost'
-            size='icon-lg'
-            aria-label={label}
-            onClick={onClick}
-            style={{ backgroundImage: `url(/blobs/blob-${blob}.svg)` }}
-            className='size-12 rounded-full bg-transparent bg-contain bg-center bg-no-repeat text-white drop-shadow-sm transition-transform hover:scale-110 hover:bg-transparent hover:text-white active:scale-95 dark:hover:bg-transparent'
-          />
-        }
-      >
-        {children}
-      </TooltipTrigger>
-      <TooltipContent side='bottom'>{label}</TooltipContent>
-    </Tooltip>
   )
 }
