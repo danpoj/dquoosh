@@ -11,7 +11,6 @@ export type UploadedImage = {
   id: string
   file: File
   url: string
-  /** 브라우저가 디코딩하지 못하면 null */
   dimensions: Dimensions | null
   settings: ImageSettings
 }
@@ -38,7 +37,6 @@ export function ImageUploader() {
     if (added.length === 0) return
     setImages((prev) => [...prev, ...added])
 
-    // 리사이즈 기본값·비율 계산에 쓸 원본 크기를 비동기로 읽는다
     for (const { id, file } of added) {
       createImageBitmap(file).then(
         (bitmap) => {

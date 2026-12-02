@@ -32,7 +32,6 @@ type Props = {
 
 export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, onRemove, className }: Props) {
   const { file, dimensions, settings } = image
-  // 적용 직후의 설정 객체를 기억해 두면, 설정을 다시 바꾸는 순간 "적용됨" 표시가 자연스럽게 사라진다
   const [appliedSettings, setAppliedSettings] = useState<ImageSettings | null>(null)
   const applied = appliedSettings === settings
 
@@ -68,7 +67,6 @@ export function EditPanel({ image, imageCount, onSettingsChange, onApplyToAll, o
         </div>
       </div>
 
-      {/* 패널이 화면 높이를 넘지 않도록 옵션 영역만 스크롤한다. 헤더와 하단 버튼은 항상 보인다 */}
       <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
         <PanelSection title='편집'>
           <SwitchOption

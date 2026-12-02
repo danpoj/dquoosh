@@ -15,7 +15,6 @@ type Props = {
   pending: boolean
   error: string | undefined
   imageCount: number
-  /** 모든 이미지를 ZIP 으로 묶는 중이면 진행 상황, 아니면 null */
   downloadAllProgress: DownloadAllProgress | null
   onDownloadAll: () => void
   className?: string
@@ -23,14 +22,12 @@ type Props = {
 
 type Tone = 'shrank' | 'same' | 'grew'
 
-/** 용량 변화에 따른 배지 배경색과 단위 글자색 */
 const TONE: Record<Tone, { badge: string; unit: string }> = {
   shrank: { badge: 'bg-sky-500', unit: 'text-sky-400' },
   same: { badge: 'bg-neutral-500', unit: 'text-neutral-400' },
   grew: { badge: 'bg-red-500', unit: 'text-red-400' },
 }
 
-/** 물결 모양 배경 위에 아이콘만 올린 다운로드 버튼. 누르면 위로 메뉴가 열린다 */
 const downloadClassName = cn(
   'flex size-16 shrink-0 cursor-pointer items-center justify-center bg-[url(/blobs/blob-blue.svg)] bg-contain bg-center bg-no-repeat text-white outline-none',
   'transition-transform hover:scale-110 active:scale-95 data-popup-open:scale-110',
@@ -51,7 +48,6 @@ export function ResultPanel({
   const size = result?.blob.size
   const ratio = size === undefined ? null : Math.round((1 - size / originalSize) * 100)
   const ready = result && !pending
-  // 줄었으면 파란색, 그대로(0%)면 회색, 오히려 커졌으면 빨간색
   const tone: Tone = ratio === null || ratio > 0 ? 'shrank' : ratio === 0 ? 'same' : 'grew'
 
   return (
@@ -64,7 +60,6 @@ export function ResultPanel({
           pending && result && 'opacity-60',
         )}
       >
-        {/* 오른쪽 끝이 화살촉 모양인 비율 배지. 크기 상자 위에 겹쳐 놓는다 */}
         <div
           className={cn(
             'relative z-10 flex shrink-0 items-center justify-center gap-0.5 rounded-l-[5px] pr-6 pl-2 text-white transition-colors [clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]',
@@ -132,7 +127,6 @@ export function ResultPanel({
   )
 }
 
-/** "110 KB"의 숫자는 흰색, 단위는 배지와 같은 색으로 나눠 그린다 */
 function SizeText({ bytes, tone }: { bytes: number; tone: Tone }) {
   const [value, unit] = formatBytes(bytes).split(' ')
   return (

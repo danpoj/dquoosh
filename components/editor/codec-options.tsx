@@ -46,8 +46,6 @@ function Note({ children }: { children: React.ReactNode }) {
   return <p className='text-sm font-normal text-muted-foreground'>{children}</p>
 }
 
-/* ───────────────────────── MozJPEG ───────────────────────── */
-
 const JPEG_COLOR_SPACES = [
   { label: 'YCbCr', value: 3 },
   { label: 'RGB', value: 2 },
@@ -179,8 +177,6 @@ function JpegForm({ options: o, onChange }: FormProps<JpegOptions>) {
     </>
   )
 }
-
-/* ───────────────────────── WebP ───────────────────────── */
 
 const WEBP_PREPROCESSING = [
   { label: '없음', value: 0 },
@@ -398,8 +394,6 @@ function WebpForm({ options: o, onChange }: FormProps<WebpOptions>) {
   )
 }
 
-/* ───────────────────────── AVIF ───────────────────────── */
-
 const AVIF_SUBSAMPLE = [
   { label: '4:0:0 (흑백)', value: 0 },
   { label: '4:2:0 (절반)', value: 1 },
@@ -517,8 +511,6 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
   )
 }
 
-/* ───────────────────────── JPEG XL ───────────────────────── */
-
 const JXL_EPF = [
   { label: '자동', value: -1 },
   { label: '끄기', value: 0 },
@@ -594,8 +586,6 @@ function JxlForm({ options: o, onChange }: FormProps<JxlOptions>) {
     </>
   )
 }
-
-/* ───────────────────────── OxiPNG ───────────────────────── */
 
 function OxipngForm({ options: o, onChange }: FormProps<OxipngOptions>) {
   return (

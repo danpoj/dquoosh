@@ -37,7 +37,6 @@ export const Carousel = ({
   className?: string
   position?: Position | null
   speed?: number
-  /** 현재 보이는 이미지가 바뀔 때 호출된다 */
   onIndexChange?: (index: number) => void
 }) => {
   const isVertical = position === 'left' || position === 'right'
@@ -49,7 +48,6 @@ export const Carousel = ({
     if (next !== index) onIndexChange?.(next)
   }
   const [fullscreen, setFullscreen] = useState(false)
-  // false during SSR/hydration, true once on the client — no setState in an effect
   const ready = useSyncExternalStore(
     noopSubscribe,
     () => true,
@@ -136,7 +134,6 @@ export const Carousel = ({
   const goToIndex = (i: number) => moveTo(() => i + 1)
   const snapToNearest = () => moveTo((current) => current)
 
-  // Effect Event: always calls the latest slideBy without re-subscribing the listener
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if (e.key === 'Escape') setFullscreen(false)
     else if (e.key === 'ArrowLeft') slideBy(-1)
@@ -187,7 +184,6 @@ export const Carousel = ({
     const el = scrollRef.current
     const drag = dragRef.current
     if (!el || drag?.pointerId !== e.pointerId) return
-    // 버튼이 이미 떨어진 상태인데 pointerup을 놓친 경우 드래그를 즉시 종료
     if ((e.buttons & 1) === 0) {
       endDrag(e.pointerId)
       return

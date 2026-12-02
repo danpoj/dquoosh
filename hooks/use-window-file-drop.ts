@@ -6,10 +6,6 @@ function hasFiles(e: DragEvent) {
   return e.dataTransfer?.types.includes('Files') ?? false
 }
 
-/**
- * 윈도우 전체에서 파일 드래그 앤 드롭을 감지한다.
- * 자식 요소를 오갈 때 dragenter/dragleave 가 번갈아 발생해 깜빡이지 않도록 depth 카운터를 사용한다.
- */
 export function useWindowFileDrop(onDrop: (files: File[]) => void) {
   const [isDragging, setIsDragging] = useState(false)
   const handleDrop = useEffectEvent(onDrop)

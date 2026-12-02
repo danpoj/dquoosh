@@ -12,10 +12,6 @@ import { cn } from '@/lib/utils'
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
-/**
- * 입력 중에는 자유롭게 타이핑하게 두고, blur/Enter 시점에 범위를 맞춰 반영한다.
- * 입력 도중 값이 튀어 커서가 밀리는 문제를 피하려고 편집 중인 문자열을 따로 들고 있는다.
- */
 export function NumberInput({
   value,
   onValueChange,
@@ -234,7 +230,6 @@ export function SelectOption<T extends string | number>({
   )
 }
 
-/** 자주 쓰지 않는 옵션을 접어 두는 영역 */
 export function AdvancedOptions({ children }: { children: ReactNode }) {
   return (
     <Collapsible className='-mx-4 -mb-4 border-t'>

@@ -7,7 +7,6 @@ const CORNERS = [
   '-bottom-px -right-px border-b border-r',
 ]
 
-/** 사각형 박스의 네 모서리에 짧은 브래킷을 그려 경계를 또렷하게 강조한다. */
 export function CornerMarks({ className }: { className?: string }) {
   return CORNERS.map((corner) => (
     <span

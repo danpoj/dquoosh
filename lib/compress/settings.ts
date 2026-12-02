@@ -4,8 +4,6 @@ import { defaultOptions as jxlDefaults } from '@jsquash/jxl/meta'
 import { defaultOptions as oxipngDefaults } from '@jsquash/oxipng/meta'
 import { defaultOptions as webpDefaults } from '@jsquash/webp/meta'
 
-/* ───────────────────────── Resize ───────────────────────── */
-
 export const RESIZE_METHODS = [
   { value: 'lanczos3', label: 'Lanczos3' },
   { value: 'mitchell', label: 'Mitchell' },
@@ -19,12 +17,10 @@ export const RESIZE_METHODS = [
 
 export type ResizeMethod = (typeof RESIZE_METHODS)[number]['value']
 
-/** premultiply / linearRGB 옵션은 squoosh_resize 계열 메서드에서만 쓰인다. */
 export const BASIC_RESIZE_METHODS: readonly ResizeMethod[] = ['triangle', 'catrom', 'mitchell', 'lanczos3']
 
 export type ResizeSettings = {
   enabled: boolean
-  /** null 이면 원본 크기 */
   width: number | null
   height: number | null
   method: ResizeMethod
@@ -33,8 +29,6 @@ export type ResizeSettings = {
   premultiply: boolean
   linearRGB: boolean
 }
-
-/* ───────────────────────── Codecs ───────────────────────── */
 
 export type JpegOptions = {
   quality: number
@@ -143,7 +137,6 @@ export type Codec = (typeof CODECS)[number]['value']
 export type ImageSettings = {
   resize: ResizeSettings
   codec: Codec
-  /** 코덱을 바꿔도 각 코덱의 옵션은 유지된다. */
   options: CodecOptions
 }
 
@@ -170,17 +163,12 @@ export const DEFAULT_SETTINGS: ImageSettings = {
 
 export type Dimensions = { width: number; height: number }
 
-/** 리사이즈 설정이 적용된 최종 출력 크기 */
 export function targetSize(resize: ResizeSettings, source: Dimensions | null): Dimensions | null {
   if (!source) return null
   if (!resize.enabled) return source
   return { width: resize.width ?? source.width, height: resize.height ?? source.height }
 }
 
-/**
- * 다른 이미지에 설정을 복사한다.
- * 비율 유지 리사이즈는 픽셀값 대신 배율을 옮겨, 크기가 다른 이미지에도 같은 비율로 적용되게 한다.
- */
 export function transferSettings(
   settings: ImageSettings,
   from: Dimensions | null,
