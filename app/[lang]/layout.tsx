@@ -8,8 +8,6 @@ import { loadDictionary } from '@/lib/i18n/dictionaries'
 import { getDictionary, getLocale } from '@/lib/i18n/server'
 import '../globals.css'
 
-// Geist는 라틴·키릴·베트남어만 담고 있다. 한글·가나·한자는 globals.css의 폰트 스택에 따라
-// html[lang]에 맞는 시스템 고딕체(Apple SD Gothic Neo, Hiragino, PingFang 등)로 그려진다.
 const geist = Geist({
   variable: '--font-geist',
   subsets: ['latin', 'latin-ext'],

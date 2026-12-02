@@ -11,10 +11,6 @@ export type CompressOutput = {
   preview?: Blob
 }
 
-/**
- * 워커는 사용자의 언어를 모르므로, 알려진 오류는 코드로 보내고 화면에서 번역한다.
- * 코드가 아닌 문자열(코덱 내부 오류 등)은 그대로 보여준다.
- */
 export const COMPRESS_ERROR_CODES = [
   'unsupported-format',
   'avif-encode-failed',

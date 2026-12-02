@@ -9,7 +9,6 @@ function numberFormat(locale: string) {
   return format
 }
 
-/** 바이트 수를 언어에 맞는 숫자 표기와 단위로 나눠 돌려준다. 예: `['1,234.5', 'KB']` */
 export function formatBytesParts(bytes: number, locale: string): [value: string, unit: string] {
   const format = numberFormat(locale)
   if (bytes < 1024) return [format.format(bytes), 'B']

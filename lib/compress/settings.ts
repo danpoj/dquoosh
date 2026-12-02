@@ -129,7 +129,6 @@ export const CODECS = [
   { value: 'oxipng', label: 'OxiPNG', mimeType: 'image/png', extension: 'png' },
   { value: 'png', label: 'PNG', mimeType: 'image/png', extension: 'png' },
   { value: 'qoi', label: 'QOI', mimeType: 'image/qoi', extension: 'qoi' },
-  // 표시 이름은 화면에서 번역한다 (dictionary의 editor.original).
   { value: 'original', label: 'Original', mimeType: '', extension: '' },
 ] as const
 

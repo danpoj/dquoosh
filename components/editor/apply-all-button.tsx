@@ -13,14 +13,12 @@ type Ripple = { id: number; x: number; y: number }
 
 type Props = {
   imageCount: number
-  /** 모든 이미지가 마지막 일괄 적용 결과와 여전히 같은지 */
   allApplied: boolean
   onApply: () => void
 }
 
 export function ApplyAllButton({ imageCount, allApplied, onApply }: Props) {
   const { t, plural } = useI18n()
-  // 마지막 클릭의 리플. 클릭마다 id가 바뀌어 새 리플이 처음부터 다시 퍼지고, 2초 피드백 타이머도 다시 시작된다.
   const [ripple, setRipple] = useState<Ripple | null>(null)
 
   useEffect(() => {
@@ -29,13 +27,11 @@ export function ApplyAllButton({ imageCount, allApplied, onApply }: Props) {
     return () => clearTimeout(timer)
   }, [ripple])
 
-  // 2초가 지나기 전이라도 다른 이미지를 수정하면 바로 원래 문구로 돌아간다.
   const applied = ripple !== null && allApplied
   const appliedLabel = plural(t.editor.applied, imageCount)
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    // 키보드로 누르면(detail === 0) 좌표가 없으니 버튼 가운데에서 퍼진다.
     const fromPointer = e.detail > 0
     setRipple({
       id: performance.now(),

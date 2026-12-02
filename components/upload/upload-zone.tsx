@@ -46,7 +46,6 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
                     {t.upload.features[key].title}
                   </p>
                 </div>
-                {/* keep-all은 띄어쓰기로 어절을 나누는 한국어에서만 쓴다. 일본어·중국어에선 줄바꿈이 사라진다. */}
                 <p
                   className={cn(
                     'mt-1.5 text-sm leading-relaxed font-medium text-foreground/70 lg:text-base',

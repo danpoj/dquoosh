@@ -16,7 +16,6 @@ export function RoundAction({
   label: string
   blob: BlobColor
   onClick?: () => void
-  /** 버튼을 다른 트리거(예: 드롭다운 메뉴)로 감쌀 때 사용한다. */
   wrap?: (button: ReactElement) => ReactElement
   children: ReactNode
 }) {

@@ -77,8 +77,6 @@ export function ImageUploader() {
     setAppliedSnapshot(new Map(next.map((image) => [image.id, image.settings])))
   }
 
-  // 일괄 적용 직후의 settings 참조와 모든 이미지가 그대로일 때만 "적용됨"으로 본다.
-  // 어느 이미지든 수정되거나 새 이미지가 추가되면 참조가 달라져 자동으로 해제된다.
   const allApplied =
     images.length >= 2 &&
     appliedSnapshot !== null &&

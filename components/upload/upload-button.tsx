@@ -54,12 +54,9 @@ function Content() {
 const CONTENT_CLASS = 'flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium tracking-[0.12em]'
 
 export function UploadButton({ onFiles }: { onFiles: (files: File[]) => void }) {
-  // 키보드 포커스에서도 호버와 같은 애니메이션을 보여준다.
   const [focused, setFocused] = useState(false)
   const reduceMotion = useReducedMotion()
 
-  // 커서가 들어온(나간) 지점을 중심으로 원이 퍼졌다가(빨려 들어갔다가) 하는 채움 효과.
-  // 반전된 색의 텍스트 레이어를 같은 원으로 잘라 겹치므로, 원의 경계가 글자를 가로질러도 자연스럽다.
   const radius = useMotionValue(0)
   const originX = useMotionValue(50)
   const originY = useMotionValue(50)
@@ -71,7 +68,6 @@ export function UploadButton({ onFiles }: { onFiles: (files: File[]) => void }) 
     originY.set(((e.clientY - rect.top) / rect.height) * 100)
   }
 
-  // 원 반지름의 % 기준은 sqrt((w² + h²) / 2)라서, 모서리에서 시작해도 150%면 버튼 전체를 덮는다.
   const reveal = (open: boolean) =>
     animate(radius, open ? 150 : 0, {
       duration: reduceMotion ? 0 : open ? 0.55 : 0.4,

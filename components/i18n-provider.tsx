@@ -34,13 +34,10 @@ export function I18nProvider({
   const [state, setState] = useState({ locale: initialLocale, t: dictionary })
   const latestRequest = useRef<Locale>(initialLocale)
 
-  // 언어를 바꿔도 업로드한 이미지와 편집 상태가 사라지지 않도록, 페이지를 다시 그리지 않고
-  // 사전만 클라이언트에서 불러와 교체한다. URL과 쿠키도 맞춰 두어 새로고침·재방문 시 같은 언어가 유지된다.
   const setLocale = async (next: Locale) => {
     latestRequest.current = next
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`
     const t = await loadDictionary(next)
-    // 빠르게 여러 번 바꿨다면 마지막 선택만 반영한다.
     if (latestRequest.current !== next) return
 
     setState({ locale: next, t })
