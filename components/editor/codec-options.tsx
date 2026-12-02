@@ -199,7 +199,11 @@ function WebpForm({ options: o, onChange }: FormProps<WebpOptions>) {
   const lossless = o.lossless === 1
   return (
     <>
-      <SwitchOption label={t.codec.lossless} checked={lossless} onCheckedChange={(v) => onChange({ lossless: flag(v) })} />
+      <SwitchOption
+        label={t.codec.lossless}
+        checked={lossless}
+        onCheckedChange={(v) => onChange({ lossless: flag(v) })}
+      />
 
       {lossless ? (
         <>
@@ -421,7 +425,11 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
   const separateAlpha = o.qualityAlpha !== -1
   return (
     <>
-      <SwitchOption label={t.codec.lossless} checked={o.lossless} onCheckedChange={(lossless) => onChange({ lossless })} />
+      <SwitchOption
+        label={t.codec.lossless}
+        checked={o.lossless}
+        onCheckedChange={(lossless) => onChange({ lossless })}
+      />
       <Reveal show={!o.lossless}>
         <SliderOption
           label={t.codec.quality}
@@ -468,7 +476,12 @@ function AvifForm({ options: o, onChange }: FormProps<AvifOptions>) {
           items={AVIF_BIT_DEPTH}
           onValueChange={(bitDepth) => onChange({ bitDepth })}
         />
-        <SelectOption label={t.codec.avif.tune} value={o.tune} items={avifTune(t)} onValueChange={(tune) => onChange({ tune })} />
+        <SelectOption
+          label={t.codec.avif.tune}
+          value={o.tune}
+          items={avifTune(t)}
+          onValueChange={(tune) => onChange({ tune })}
+        />
         <SwitchOption
           label={t.codec.sharpYuv}
           description={t.codec.sharpYuvHint}
@@ -525,7 +538,11 @@ function JxlForm({ options: o, onChange }: FormProps<JxlOptions>) {
   const { t } = useI18n()
   return (
     <>
-      <SwitchOption label={t.codec.lossless} checked={o.lossless} onCheckedChange={(lossless) => onChange({ lossless })} />
+      <SwitchOption
+        label={t.codec.lossless}
+        checked={o.lossless}
+        onCheckedChange={(lossless) => onChange({ lossless })}
+      />
       <Reveal show={!o.lossless}>
         <SliderOption
           label={t.codec.quality}
@@ -602,7 +619,11 @@ function OxipngForm({ options: o, onChange }: FormProps<OxipngOptions>) {
         max={6}
         onValueChange={(level) => onChange({ level })}
       />
-      <SwitchOption label={t.codec.oxipng.interlace} checked={o.interlace} onCheckedChange={(interlace) => onChange({ interlace })} />
+      <SwitchOption
+        label={t.codec.oxipng.interlace}
+        checked={o.interlace}
+        onCheckedChange={(interlace) => onChange({ interlace })}
+      />
       <SwitchOption
         label={t.codec.oxipng.optimiseAlpha}
         description={t.codec.oxipng.optimiseAlphaHint}

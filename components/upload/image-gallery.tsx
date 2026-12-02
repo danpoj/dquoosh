@@ -25,15 +25,7 @@ type Props = {
   allApplied: boolean
 }
 
-export function ImageGallery({
-  images,
-  onAdd,
-  onRemove,
-  onClear,
-  onSettingsChange,
-  onApplyToAll,
-  allApplied,
-}: Props) {
+export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChange, onApplyToAll, allApplied }: Props) {
   const { t, plural } = useI18n()
   const inputRef = useRef<HTMLInputElement>(null)
 

@@ -10,7 +10,11 @@ export function ThemeToggle() {
   const { t } = useI18n()
 
   return (
-    <RoundAction label={t.common.theme} blob='orange' onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+    <RoundAction
+      label={t.common.theme}
+      blob='orange'
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+    >
       <IconSunFilled className='size-5 dark:hidden' />
       <IconMoonFilled className='hidden size-5 dark:block' />
     </RoundAction>

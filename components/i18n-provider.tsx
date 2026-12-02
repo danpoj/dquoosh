@@ -2,13 +2,7 @@
 
 import { createContext, use, useRef, useState, type ReactNode } from 'react'
 import { LOCALE_COOKIE, type Locale } from '@/lib/i18n/config'
-import {
-  interpolate,
-  loadDictionary,
-  pluralize,
-  type Dictionary,
-  type PluralMessage,
-} from '@/lib/i18n/dictionaries'
+import { interpolate, loadDictionary, pluralize, type Dictionary, type PluralMessage } from '@/lib/i18n/dictionaries'
 
 type I18n = {
   locale: Locale

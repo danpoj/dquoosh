@@ -19,11 +19,7 @@ export function LanguageToggle() {
 
   return (
     <DropdownMenu>
-      <RoundAction
-        label={t.common.language}
-        blob='green'
-        wrap={(button) => <DropdownMenuTrigger render={button} />}
-      >
+      <RoundAction label={t.common.language} blob='green' wrap={(button) => <DropdownMenuTrigger render={button} />}>
         <IconLanguage className='size-5' stroke={2.25} />
       </RoundAction>
       <DropdownMenuContent side='bottom' align='end' sideOffset={8} className='w-auto'>
