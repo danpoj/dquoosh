@@ -32,7 +32,7 @@ export function ImageList({ images, entries, selectedIndex, onSelect, className 
     <>
       <ul
         className={cn(
-          'grid grid-cols-3 content-start gap-2 sm:grid-cols-[repeat(auto-fill,minmax(max(10rem,calc((100%_-_3rem)/5)),1fr))] sm:gap-3',
+          'grid grid-cols-1 content-start gap-2 sm:grid-cols-[repeat(auto-fill,minmax(max(12rem,calc((100%_-_2.25rem)/4)),1fr))] sm:gap-3',
           className,
         )}
       >
@@ -41,7 +41,7 @@ export function ImageList({ images, entries, selectedIndex, onSelect, className 
           return (
             <li
               key={image.id}
-              className='group/item relative [content-visibility:auto] [contain-intrinsic-size:auto_10rem]'
+              className='group/item relative [content-visibility:auto] [contain-intrinsic-size:auto_12rem]'
             >
               <button
                 ref={selected ? selectedRef : undefined}
