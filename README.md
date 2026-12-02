@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dquoosh
 
-## Getting Started
+**dquoosh** is a browser-based image compressor. It shrinks image files while keeping them looking sharp, and everything runs on your own device — your images are never uploaded anywhere.
 
-First, run the development server:
+## Squoosh, plus multiple images
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+dquoosh is built on the same codecs as [Squoosh](https://squoosh.app/), so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Everything from Squoosh
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Formats**: MozJPEG, WebP, AVIF, JPEG XL, OxiPNG, PNG, QOI, or keep the original file
+- **Codec options**: quality, lossless modes, chroma subsampling, effort/speed, and the advanced tuning knobs for each codec
+- **Resize**: Lanczos3, Mitchell, Catmull-Rom, Triangle, hqx (pixel art), and Magic Kernel variants, with aspect-ratio lock, fit method, premultiplied alpha, and linear RGB
+- **Live preview**: see the compressed result and its file size change as you adjust settings
+- **Fully local**: all encoding and decoding runs in a Web Worker with WebAssembly codecs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Plus: multi-image editing
 
-## Learn More
+- **Add many images at once** — drop or select several files, and add more anytime
+- **Per-image settings** — each image keeps its own format, resize, and codec options
+- **Apply to all** — copy one image's settings to every other image in a single click (resize dimensions scale to each image's own aspect ratio)
+- **Download all as ZIP** — compress every image and save them together in one ZIP file
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Image codecs are provided by [jSquash](https://github.com/jamsinclair/jSquash), which packages the WebAssembly codecs from [Squoosh](https://github.com/GoogleChromeLabs/squoosh).
