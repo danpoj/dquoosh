@@ -9,6 +9,8 @@
     "title": "Settings",
     "description": "Customize how dquoosh looks and behaves.",
     "close": "Close settings",
+    "view": "View",
+    "views": { "carousel": "Carousel", "list": "Grid" },
     "thumbnails": "Thumbnail position",
     "positions": { "top": "Top", "bottom": "Bottom", "left": "Left", "right": "Right", "none": "Hidden" },
     "theme": "Theme",

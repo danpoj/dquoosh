@@ -32,19 +32,22 @@ export const Carousel = ({
   className,
   position = null,
   speed = 25,
+  initialIndex = 0,
   onIndexChange,
 }: {
   images: string[]
   className?: string
   position?: Position | null
   speed?: number
+  initialIndex?: number
   onIndexChange?: (index: number) => void
 }) => {
   const { t, format } = useI18n()
   const isVertical = position === 'left' || position === 'right'
   const total = images.length
 
-  const [index, setIndexState] = useState(0)
+  const [startIndex] = useState(() => Math.min(Math.max(0, initialIndex), Math.max(0, total - 1)))
+  const [index, setIndexState] = useState(startIndex)
   const setIndex = (next: number) => {
     setIndexState(next)
     if (next !== index) onIndexChange?.(next)
@@ -71,14 +74,22 @@ export const Carousel = ({
       const el = scrollRef.current
       if (el) el.scrollLeft = v * el.clientWidth
     })
-    pos.jump(1)
+    pos.jump(startIndex + 1)
     const el = scrollRef.current
-    if (el) el.scrollLeft = el.clientWidth
+    if (el) el.scrollLeft = (startIndex + 1) * el.clientWidth
+    const list = listRef.current
+    const thumb = thumbRefs.current[startIndex]
+    if (list && thumb) {
+      if (list.scrollHeight > list.clientHeight)
+        list.scrollTop = thumb.offsetTop + thumb.offsetHeight / 2 - list.clientHeight / 2
+      if (list.scrollWidth > list.clientWidth)
+        list.scrollLeft = thumb.offsetLeft + thumb.offsetWidth / 2 - list.clientWidth / 2
+    }
     return () => {
       unsubscribe()
       pos.stop()
     }
-  }, [total, pos])
+  }, [total, pos, startIndex])
 
   const clampSlide = (s: number) => Math.min(total + 1, Math.max(0, s))
   const logicalIndex = (s: number) => (((s - 1) % total) + total) % total
@@ -157,7 +168,8 @@ export const Carousel = ({
 
   const first = images[0]
   const last = images[total - 1]
-  if (!first || !last) return null
+  const start = images[startIndex]
+  if (!first || !last || !start) return null
 
   const slides = [last, ...images, first]
 
@@ -239,7 +251,7 @@ export const Carousel = ({
       >
         {!ready && (
           <img
-            src={first}
+            src={start}
             alt=''
             aria-hidden='true'
             draggable={false}

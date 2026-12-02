@@ -16,7 +16,7 @@ export type CompressResult = {
   extension: string
 }
 
-type Entry = {
+export type Entry = {
   settings: ImageSettings
   result?: CompressResult
   error?: string

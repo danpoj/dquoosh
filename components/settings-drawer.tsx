@@ -1,8 +1,10 @@
 'use client'
 
 import {
+  IconCarouselHorizontal,
   IconDeviceDesktop,
   IconLayoutBottombar,
+  IconLayoutGrid,
   IconLayoutNavbar,
   IconLayoutSidebar,
   IconLayoutSidebarRight,
@@ -30,7 +32,19 @@ import {
 } from '@/components/ui/drawer'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { LOCALE_NAMES, LOCALES, hasLocale } from '@/lib/i18n/config'
-import { THUMBNAIL_POSITIONS, hydrateSettings, settingsStore, type ThumbnailPosition } from '@/lib/settings-store'
+import {
+  THUMBNAIL_POSITIONS,
+  VIEW_MODES,
+  hydrateSettings,
+  settingsStore,
+  type ThumbnailPosition,
+  type ViewMode,
+} from '@/lib/settings-store'
+
+const VIEW_ICONS: Record<ViewMode, ComponentType<{ className?: string }>> = {
+  carousel: IconCarouselHorizontal,
+  list: IconLayoutGrid,
+}
 
 const POSITION_ICONS: Record<ThumbnailPosition, ComponentType<{ className?: string }>> = {
   top: IconLayoutNavbar,
@@ -58,7 +72,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function SettingsDrawer() {
   const { t, locale, setLocale } = useI18n()
   const { theme, setTheme } = useTheme()
-  const { thumbnailPosition } = useSnapshot(settingsStore)
+  const { viewMode, thumbnailPosition } = useSnapshot(settingsStore)
   const isMobile = useMediaQuery('(max-width: 639px)', { initializeWithValue: false })
 
   useEffect(() => {
@@ -87,33 +101,58 @@ export function SettingsDrawer() {
           </DrawerHeader>
 
           <div className='flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5'>
-            <Section title={t.settings.thumbnails}>
+            <Section title={t.settings.view}>
               <ToggleGroup
                 variant='outline'
-                value={[thumbnailPosition]}
+                value={[viewMode]}
                 onValueChange={(value: string[]) => {
-                  const next = THUMBNAIL_POSITIONS.find((position) => position === value[0])
-                  if (next) settingsStore.thumbnailPosition = next
+                  const next = VIEW_MODES.find((mode) => mode === value[0])
+                  if (next) settingsStore.viewMode = next
                 }}
-                aria-label={t.settings.thumbnails}
-                className='grid w-full grid-cols-5'
+                aria-label={t.settings.view}
+                className='grid w-full grid-cols-2'
               >
-                {THUMBNAIL_POSITIONS.map((position) => {
-                  const Icon = POSITION_ICONS[position]
+                {VIEW_MODES.map((mode) => {
+                  const Icon = VIEW_ICONS[mode]
                   return (
-                    <ToggleGroupItem
-                      key={position}
-                      value={position}
-                      aria-label={t.settings.positions[position]}
-                      className='h-auto flex-col gap-1.5 rounded-2xl py-2.5 text-xs'
-                    >
-                      <Icon className='size-5' />
-                      {t.settings.positions[position]}
+                    <ToggleGroupItem key={mode} value={mode} className='rounded-2xl'>
+                      <Icon />
+                      {t.settings.views[mode]}
                     </ToggleGroupItem>
                   )
                 })}
               </ToggleGroup>
             </Section>
+
+            {viewMode === 'carousel' && (
+              <Section title={t.settings.thumbnails}>
+                <ToggleGroup
+                  variant='outline'
+                  value={[thumbnailPosition]}
+                  onValueChange={(value: string[]) => {
+                    const next = THUMBNAIL_POSITIONS.find((position) => position === value[0])
+                    if (next) settingsStore.thumbnailPosition = next
+                  }}
+                  aria-label={t.settings.thumbnails}
+                  className='grid w-full grid-cols-5'
+                >
+                  {THUMBNAIL_POSITIONS.map((position) => {
+                    const Icon = POSITION_ICONS[position]
+                    return (
+                      <ToggleGroupItem
+                        key={position}
+                        value={position}
+                        aria-label={t.settings.positions[position]}
+                        className='h-auto flex-col gap-1.5 rounded-2xl py-2.5 text-xs'
+                      >
+                        <Icon className='size-5' />
+                        {t.settings.positions[position]}
+                      </ToggleGroupItem>
+                    )
+                  })}
+                </ToggleGroup>
+              </Section>
+            )}
 
             <Section title={t.settings.theme}>
               <ToggleGroup

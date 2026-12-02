@@ -9,6 +9,8 @@
     "title": "Einstellungen",
     "description": "Passe Aussehen und Verhalten von dquoosh an.",
     "close": "Einstellungen schließen",
+    "view": "Ansicht",
+    "views": { "carousel": "Karussell", "list": "Raster" },
     "thumbnails": "Position der Vorschaubilder",
     "positions": { "top": "Oben", "bottom": "Unten", "left": "Links", "right": "Rechts", "none": "Ausgeblendet" },
     "theme": "Design",

@@ -9,6 +9,8 @@
     "title": "Paramètres",
     "description": "Personnalisez l’apparence et le comportement de dquoosh.",
     "close": "Fermer les paramètres",
+    "view": "Affichage",
+    "views": { "carousel": "Carrousel", "list": "Grille" },
     "thumbnails": "Position des miniatures",
     "positions": { "top": "Haut", "bottom": "Bas", "left": "Gauche", "right": "Droite", "none": "Masquées" },
     "theme": "Thème",

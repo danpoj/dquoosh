@@ -9,6 +9,8 @@
     "title": "Ajustes",
     "description": "Personaliza el aspecto y el comportamiento de dquoosh.",
     "close": "Cerrar ajustes",
+    "view": "Vista",
+    "views": { "carousel": "Carrusel", "list": "Cuadrícula" },
     "thumbnails": "Posición de las miniaturas",
     "positions": { "top": "Arriba", "bottom": "Abajo", "left": "Izquierda", "right": "Derecha", "none": "Ocultas" },
     "theme": "Tema",

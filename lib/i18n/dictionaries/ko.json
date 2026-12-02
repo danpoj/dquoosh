@@ -9,6 +9,8 @@
     "title": "설정",
     "description": "dquoosh의 화면과 동작을 원하는 대로 바꿔보세요.",
     "close": "설정 닫기",
+    "view": "보기 방식",
+    "views": { "carousel": "캐러셀", "list": "그리드" },
     "thumbnails": "썸네일 위치",
     "positions": { "top": "위", "bottom": "아래", "left": "왼쪽", "right": "오른쪽", "none": "숨김" },
     "theme": "테마",

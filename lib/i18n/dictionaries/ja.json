@@ -9,6 +9,8 @@
     "title": "設定",
     "description": "dquoosh の表示や動作をカスタマイズできます。",
     "close": "設定を閉じる",
+    "view": "表示方法",
+    "views": { "carousel": "カルーセル", "list": "グリッド" },
     "thumbnails": "サムネイルの位置",
     "positions": { "top": "上", "bottom": "下", "left": "左", "right": "右", "none": "非表示" },
     "theme": "テーマ",

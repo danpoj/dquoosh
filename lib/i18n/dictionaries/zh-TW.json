@@ -9,6 +9,8 @@
     "title": "設定",
     "description": "自訂 dquoosh 的外觀與行為。",
     "close": "關閉設定",
+    "view": "檢視方式",
+    "views": { "carousel": "輪播", "list": "格狀" },
     "thumbnails": "縮圖位置",
     "positions": { "top": "上", "bottom": "下", "left": "左", "right": "右", "none": "隱藏" },
     "theme": "主題",

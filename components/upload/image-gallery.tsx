@@ -14,6 +14,7 @@ import { useDownloadAll } from '@/hooks/use-download-all'
 import type { ImageSettings } from '@/lib/compress/settings'
 import { cn } from '@/lib/utils'
 import { settingsStore, toCarouselPosition, type ThumbnailPosition } from '@/lib/settings-store'
+import { ImageList } from './image-list'
 import type { UploadedImage } from './image-uploader'
 import { PatternBackground } from './pattern-background'
 
@@ -42,26 +43,34 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
   const [selection, setSelection] = useState({ count: images.length, index: 0 })
   const index = selection.count === images.length ? Math.min(selection.index, images.length - 1) : 0
   const current = images[index]
+  const select = (next: number) => setSelection({ count: images.length, index: next })
 
   const { store, entries } = useCompressionStore()
   const compression = useCompressedImage(store, entries, current)
   const { downloadAll, progress: downloadAllProgress } = useDownloadAll(store, images)
-  const { thumbnailPosition } = useSnapshot(settingsStore)
+  const { viewMode, thumbnailPosition } = useSnapshot(settingsStore)
 
   return (
     <main id='main' className='relative isolate h-dvh w-full overflow-hidden bg-background'>
       <PatternBackground />
       <h1 className='sr-only'>{plural(t.gallery.heading, images.length)}</h1>
 
-      <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 sm:inset-y-0 sm:pr-[25rem] sm:pl-[clamp(1rem,100vw_-_100dvh_-_11.25rem,25rem)]'>
-        <Carousel
-          key={images.length}
-          images={images.map((image, i) => previewUrl(entries, image, i === index))}
-          position={toCarouselPosition(thumbnailPosition)}
-          onIndexChange={(next) => setSelection({ count: images.length, index: next })}
-          className={cn('max-h-full', CAROUSEL_SIZE[thumbnailPosition])}
-        />
-      </div>
+      {viewMode === 'list' ? (
+        <div className='absolute inset-x-4 top-20 bottom-[calc(50dvh+1rem)] overflow-y-auto overscroll-contain scrollbar-none sm:top-24 sm:right-100 sm:bottom-6 sm:left-6 [&::-webkit-scrollbar]:hidden'>
+          <ImageList images={images} entries={entries} selectedIndex={index} onSelect={select} className='p-1' />
+        </div>
+      ) : (
+        <div className='absolute inset-x-0 top-20 bottom-[calc(50dvh+1rem)] flex items-center justify-center px-4 sm:inset-y-0 sm:pr-[25rem] sm:pl-[clamp(1rem,100vw_-_100dvh_-_11.25rem,25rem)]'>
+          <Carousel
+            key={images.length}
+            images={images.map((image, i) => previewUrl(entries, image, i === index))}
+            position={toCarouselPosition(thumbnailPosition)}
+            initialIndex={index}
+            onIndexChange={select}
+            className={cn('max-h-full', CAROUSEL_SIZE[thumbnailPosition])}
+          />
+        </div>
+      )}
 
       <div className='absolute top-4 left-4 flex h-12 items-center gap-1.5 sm:top-6 sm:left-6'>
         <BrandLogo className='size-9' />

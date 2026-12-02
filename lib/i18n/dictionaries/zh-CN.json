@@ -9,6 +9,8 @@
     "title": "设置",
     "description": "自定义 dquoosh 的外观和行为。",
     "close": "关闭设置",
+    "view": "查看方式",
+    "views": { "carousel": "轮播", "list": "网格" },
     "thumbnails": "缩略图位置",
     "positions": { "top": "上", "bottom": "下", "left": "左", "right": "右", "none": "隐藏" },
     "theme": "主题",
