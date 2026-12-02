@@ -3,8 +3,16 @@
     "description": "Compressez et convertissez vos images directement dans le navigateur. Rien n'est envoyé."
   },
   "common": {
-    "theme": "Changer de thème",
     "language": "Langue"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "description": "Personnalisez l’apparence et le comportement de dquoosh.",
+    "close": "Fermer les paramètres",
+    "thumbnails": "Position des miniatures",
+    "positions": { "top": "Haut", "bottom": "Bas", "left": "Gauche", "right": "Droite", "none": "Masquées" },
+    "theme": "Thème",
+    "themes": { "light": "Clair", "dark": "Sombre", "system": "Système" }
   },
   "upload": {
     "features": {

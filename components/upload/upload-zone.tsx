@@ -1,7 +1,6 @@
 import { BrandLogo } from '@/components/brand-logo'
 import { useI18n } from '@/components/i18n-provider'
-import { LanguageToggle } from '@/components/language-toggle'
-import { ThemeToggle } from '@/components/theme-toggle'
+import { SettingsDrawer } from '@/components/settings-drawer'
 import { cn } from '@/lib/utils'
 import { FallingBlobs } from './falling-blobs'
 import { PatternBackground } from './pattern-background'
@@ -22,8 +21,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
         <PatternBackground />
         <FallingBlobs />
         <div className='absolute top-4 right-4 flex gap-2 sm:top-6 sm:right-6'>
-          <LanguageToggle />
-          <ThemeToggle />
+          <SettingsDrawer />
         </div>
 
         <div className='flex flex-col items-center gap-12 px-4 md:flex-row-reverse md:gap-16'>

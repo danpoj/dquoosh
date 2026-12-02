@@ -3,8 +3,16 @@
     "description": "Compress and convert images right in your browser. Nothing is uploaded."
   },
   "common": {
-    "theme": "Toggle theme",
     "language": "Language"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Customize how dquoosh looks and behaves.",
+    "close": "Close settings",
+    "thumbnails": "Thumbnail position",
+    "positions": { "top": "Top", "bottom": "Bottom", "left": "Left", "right": "Right", "none": "Hidden" },
+    "theme": "Theme",
+    "themes": { "light": "Light", "dark": "Dark", "system": "System" }
   },
   "upload": {
     "features": {

@@ -3,8 +3,16 @@
     "description": "브라우저에서 바로 이미지를 압축하고 변환하세요. 어디에도 업로드되지 않아요."
   },
   "common": {
-    "theme": "테마 전환",
     "language": "언어"
+  },
+  "settings": {
+    "title": "설정",
+    "description": "dquoosh의 화면과 동작을 원하는 대로 바꿔보세요.",
+    "close": "설정 닫기",
+    "thumbnails": "썸네일 위치",
+    "positions": { "top": "위", "bottom": "아래", "left": "왼쪽", "right": "오른쪽", "none": "숨김" },
+    "theme": "테마",
+    "themes": { "light": "라이트", "dark": "다크", "system": "시스템" }
   },
   "upload": {
     "features": {

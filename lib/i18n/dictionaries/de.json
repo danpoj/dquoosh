@@ -3,8 +3,16 @@
     "description": "Bilder direkt im Browser komprimieren und konvertieren. Es wird nichts hochgeladen."
   },
   "common": {
-    "theme": "Design wechseln",
     "language": "Sprache"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Passe Aussehen und Verhalten von dquoosh an.",
+    "close": "Einstellungen schließen",
+    "thumbnails": "Position der Vorschaubilder",
+    "positions": { "top": "Oben", "bottom": "Unten", "left": "Links", "right": "Rechts", "none": "Ausgeblendet" },
+    "theme": "Design",
+    "themes": { "light": "Hell", "dark": "Dunkel", "system": "System" }
   },
   "upload": {
     "features": {

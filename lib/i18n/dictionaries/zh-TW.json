@@ -3,8 +3,16 @@
     "description": "直接在瀏覽器中壓縮與轉換圖片，不會上傳到任何地方。"
   },
   "common": {
-    "theme": "切換主題",
     "language": "語言"
+  },
+  "settings": {
+    "title": "設定",
+    "description": "自訂 dquoosh 的外觀與行為。",
+    "close": "關閉設定",
+    "thumbnails": "縮圖位置",
+    "positions": { "top": "上", "bottom": "下", "left": "左", "right": "右", "none": "隱藏" },
+    "theme": "主題",
+    "themes": { "light": "淺色", "dark": "深色", "system": "跟隨系統" }
   },
   "upload": {
     "features": {

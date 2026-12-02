@@ -3,8 +3,16 @@
     "description": "直接在浏览器中压缩和转换图片，不会上传到任何地方。"
   },
   "common": {
-    "theme": "切换主题",
     "language": "语言"
+  },
+  "settings": {
+    "title": "设置",
+    "description": "自定义 dquoosh 的外观和行为。",
+    "close": "关闭设置",
+    "thumbnails": "缩略图位置",
+    "positions": { "top": "上", "bottom": "下", "left": "左", "right": "右", "none": "隐藏" },
+    "theme": "主题",
+    "themes": { "light": "浅色", "dark": "深色", "system": "跟随系统" }
   },
   "upload": {
     "features": {
