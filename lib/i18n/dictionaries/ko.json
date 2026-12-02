@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "이미지 {count}장 편집", "other": "이미지 {count}장 편집" },
     "add": "이미지 추가",
-    "clear": "전부 지우기"
+    "clear": "전부 지우기",
+    "clearConfirm": {
+      "title": "모든 이미지를 지울까요?",
+      "description": {
+        "one": "이미지 {count}장이 모두 삭제돼요. 되돌릴 수 없어요.",
+        "other": "이미지 {count}장이 모두 삭제돼요. 되돌릴 수 없어요."
+      },
+      "confirm": "전부 지우기",
+      "cancel": "취소"
+    }
   },
   "carousel": {
     "goTo": "{n}번째 이미지로 이동",

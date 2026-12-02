@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "Editing {count} image", "other": "Editing {count} images" },
     "add": "Add images",
-    "clear": "Clear all"
+    "clear": "Clear all",
+    "clearConfirm": {
+      "title": "Clear all images?",
+      "description": {
+        "one": "{count} image will be removed. This can’t be undone.",
+        "other": "All {count} images will be removed. This can’t be undone."
+      },
+      "confirm": "Clear all",
+      "cancel": "Cancel"
+    }
   },
   "carousel": {
     "goTo": "Go to image {n}",

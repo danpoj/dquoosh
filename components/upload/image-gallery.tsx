@@ -1,6 +1,6 @@
 'use client'
 
-import { IconPhotoFilled, IconPhotoPlus, IconX } from '@tabler/icons-react'
+import { IconPhotoFilled, IconPhotoPlus } from '@tabler/icons-react'
 import { useRef, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import { BrandLogo } from '@/components/brand-logo'
@@ -14,6 +14,7 @@ import { useDownloadAll } from '@/hooks/use-download-all'
 import type { ImageSettings } from '@/lib/compress/settings'
 import { cn } from '@/lib/utils'
 import { settingsStore, toCarouselPosition, type ThumbnailPosition } from '@/lib/settings-store'
+import { ClearAllButton } from './clear-all-button'
 import { ImageList } from './image-list'
 import type { UploadedImage } from './image-uploader'
 import { PatternBackground } from './pattern-background'
@@ -84,9 +85,7 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
         <RoundAction label={t.gallery.add} blob='purple' onClick={() => inputRef.current?.click()}>
           <IconPhotoFilled className='size-5' />
         </RoundAction>
-        <RoundAction label={t.gallery.clear} blob='red' onClick={onClear}>
-          <IconX className='size-5 stroke-3' />
-        </RoundAction>
+        <ClearAllButton imageCount={images.length} onConfirm={onClear} />
         <input
           ref={inputRef}
           type='file'

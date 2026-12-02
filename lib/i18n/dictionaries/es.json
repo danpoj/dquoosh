@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "Editando {count} imagen", "other": "Editando {count} imágenes" },
     "add": "Añadir imágenes",
-    "clear": "Borrar todo"
+    "clear": "Borrar todo",
+    "clearConfirm": {
+      "title": "¿Borrar todas las imágenes?",
+      "description": {
+        "one": "Se eliminará {count} imagen. No se puede deshacer.",
+        "other": "Se eliminarán las {count} imágenes. No se puede deshacer."
+      },
+      "confirm": "Borrar todo",
+      "cancel": "Cancelar"
+    }
   },
   "carousel": {
     "goTo": "Ir a la imagen {n}",

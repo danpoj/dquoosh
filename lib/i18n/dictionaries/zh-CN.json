@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "编辑 {count} 张图片", "other": "编辑 {count} 张图片" },
     "add": "添加图片",
-    "clear": "全部清除"
+    "clear": "全部清除",
+    "clearConfirm": {
+      "title": "清除所有图片？",
+      "description": {
+        "one": "将移除全部 {count} 张图片，此操作无法撤销。",
+        "other": "将移除全部 {count} 张图片，此操作无法撤销。"
+      },
+      "confirm": "全部清除",
+      "cancel": "取消"
+    }
   },
   "carousel": {
     "goTo": "转到第 {n} 张图片",

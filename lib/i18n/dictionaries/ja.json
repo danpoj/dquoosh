@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "画像{count}枚を編集", "other": "画像{count}枚を編集" },
     "add": "画像を追加",
-    "clear": "すべて削除"
+    "clear": "すべて削除",
+    "clearConfirm": {
+      "title": "すべての画像を削除しますか？",
+      "description": {
+        "one": "{count}枚の画像がすべて削除されます。元に戻せません。",
+        "other": "{count}枚の画像がすべて削除されます。元に戻せません。"
+      },
+      "confirm": "すべて削除",
+      "cancel": "キャンセル"
+    }
   },
   "carousel": {
     "goTo": "{n}枚目の画像へ移動",

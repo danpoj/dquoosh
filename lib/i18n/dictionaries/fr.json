@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "Modification de {count} image", "other": "Modification de {count} images" },
     "add": "Ajouter des images",
-    "clear": "Tout effacer"
+    "clear": "Tout effacer",
+    "clearConfirm": {
+      "title": "Effacer toutes les images ?",
+      "description": {
+        "one": "{count} image sera supprimée. Cette action est irréversible.",
+        "other": "Les {count} images seront supprimées. Cette action est irréversible."
+      },
+      "confirm": "Tout effacer",
+      "cancel": "Annuler"
+    }
   },
   "carousel": {
     "goTo": "Aller à l'image {n}",

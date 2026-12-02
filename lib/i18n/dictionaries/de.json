@@ -37,7 +37,16 @@
   "gallery": {
     "heading": { "one": "{count} Bild bearbeiten", "other": "{count} Bilder bearbeiten" },
     "add": "Bilder hinzufügen",
-    "clear": "Alle entfernen"
+    "clear": "Alle entfernen",
+    "clearConfirm": {
+      "title": "Alle Bilder entfernen?",
+      "description": {
+        "one": "{count} Bild wird entfernt. Das lässt sich nicht rückgängig machen.",
+        "other": "Alle {count} Bilder werden entfernt. Das lässt sich nicht rückgängig machen."
+      },
+      "confirm": "Alle entfernen",
+      "cancel": "Abbrechen"
+    }
   },
   "carousel": {
     "goTo": "Zu Bild {n}",
