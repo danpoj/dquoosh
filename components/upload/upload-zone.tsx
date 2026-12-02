@@ -1,6 +1,7 @@
 import { ThemeToggle } from '@/components/theme-toggle'
 import { FallingBlobs } from './falling-blobs'
 import { PatternBackground } from './pattern-background'
+import { UploadButton } from './upload-button'
 
 const FEATURES = [
   {
@@ -31,27 +32,14 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
         </div>
 
         <div className='flex flex-col items-center gap-12 px-4 md:flex-row-reverse md:gap-16'>
-          <div className='flex flex-col items-center gap-2'>
+          <div className='flex flex-col items-center gap-4'>
             <div className='flex items-center gap-2'>
               <img src='/brand.svg' alt='' fetchPriority='high' className='size-16 lg:size-20' />
-              <p translate='no' className='mt-3 text-3xl font-semibold lg:text-4xl tracking-tight'>
+              <p translate='no' className='mt-3 text-3xl font-bold tracking-tight text-foreground lg:text-4xl'>
                 dquoosh
               </p>
             </div>
-            <label className='group cursor-pointer border border-foreground/15 bg-foreground/5 px-7 py-3.5 text-xs font-normal tracking-[0.35em] text-foreground/80 uppercase transition-colors hover:border-foreground/40 hover:bg-foreground/10 hover:text-foreground has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50'>
-              <input
-                type='file'
-                name='images'
-                accept='image/*'
-                multiple
-                className='sr-only'
-                onChange={(e) => {
-                  onFiles(Array.from(e.currentTarget.files ?? []))
-                  e.currentTarget.value = ''
-                }}
-              />
-              클릭하거나 이미지 드래그하기
-            </label>
+            <UploadButton onFiles={onFiles} />
           </div>
 
           <ul className='flex max-w-xs flex-col gap-5 md:pr-4 lg:max-w-sm lg:gap-6'>
@@ -59,9 +47,13 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
               <li key={title}>
                 <div className='flex items-center gap-2'>
                   <img src={blob} alt='' className='size-5 lg:size-6 xl:size-7 2xl:size-8' />
-                  <p className='text-base font-black lg:text-lg xl:text-xl 2xl:text-2xl'>{title}</p>
+                  <p className='text-base font-bold tracking-tight text-foreground lg:text-lg xl:text-xl 2xl:text-2xl'>
+                    {title}
+                  </p>
                 </div>
-                <p className='mt-2 text-sm font-bold break-keep text-muted-foreground lg:text-base'>{description}</p>
+                <p className='mt-1.5 text-sm leading-relaxed font-medium break-keep text-foreground/70 lg:text-base'>
+                  {description}
+                </p>
               </li>
             ))}
           </ul>
