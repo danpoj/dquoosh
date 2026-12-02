@@ -1,23 +1,15 @@
 'use client'
 
-import { createContext, use, useRef, useState, type ReactNode } from 'react'
-import { LOCALE_COOKIE, type Locale } from '@/lib/i18n/config'
-import { interpolate, loadDictionary, pluralize, type Dictionary, type PluralMessage } from '@/lib/i18n/dictionaries'
+import { createContext, use, useState, type ReactNode } from 'react'
+import { useSnapshot } from 'valtio'
+import type { Locale } from '@/lib/i18n/config'
+import { interpolate, pluralize, type Dictionary, type PluralMessage } from '@/lib/i18n/dictionaries'
+import { createI18nStore, type I18nStore } from '@/lib/i18n/store'
 
-type I18n = {
-  locale: Locale
-  t: Dictionary
-  setLocale: (locale: Locale) => Promise<void>
-  format: (template: string, values: Record<string, string | number>) => string
-  plural: (message: PluralMessage, count: number) => string
-}
-
-const I18nContext = createContext<I18n | null>(null)
-
-const ONE_YEAR = 60 * 60 * 24 * 365
+const I18nStoreContext = createContext<I18nStore | null>(null)
 
 export function I18nProvider({
-  locale: initialLocale,
+  locale,
   dictionary,
   children,
 }: {
@@ -25,35 +17,22 @@ export function I18nProvider({
   dictionary: Dictionary
   children: ReactNode
 }) {
-  const [state, setState] = useState({ locale: initialLocale, t: dictionary })
-  const latestRequest = useRef<Locale>(initialLocale)
+  const [store] = useState(() => createI18nStore(locale, dictionary))
 
-  const setLocale = async (next: Locale) => {
-    latestRequest.current = next
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`
-    const t = await loadDictionary(next)
-    if (latestRequest.current !== next) return
-
-    setState({ locale: next, t })
-    document.documentElement.lang = next
-    const { pathname, search, hash } = window.location
-    const rest = pathname.replace(/^\/[^/]+/, '')
-    window.history.replaceState(null, '', `/${next}${rest}${search}${hash}`)
-  }
-
-  const value: I18n = {
-    locale: state.locale,
-    t: state.t,
-    setLocale,
-    format: interpolate,
-    plural: (message, count) => pluralize(state.locale, message, count),
-  }
-
-  return <I18nContext value={value}>{children}</I18nContext>
+  return <I18nStoreContext value={store}>{children}</I18nStoreContext>
 }
 
 export function useI18n() {
-  const context = use(I18nContext)
-  if (!context) throw new Error('useI18n must be used within I18nProvider')
-  return context
+  const store = use(I18nStoreContext)
+  if (!store) throw new Error('useI18n must be used within I18nProvider')
+
+  const { locale, t } = useSnapshot(store.state)
+
+  return {
+    locale,
+    t,
+    setLocale: store.setLocale,
+    format: interpolate,
+    plural: (message: PluralMessage, count: number) => pluralize(locale, message, count),
+  }
 }
