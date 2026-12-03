@@ -2,6 +2,17 @@
   <img src="public/opengraph.png" alt="dquoosh — Make images smaller!" width="600" />
 </p>
 
+<p align="center">
+  <strong>English</strong> ·
+  <a href="docs/readme/README.ko.md">한국어</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a> ·
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/readme/README.zh-TW.md">繁體中文</a> ·
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.de.md">Deutsch</a>
+</p>
+
 **dquoosh** is a browser-based image compressor. It shrinks image files while keeping them looking sharp, and everything runs on your own device — your images are never uploaded anywhere.
 
 ### Squoosh, plus multiple images
