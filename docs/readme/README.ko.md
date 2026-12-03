@@ -13,11 +13,11 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-**dquoosh**는 브라우저에서 동작하는 이미지 압축기예요. 선명한 화질은 지키면서 이미지 파일 크기를 줄여 주고, 모든 작업이 내 기기 안에서 이루어져요. 이미지는 어디에도 업로드되지 않아요.
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a>는 브라우저에서 동작하는 이미지 압축기예요. 선명한 화질은 지키면서 이미지 파일 크기를 줄여 주고, 모든 작업이 내 기기 안에서 이루어져요. 이미지는 어디에도 업로드되지 않아요.
 
 ### Squoosh에 여러 이미지 편집을 더했어요
 
-dquoosh는 <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>와 같은 코덱을 기반으로 만들었어요. 그래서 Squoosh로 할 수 있는 모든 것에 더해, 이미지를 한 장씩이 아니라 **여러 장을 한 번에 열고, 편집하고, 내보낼 수 있어요**.
+dquoosh는 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>와 같은 코덱을 기반으로 만들었어요. 그래서 Squoosh로 할 수 있는 모든 것에 더해, 이미지를 한 장씩이 아니라 **여러 장을 한 번에 열고, 편집하고, 내보낼 수 있어요**.
 
 ### Squoosh의 모든 기능
 
@@ -36,4 +36,4 @@ dquoosh는 <a href="https://squoosh.app/" target="_blank" rel="noopener noreferr
 
 ## 크레딧
 
-이미지 코덱은 <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>의 WebAssembly 코덱을 패키징한 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>를 사용해요.
+이미지 코덱은 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>의 WebAssembly 코덱을 패키징한 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>를 사용해요.

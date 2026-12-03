@@ -13,11 +13,11 @@
   <strong>Deutsch</strong>
 </p>
 
-**dquoosh** ist ein Bildkompressor, der im Browser läuft. Er verkleinert Bilddateien, ohne dass sie an Schärfe verlieren, und alles passiert auf deinem eigenen Gerät – deine Bilder werden nirgendwohin hochgeladen.
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a> ist ein Bildkompressor, der im Browser läuft. Er verkleinert Bilddateien, ohne dass sie an Schärfe verlieren, und alles passiert auf deinem eigenen Gerät – deine Bilder werden nirgendwohin hochgeladen.
 
 ### Squoosh, nur mit mehreren Bildern
 
-dquoosh basiert auf denselben Codecs wie <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>. Du bekommst also alles, was Squoosh kann – **und zusätzlich kannst du viele Bilder gleichzeitig öffnen, bearbeiten und exportieren**, statt nur eines nach dem anderen.
+dquoosh basiert auf denselben Codecs wie <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>. Du bekommst also alles, was Squoosh kann – **und zusätzlich kannst du viele Bilder gleichzeitig öffnen, bearbeiten und exportieren**, statt nur eines nach dem anderen.
 
 ### Alles aus Squoosh
 
@@ -36,4 +36,4 @@ dquoosh basiert auf denselben Codecs wie <a href="https://squoosh.app/" target="
 
 ## Danksagung
 
-Die Bild-Codecs stammen von <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, das die WebAssembly-Codecs aus <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> bündelt.
+Die Bild-Codecs stammen von <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, das die WebAssembly-Codecs aus <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> bündelt.

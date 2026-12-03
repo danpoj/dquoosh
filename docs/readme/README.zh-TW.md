@@ -13,11 +13,11 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-**dquoosh** 是一款在瀏覽器中執行的圖片壓縮工具。它能在維持畫面清晰的同時縮小圖片檔案大小，所有處理都在你自己的裝置上完成，圖片不會上傳到任何地方。
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a> 是一款在瀏覽器中執行的圖片壓縮工具。它能在維持畫面清晰的同時縮小圖片檔案大小，所有處理都在你自己的裝置上完成，圖片不會上傳到任何地方。
 
 ### Squoosh 的功能，再加上多圖處理
 
-dquoosh 使用與 <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a> 相同的編解碼器打造，因此 Squoosh 做得到的它都做得到，**而且還能一次開啟、編輯和匯出多張圖片**，不必一張一張處理。
+dquoosh 使用與 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> 相同的編解碼器打造，因此 Squoosh 做得到的它都做得到，**而且還能一次開啟、編輯和匯出多張圖片**，不必一張一張處理。
 
 ### 承襲 Squoosh 的完整功能
 
@@ -36,4 +36,4 @@ dquoosh 使用與 <a href="https://squoosh.app/" target="_blank" rel="noopener n
 
 ## 致謝
 
-圖片編解碼器由 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> 提供，它封裝了來自 <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> 的 WebAssembly 編解碼器。
+圖片編解碼器由 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> 提供，它封裝了來自 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> 的 WebAssembly 編解碼器。

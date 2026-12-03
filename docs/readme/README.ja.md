@@ -13,11 +13,11 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-**dquoosh** はブラウザで動作する画像圧縮ツールです。見た目の鮮明さを保ったまま画像ファイルを小さくします。すべての処理はお使いのデバイス内で行われ、画像がどこかにアップロードされることはありません。
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a> はブラウザで動作する画像圧縮ツールです。見た目の鮮明さを保ったまま画像ファイルを小さくします。すべての処理はお使いのデバイス内で行われ、画像がどこかにアップロードされることはありません。
 
 ### Squoosh に複数画像対応をプラス
 
-dquoosh は <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a> と同じコーデックを使って作られています。Squoosh でできることはすべてでき、**さらに 1 枚ずつではなく、複数の画像をまとめて開いて、編集して、書き出せます**。
+dquoosh は <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> と同じコーデックを使って作られています。Squoosh でできることはすべてでき、**さらに 1 枚ずつではなく、複数の画像をまとめて開いて、編集して、書き出せます**。
 
 ### Squoosh のすべての機能
 
@@ -36,4 +36,4 @@ dquoosh は <a href="https://squoosh.app/" target="_blank" rel="noopener norefer
 
 ## クレジット
 
-画像コーデックは <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> が提供しています。jSquash は <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> の WebAssembly コーデックをパッケージ化したものです。
+画像コーデックは <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> が提供しています。jSquash は <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> の WebAssembly コーデックをパッケージ化したものです。

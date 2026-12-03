@@ -13,11 +13,11 @@
   <a href="docs/readme/README.de.md">Deutsch</a>
 </p>
 
-**dquoosh** is a browser-based image compressor. It shrinks image files while keeping them looking sharp, and everything runs on your own device — your images are never uploaded anywhere.
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a> is a browser-based image compressor. It shrinks image files while keeping them looking sharp, and everything runs on your own device — your images are never uploaded anywhere.
 
 ### Squoosh, plus multiple images
 
-dquoosh is built on the same codecs as <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>, so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
+dquoosh is built on the same codecs as <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>, so you get everything Squoosh can do — **plus the ability to open, edit, and export many images at once**, instead of one at a time.
 
 ### Everything from Squoosh
 
@@ -36,4 +36,4 @@ dquoosh is built on the same codecs as <a href="https://squoosh.app/" target="_b
 
 ## Credits
 
-Image codecs are provided by <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, which packages the WebAssembly codecs from <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
+Image codecs are provided by <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, which packages the WebAssembly codecs from <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.

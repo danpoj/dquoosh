@@ -13,11 +13,11 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-**dquoosh** es un compresor de imágenes que funciona en el navegador. Reduce el tamaño de los archivos de imagen manteniendo su nitidez, y todo se ejecuta en tu propio dispositivo: tus imágenes nunca se suben a ningún sitio.
+<a href="https://dquoosh.danpoj.site/" target="_blank" rel="noopener noreferrer"><strong>dquoosh</strong></a> es un compresor de imágenes que funciona en el navegador. Reduce el tamaño de los archivos de imagen manteniendo su nitidez, y todo se ejecuta en tu propio dispositivo: tus imágenes nunca se suben a ningún sitio.
 
 ### Squoosh, pero con varias imágenes
 
-dquoosh usa los mismos códecs que <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>, así que tienes todo lo que Squoosh puede hacer, **además de la posibilidad de abrir, editar y exportar muchas imágenes a la vez** en lugar de una por una.
+dquoosh usa los mismos códecs que <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>, así que tienes todo lo que Squoosh puede hacer, **además de la posibilidad de abrir, editar y exportar muchas imágenes a la vez** en lugar de una por una.
 
 ### Todo lo de Squoosh
 
@@ -36,4 +36,4 @@ dquoosh usa los mismos códecs que <a href="https://squoosh.app/" target="_blank
 
 ## Créditos
 
-Los códecs de imagen provienen de <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, que empaqueta los códecs WebAssembly de <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
+Los códecs de imagen provienen de <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, que empaqueta los códecs WebAssembly de <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
