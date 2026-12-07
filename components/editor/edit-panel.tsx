@@ -122,7 +122,7 @@ export function EditPanel({
 function PanelSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className='border-b last:border-b-0'>
-      <h3 className='flex h-10 items-center gap-2 border-b bg-linear-to-tr from-neutral-100 to-white dark:from-neutral-800 dark:to-neutral-900 px-4 text-sm font-black tracking-[0.15em] text-foreground uppercase'>
+      <h3 className='flex h-10 items-center gap-2 border-b border-l-4 border-l-foreground/70 bg-muted px-4 text-xs font-bold tracking-[0.2em] text-foreground/80 uppercase'>
         {title}
       </h3>
       <FieldGroup className='gap-5 p-4'>{children}</FieldGroup>
