@@ -73,9 +73,12 @@ export function ImageGallery({ images, onAdd, onRemove, onClear, onSettingsChang
         </div>
       )}
 
-      <div className='absolute top-4 left-4 flex h-12 items-center gap-1.5 sm:top-6 sm:left-6'>
-        <BrandLogo className='size-9' />
-        <p translate='no' className='mt-1.5 text-xl font-semibold tracking-tight text-foreground'>
+      <div className='absolute top-4 left-4 flex h-12 items-center gap-3 sm:top-6 sm:left-6'>
+        <a href='https://danpoj.site/' target='_blank' rel='noopener noreferrer' aria-label='danpoj.site'>
+          <BrandLogo className='size-6' />
+        </a>
+        <p className='text-lg text-primary/80 font-light'>/</p>
+        <p translate='no' className='text-xl font-semibold tracking-tight text-foreground'>
           dquoosh
         </p>
       </div>
