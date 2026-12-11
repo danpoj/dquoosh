@@ -37,3 +37,7 @@ dquoosh repose sur les mêmes codecs que <a href="https://github.com/googlechrom
 ## Crédits
 
 Les codecs d'image sont fournis par <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, qui regroupe les codecs WebAssembly de <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
+
+## Licence
+
+[MIT](../../LICENSE)

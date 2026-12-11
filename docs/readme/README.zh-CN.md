@@ -37,3 +37,7 @@ dquoosh 使用与 <a href="https://github.com/googlechromelabs/squoosh" target="
 ## 致谢
 
 图片编解码器由 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> 提供，它封装了来自 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> 的 WebAssembly 编解码器。
+
+## 许可证
+
+[MIT](../../LICENSE)

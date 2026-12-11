@@ -37,3 +37,7 @@ dquoosh usa los mismos códecs que <a href="https://github.com/googlechromelabs/
 ## Créditos
 
 Los códecs de imagen provienen de <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>, que empaqueta los códecs WebAssembly de <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>.
+
+## Licencia
+
+[MIT](../../LICENSE)

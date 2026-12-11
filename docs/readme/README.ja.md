@@ -37,3 +37,7 @@ dquoosh は <a href="https://github.com/googlechromelabs/squoosh" target="_blank
 ## クレジット
 
 画像コーデックは <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a> が提供しています。jSquash は <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a> の WebAssembly コーデックをパッケージ化したものです。
+
+## ライセンス
+
+[MIT](../../LICENSE)

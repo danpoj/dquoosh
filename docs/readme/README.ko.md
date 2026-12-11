@@ -37,3 +37,7 @@ dquoosh는 <a href="https://github.com/googlechromelabs/squoosh" target="_blank"
 ## 크레딧
 
 이미지 코덱은 <a href="https://github.com/googlechromelabs/squoosh" target="_blank" rel="noopener noreferrer">Squoosh</a>의 WebAssembly 코덱을 패키징한 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener noreferrer">jSquash</a>를 사용해요.
+
+## 라이선스
+
+[MIT](../../LICENSE)
