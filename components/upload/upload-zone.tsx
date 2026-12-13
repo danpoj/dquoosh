@@ -6,14 +6,9 @@ import { FallingBlobs } from './falling-blobs'
 import { PatternBackground } from './pattern-background'
 import { UploadButton } from './upload-button'
 
-const FEATURES = [
-  { key: 'light', blob: '/blobs/blob-blue.svg' },
-  { key: 'simple', blob: '/blobs/blob-green.svg' },
-  { key: 'safe', blob: '/blobs/blob-orange.svg' },
-] as const
-
 export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
   const { t, locale } = useI18n()
+  const ko = locale === 'ko'
 
   return (
     <main id='main' className='h-dvh w-full overflow-hidden bg-background text-foreground'>
@@ -25,39 +20,26 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
           <SettingsDrawer />
         </div>
 
-        <div className='flex flex-col items-center gap-12 px-4 md:flex-row-reverse md:gap-16'>
-          <div className='flex flex-col items-center gap-4'>
-            <div className='flex items-center gap-2'>
-              <a href='https://danpoj.site/' target='_blank' rel='noopener noreferrer' aria-label='danpoj.site'>
-                <BrandLogo priority className='size-16 lg:size-20' />
-              </a>
-              <p translate='no' className='mt-3 text-3xl font-bold tracking-tight text-foreground lg:text-4xl'>
+        <div className='flex flex-col items-center px-4'>
+          <div className='flex items-center gap-2'>
+            <a href='https://danpoj.site/' target='_blank' rel='noopener noreferrer' aria-label='danpoj.site'>
+              <BrandLogo priority className='size-16 lg:size-20' />
+            </a>
+            <div className='mt-3 flex flex-col'>
+              <p translate='no' className='text-3xl font-bold tracking-tight text-foreground lg:text-4xl'>
                 dquoosh
               </p>
+              <p className='text-sm font-semibold tracking-tight text-foreground/70 lg:text-base'>{t.upload.title}</p>
             </div>
+          </div>
+
+          <div className='mt-6 flex'>
             <UploadButton onFiles={onFiles} />
           </div>
 
-          <ul className='flex max-w-xs flex-col gap-5 md:pr-4 lg:max-w-sm lg:gap-6'>
-            {FEATURES.map(({ key, blob }) => (
-              <li key={key}>
-                <div className='flex items-center gap-2'>
-                  <img src={blob} alt='' className='size-5 lg:size-6 xl:size-7 2xl:size-8' />
-                  <p className='text-base font-bold tracking-tight text-foreground lg:text-lg xl:text-xl 2xl:text-2xl'>
-                    {t.upload.features[key].title}
-                  </p>
-                </div>
-                <p
-                  className={cn(
-                    'mt-1.5 text-sm leading-relaxed font-medium text-foreground/70 lg:text-base',
-                    locale === 'ko' && 'break-keep',
-                  )}
-                >
-                  {t.upload.features[key].description}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p className={cn('mt-4 max-w-md text-center text-xs text-foreground/50', ko && 'break-keep')}>
+            {t.upload.privacy}
+          </p>
         </div>
       </div>
     </main>

@@ -19,20 +19,8 @@
     "themes": { "light": "Light", "dark": "Dark", "system": "System" }
   },
   "upload": {
-    "features": {
-      "light": {
-        "title": "Light",
-        "description": "Smaller images load faster. We shrink the file while keeping the quality high."
-      },
-      "simple": {
-        "title": "Simple",
-        "description": "Open an image, compare the difference, and save it. Tweak the settings to make it even smaller."
-      },
-      "safe": {
-        "title": "Secure",
-        "description": "Everything happens on your device. Your images are never uploaded anywhere."
-      }
-    },
+    "title": "Free image compression & conversion",
+    "privacy": "Everything runs in your browser. Your images are never uploaded.",
     "button": "Click or drag images here",
     "drop": "Drop to add"
   },

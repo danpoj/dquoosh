@@ -19,20 +19,8 @@
     "themes": { "light": "Clair", "dark": "Sombre", "system": "Système" }
   },
   "upload": {
-    "features": {
-      "light": {
-        "title": "Léger",
-        "description": "Plus une image est petite, plus elle se charge vite. On réduit le fichier tout en gardant une haute qualité."
-      },
-      "simple": {
-        "title": "Simple",
-        "description": "Ouvrez une image, comparez la différence et enregistrez-la. Ajustez les réglages pour la rendre encore plus légère."
-      },
-      "safe": {
-        "title": "Sûr",
-        "description": "Tout se passe sur votre appareil. Vos images ne sont jamais envoyées nulle part."
-      }
-    },
+    "title": "Compression et conversion d’images gratuites",
+    "privacy": "Tout se passe dans votre navigateur. Vos images ne sont jamais envoyées.",
     "button": "Cliquez ou glissez des images",
     "drop": "Déposez ici pour ajouter"
   },

@@ -19,20 +19,8 @@
     "themes": { "light": "Hell", "dark": "Dunkel", "system": "System" }
   },
   "upload": {
-    "features": {
-      "light": {
-        "title": "Leicht",
-        "description": "Je kleiner ein Bild, desto schneller lädt es. Wir verkleinern die Datei und behalten dabei eine hohe Qualität."
-      },
-      "simple": {
-        "title": "Einfach",
-        "description": "Bild öffnen, Unterschied vergleichen und speichern. Mit eigenen Einstellungen wird es noch kleiner."
-      },
-      "safe": {
-        "title": "Sicher",
-        "description": "Alles passiert auf deinem Gerät. Deine Bilder werden nirgendwohin hochgeladen."
-      }
-    },
+    "title": "Kostenlose Bildkomprimierung & -konvertierung",
+    "privacy": "Alles passiert in deinem Browser. Deine Bilder werden nie hochgeladen.",
     "button": "Klicken oder Bilder hierher ziehen",
     "drop": "Zum Hinzufügen ablegen"
   },
