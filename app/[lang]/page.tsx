@@ -1,10 +1,11 @@
 import { ImageUploader } from '@/components/upload/image-uploader'
-import { getDictionary, getLocale } from '@/lib/i18n/server'
+import { loadDictionary } from '@/lib/i18n/dictionaries'
+import { getLocale } from '@/lib/i18n/server'
 import { SITE_URL } from '@/lib/site'
 
 export default async function Page() {
   const locale = await getLocale()
-  const t = await getDictionary()
+  const t = await loadDictionary(locale)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
