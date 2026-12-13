@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { LOCALES } from '@/lib/i18n/config'
 import { loadDictionary } from '@/lib/i18n/dictionaries'
 import { getDictionary, getLocale } from '@/lib/i18n/server'
+import { SITE_URL } from '@/lib/site'
 import '../globals.css'
 
 const geist = Geist({
@@ -21,11 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary()
   const ogImage = { url: '/opengraph.png', width: 1200, height: 630, alt: 'dquoosh — Make images smaller!' }
   return {
-    metadataBase: new URL(
-      process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : 'https://dquoosh.danpoj.site',
-    ),
+    metadataBase: new URL(SITE_URL),
     title: 'dquoosh',
     description: t.meta.description,
     alternates: {
