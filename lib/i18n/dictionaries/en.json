@@ -1,6 +1,8 @@
 {
   "meta": {
-    "description": "Compress and convert images right in your browser. Nothing is uploaded."
+    "title": "dquoosh — Free Online Image Compressor (JPG, PNG, WebP, AVIF)",
+    "description": "Compress and convert JPG, PNG, WebP, AVIF and JPEG XL images for free, right in your browser. Compare the quality side by side. Nothing is uploaded.",
+    "heading": "Free online image compressor and converter"
   },
   "common": {
     "language": "Language"

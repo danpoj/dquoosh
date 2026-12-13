@@ -3,9 +3,9 @@ import { Geist } from 'next/font/google'
 import { I18nProvider } from '@/components/i18n-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { LOCALES } from '@/lib/i18n/config'
+import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/config'
 import { loadDictionary } from '@/lib/i18n/dictionaries'
-import { getDictionary, getLocale } from '@/lib/i18n/server'
+import { getLocale } from '@/lib/i18n/server'
 import { SITE_URL } from '@/lib/site'
 import '../globals.css'
 
@@ -19,20 +19,26 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary()
+  const locale = await getLocale()
+  const t = await loadDictionary(locale)
   const ogImage = { url: '/opengraph.png', width: 1200, height: 630, alt: 'dquoosh — Make images smaller!' }
   return {
     metadataBase: new URL(SITE_URL),
-    title: 'dquoosh',
+    title: t.meta.title,
     description: t.meta.description,
     alternates: {
-      languages: Object.fromEntries(LOCALES.map((locale) => [locale, `/${locale}`])),
+      canonical: `/${locale}`,
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
+        'x-default': `/${DEFAULT_LOCALE}`,
+      },
     },
     openGraph: {
       title: 'dquoosh',
       description: t.meta.description,
       siteName: 'dquoosh',
       type: 'website',
+      url: `/${locale}`,
       images: [ogImage],
     },
     twitter: {

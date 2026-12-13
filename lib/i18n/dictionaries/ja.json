@@ -1,6 +1,8 @@
 {
   "meta": {
-    "description": "ブラウザ上で画像をそのまま圧縮・変換。どこにもアップロードされません。"
+    "title": "dquoosh — 無料オンライン画像圧縮・変換 (JPG, PNG, WebP, AVIF)",
+    "description": "JPG・PNG・WebP・AVIF・JPEG XL の画像をブラウザ上で無料で圧縮・変換。画質を並べて比較でき、どこにもアップロードされません。",
+    "heading": "無料のオンライン画像圧縮・変換ツール"
   },
   "common": {
     "language": "言語"

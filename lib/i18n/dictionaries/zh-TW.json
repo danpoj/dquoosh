@@ -1,6 +1,8 @@
 {
   "meta": {
-    "description": "直接在瀏覽器中壓縮與轉換圖片，不會上傳到任何地方。"
+    "title": "dquoosh — 免費線上圖片壓縮與格式轉換 (JPG, PNG, WebP, AVIF)",
+    "description": "直接在瀏覽器中免費壓縮與轉換 JPG、PNG、WebP、AVIF、JPEG XL 圖片，可並排比較畫質，不會上傳到任何地方。",
+    "heading": "免費線上圖片壓縮與轉換工具"
   },
   "common": {
     "language": "語言"

@@ -17,6 +17,7 @@ export function UploadZone({ onFiles }: { onFiles: (files: File[]) => void }) {
 
   return (
     <main id='main' className='h-dvh w-full overflow-hidden bg-background text-foreground'>
+      <h1 className='sr-only'>{t.meta.heading}</h1>
       <div className='relative isolate flex size-full items-center justify-center'>
         <PatternBackground />
         <FallingBlobs />

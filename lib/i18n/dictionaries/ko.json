@@ -1,6 +1,8 @@
 {
   "meta": {
-    "description": "브라우저에서 바로 이미지를 압축하고 변환하세요. 어디에도 업로드되지 않아요."
+    "title": "dquoosh — 무료 온라인 이미지 압축·변환 (JPG, PNG, WebP, AVIF)",
+    "description": "JPG, PNG, WebP, AVIF, JPEG XL 이미지를 브라우저에서 무료로 압축하고 변환하세요. 화질을 나란히 비교할 수 있고, 어디에도 업로드되지 않아요.",
+    "heading": "무료 온라인 이미지 압축·변환기"
   },
   "common": {
     "language": "언어"

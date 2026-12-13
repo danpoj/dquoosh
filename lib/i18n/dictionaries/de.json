@@ -1,6 +1,8 @@
 {
   "meta": {
-    "description": "Bilder direkt im Browser komprimieren und konvertieren. Es wird nichts hochgeladen."
+    "title": "dquoosh — Kostenloser Online-Bildkompressor (JPG, PNG, WebP, AVIF)",
+    "description": "JPG-, PNG-, WebP-, AVIF- und JPEG-XL-Bilder kostenlos direkt im Browser komprimieren und konvertieren. Qualität direkt vergleichen. Es wird nichts hochgeladen.",
+    "heading": "Kostenloser Online-Bildkompressor und -konverter"
   },
   "common": {
     "language": "Sprache"
